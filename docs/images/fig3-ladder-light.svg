@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="450" viewBox="0 0 880 450" role="img" aria-label="The bitrate ladder: five rungs, each pointing into the one below">
+<title>The bitrate ladder: five rungs, each pointing into the one below</title>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#59636e"/></marker></defs>
+<rect width="880" height="450" rx="12" fill="#ffffff"/>
+<text x="40.0" y="40.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.0" font-weight="600" fill="#59636e" text-anchor="start">RUNG</text>
+<text x="640.0" y="40.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.0" font-weight="600" fill="#59636e" text-anchor="start">CODEC TERM</text>
+<rect x="128.0" y="56.0" width="384.0" height="60.0" rx="8.0" fill="#eef6ff" stroke="#0969da" stroke-width="1"/>
+<text x="144.0" y="81.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.0" font-weight="700" fill="#1f2328" text-anchor="start">Keyframe</text>
+<text x="144.0" y="101.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.0" font-weight="400" fill="#59636e" text-anchor="start">state now: open actions, decisions, who owes what</text>
+<text x="640.0" y="81.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.0" font-weight="600" fill="#1f2328" text-anchor="start">I-frame</text>
+<text x="640.0" y="101.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.0" font-weight="400" fill="#59636e" text-anchor="start">≤ 2k tokens, loaded at session start</text>
+<line x1="320.0" y1="117.0" x2="320.0" y2="127.0" stroke="#59636e" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="106.0" y="128.0" width="428.0" height="60.0" rx="8.0" fill="#f6f8fa" stroke="#d1d9e0" stroke-width="1"/>
+<text x="122.0" y="153.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.0" font-weight="700" fill="#1f2328" text-anchor="start">Deltas</text>
+<text x="122.0" y="173.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.0" font-weight="400" fill="#59636e" text-anchor="start">per meeting: outline (where) and digest (what changed)</text>
+<text x="640.0" y="153.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.0" font-weight="600" fill="#1f2328" text-anchor="start">P-frames</text>
+<text x="640.0" y="173.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.0" font-weight="400" fill="#59636e" text-anchor="start">read only when a seek lands on them</text>
+<line x1="320.0" y1="189.0" x2="320.0" y2="199.0" stroke="#59636e" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="84.0" y="200.0" width="472.0" height="60.0" rx="8.0" fill="#f6f8fa" stroke="#d1d9e0" stroke-width="1"/>
+<text x="100.0" y="225.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.0" font-weight="700" fill="#1f2328" text-anchor="start">Seek index</text>
+<text x="100.0" y="245.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.0" font-weight="400" fill="#59636e" text-anchor="start">ranked words, people, topics, decisions, time</text>
+<text x="640.0" y="225.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.0" font-weight="600" fill="#1f2328" text-anchor="start">seek index</text>
+<text x="640.0" y="245.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.0" font-weight="400" fill="#59636e" text-anchor="start">never read by the model · p99 17 ms at 500 meetings</text>
+<line x1="320.0" y1="261.0" x2="320.0" y2="271.0" stroke="#59636e" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="62.0" y="272.0" width="516.0" height="60.0" rx="8.0" fill="#f6f8fa" stroke="#d1d9e0" stroke-width="1"/>
+<text x="78.0" y="297.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.0" font-weight="700" fill="#1f2328" text-anchor="start">Source</text>
+<text x="78.0" y="317.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.0" font-weight="400" fill="#59636e" text-anchor="start">compact transcript: every word that matters, by speaker</text>
+<text x="640.0" y="297.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.0" font-weight="600" fill="#1f2328" text-anchor="start">full-quality stream</text>
+<text x="640.0" y="317.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.0" font-weight="400" fill="#59636e" text-anchor="start">a window sized to the budget</text>
+<line x1="320.0" y1="333.0" x2="320.0" y2="343.0" stroke="#59636e" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="40.0" y="344.0" width="560.0" height="60.0" rx="8.0" fill="#f6f8fa" stroke="#d1d9e0" stroke-width="1"/>
+<text x="56.0" y="369.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.0" font-weight="700" fill="#1f2328" text-anchor="start">Archive</text>
+<text x="56.0" y="389.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.0" font-weight="400" fill="#59636e" text-anchor="start">verbatim source, compressed: every word, every copy</text>
+<text x="640.0" y="369.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.0" font-weight="600" fill="#1f2328" text-anchor="start">lossless master</text>
+<text x="640.0" y="389.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.0" font-weight="400" fill="#59636e" text-anchor="start">exact quotes and hash checks</text>
+<text x="40.0" y="432.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.0" font-weight="400" fill="#59636e" text-anchor="start">Nothing is summarized away: every rung cites spans, and every span resolves to the verbatim archive.</text>
+</svg>

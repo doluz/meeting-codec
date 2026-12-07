@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="300" viewBox="0 0 960 300" role="img" aria-label="Seek with a budget: the narrowing happens in a local index, not in the model">
+<title>Seek with a budget: the narrowing happens in a local index, not in the model</title>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9198a1"/></marker></defs>
+<rect width="960" height="300" rx="12" fill="#0d1117"/>
+<rect x="24.0" y="150.0" width="168.0" height="60.0" rx="8.0" fill="#151b23" stroke="#3d444d" stroke-width="1"/>
+<text x="108.0" y="177.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.0" font-weight="600" fill="#e6edf3" text-anchor="middle">Question</text>
+<text x="108.0" y="195.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.0" font-weight="400" fill="#9198a1" text-anchor="middle">--budget 1500</text>
+<line x1="194.0" y1="180.0" x2="212.0" y2="180.0" stroke="#9198a1" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="214.0" y="150.0" width="168.0" height="60.0" rx="8.0" fill="#0f1f33" stroke="#4493f8" stroke-width="1"/>
+<text x="298.0" y="177.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.0" font-weight="600" fill="#e6edf3" text-anchor="middle">Seek index</text>
+<text x="298.0" y="195.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.0" font-weight="400" fill="#9198a1" text-anchor="middle">0 model tokens · p99 17 ms</text>
+<line x1="384.0" y1="180.0" x2="402.0" y2="180.0" stroke="#9198a1" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="404.0" y="150.0" width="168.0" height="60.0" rx="8.0" fill="#151b23" stroke="#3d444d" stroke-width="1"/>
+<text x="488.0" y="177.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.0" font-weight="600" fill="#e6edf3" text-anchor="middle">Hits</text>
+<text x="488.0" y="195.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.0" font-weight="400" fill="#9198a1" text-anchor="middle">at the size that fits</text>
+<line x1="574.0" y1="180.0" x2="592.0" y2="180.0" stroke="#9198a1" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="594.0" y="150.0" width="168.0" height="60.0" rx="8.0" fill="#151b23" stroke="#3d444d" stroke-width="1"/>
+<text x="678.0" y="177.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.0" font-weight="600" fill="#e6edf3" text-anchor="middle">Exact words</text>
+<text x="678.0" y="195.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.0" font-weight="400" fill="#9198a1" text-anchor="middle">source window or verbatim</text>
+<line x1="764.0" y1="180.0" x2="782.0" y2="180.0" stroke="#9198a1" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="784.0" y="150.0" width="168.0" height="60.0" rx="8.0" fill="#151b23" stroke="#3d444d" stroke-width="1"/>
+<text x="868.0" y="177.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.0" font-weight="600" fill="#e6edf3" text-anchor="middle">Answer</text>
+<text x="868.0" y="195.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.0" font-weight="400" fill="#9198a1" text-anchor="middle">quote, m:ss, hash check</text>
+<rect x="24.0" y="40.0" width="168.0" height="60.0" rx="8.0" fill="#0f1f33" stroke="#4493f8" stroke-width="1"/>
+<text x="108.0" y="67.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.0" font-weight="600" fill="#e6edf3" text-anchor="middle">Keyframe</text>
+<text x="108.0" y="85.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.0" font-weight="400" fill="#9198a1" text-anchor="middle">already in context, ≤ 2k</text>
+<line x1="194.0" y1="70.0" x2="868.0" y2="70.0" stroke="#9198a1" stroke-width="1"/>
+<line x1="868.0" y1="70.0" x2="868.0" y2="146.0" stroke="#9198a1" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="488.0" y="62.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.0" font-weight="400" fill="#9198a1" text-anchor="middle">about what is open or decided now: often answered from the keyframe, no seek</text>
+<text x="480.0" y="252.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.0" font-weight="600" fill="#e6edf3" text-anchor="middle">The codec picks each hit's size to fit the budget, the way a video player picks a bitrate.</text>
+<text x="480.0" y="274.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.0" font-weight="400" fill="#9198a1" text-anchor="middle">Seek returns a median of 1,482 tokens per question at 5 meetings and 1,486 at 500 (budget 1500).</text>
+</svg>

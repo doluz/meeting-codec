@@ -1,0 +1,6 @@
+kind	id	text	owner	due	span	hash
+done	A1	Export API shipped	p-alice		2026-01-12-weekly@2:0:05-0:15	2d2d2d2d2d2d2d01
+reverse	D1	Use SQLite instead of Postgres	p-bob		2026-01-12-weekly@2:0:15-0:30	2d2d2d2d2d2d2d02
+answer	Q1	No SSO for the beta	p-carol		2026-01-12-weekly@2:0:30-0:40	2d2d2d2d2d2d2d03
+action	A2	Write the launch post	p-carol	2026-01-19	2026-01-12-weekly@2:0:40-0:50	2d2d2d2d2d2d2d04
+decision	D2	Launch on 2026-01-20	p-alice		2026-01-12-weekly@2:0:55-1:05	2d2d2d2d2d2d2d05

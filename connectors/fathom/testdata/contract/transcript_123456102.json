@@ -1,0 +1,28 @@
+{
+ "transcript": [
+  {
+   "speaker": {
+    "display_name": "Priya Nair",
+    "matched_calendar_invitee_email": "priya@ourco.example"
+   },
+   "text": "Thanks for making time today.",
+   "timestamp": "00:00:02"
+  },
+  {
+   "speaker": {
+    "display_name": "Kim Osei",
+    "matched_calendar_invitee_email": "kim@prospect.example"
+   },
+   "text": "Of course. We are evaluating three tools.",
+   "timestamp": "00:00:06"
+  },
+  {
+   "speaker": {
+    "display_name": "Priya Nair",
+    "matched_calendar_invitee_email": "priya@ourco.example"
+   },
+   "text": "Which one is the current front runner?",
+   "timestamp": "00:01:15"
+  }
+ ]
+}

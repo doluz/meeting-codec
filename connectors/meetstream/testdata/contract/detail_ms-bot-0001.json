@@ -1,0 +1,12 @@
+{
+ "bot_details": {
+  "AudioStatus": "Success",
+  "Status": "Done",
+  "TranscriptStatus": "Success",
+  "bot_id": "ms-bot-0001",
+  "bot_name": "Weekly standup",
+  "meeting_link": "https://meet.google.com/ddd-eeee-fff",
+  "status": "Done",
+  "transcript_id": "tr-0001"
+ }
+}

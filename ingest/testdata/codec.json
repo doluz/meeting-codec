@@ -1,0 +1,13 @@
+{
+  "source": "meetstream",
+  "source_id": "bot-123",
+  "title": "Pricing review",
+  "started_at": "2026-11-04T10:00:00Z",
+  "language": "en",
+  "participants": [{"name": "Ana Ruiz", "email": "ana@example.com"}, {"name": "Dee Silent"}],
+  "utterances": [
+    {"speaker": "Ana Ruiz", "start_ms": 5000, "end_ms": 9000, "text": "We need to settle the annual discount."},
+    {"speaker": "Ben Kim", "start_ms": 9500, "end_ms": 12000, "text": "I'd keep it at fifteen percent."},
+    {"speaker": "Ben Kim", "start_ms": 12500, "end_ms": 13000, "text": "  "}
+  ]
+}

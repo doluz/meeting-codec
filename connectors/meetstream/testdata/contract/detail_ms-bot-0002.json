@@ -1,0 +1,12 @@
+{
+ "bot_details": {
+  "AudioStatus": "Success",
+  "Status": "Done",
+  "TranscriptStatus": "Success",
+  "bot_id": "ms-bot-0002",
+  "bot_name": "Design review",
+  "meeting_link": "https://meet.google.com/abc-defg-hij",
+  "status": "Done",
+  "transcript_id": "tr-0002"
+ }
+}

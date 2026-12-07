@@ -1,0 +1,6 @@
+We reviewed the pricing page and agreed to keep the annual discount.
+
+Next we looked at the roadmap. The API work moves to Q2.
+Note: this paragraph has a colon but is not a speaker line.
+
+Finally, the team will meet again on Friday.

@@ -1,0 +1,17 @@
+{
+  "description": "Put the meeting keyframe (what is true now) in context at session start. Silent when mcodec or the memory is missing.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear|compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "command -v mcodec >/dev/null 2>&1 && mcodec state --hook || true",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="420" viewBox="0 0 880 420" role="img" aria-label="Tokens an agent reads per question: paste the transcripts versus Meeting Codec, log scale">
+<title>Tokens an agent reads per question: paste the transcripts versus Meeting Codec, log scale</title>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#59636e"/></marker></defs>
+<rect width="880" height="420" rx="12" fill="#ffffff"/>
+<text x="32.0" y="40.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16.0" font-weight="700" fill="#1f2328" text-anchor="start">Tokens an agent reads to answer one question</text>
+<text x="32.0" y="60.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.0" font-weight="400" fill="#59636e" text-anchor="start">median, log scale · 30-minute synthetic meetings · codec includes the keyframe</text>
+<rect x="560.0" y="30.0" width="12.0" height="12.0" rx="3.0" fill="#257de0" stroke="none" stroke-width="1"/>
+<text x="578.0" y="41.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.0" font-weight="400" fill="#1f2328" text-anchor="start">paste every transcript</text>
+<rect x="728.0" y="30.0" width="12.0" height="12.0" rx="3.0" fill="#f47230" stroke="none" stroke-width="1"/>
+<text x="746.0" y="41.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.0" font-weight="400" fill="#1f2328" text-anchor="start">Meeting Codec</text>
+<line x1="92.0" y1="352.0" x2="848.0" y2="352.0" stroke="#d1d9e0" stroke-width="1"/>
+<text x="82.0" y="356.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.0" font-weight="400" fill="#59636e" text-anchor="end">100</text>
+<line x1="92.0" y1="300.0" x2="848.0" y2="300.0" stroke="#d1d9e0" stroke-width="1"/>
+<text x="82.0" y="304.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.0" font-weight="400" fill="#59636e" text-anchor="end">1k</text>
+<line x1="92.0" y1="248.0" x2="848.0" y2="248.0" stroke="#d1d9e0" stroke-width="1"/>
+<text x="82.0" y="252.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.0" font-weight="400" fill="#59636e" text-anchor="end">10k</text>
+<line x1="92.0" y1="196.0" x2="848.0" y2="196.0" stroke="#d1d9e0" stroke-width="1"/>
+<text x="82.0" y="200.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.0" font-weight="400" fill="#59636e" text-anchor="end">100k</text>
+<line x1="92.0" y1="144.0" x2="848.0" y2="144.0" stroke="#d1d9e0" stroke-width="1"/>
+<text x="82.0" y="148.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.0" font-weight="400" fill="#59636e" text-anchor="end">1M</text>
+<line x1="92.0" y1="92.0" x2="848.0" y2="92.0" stroke="#d1d9e0" stroke-width="1"/>
+<text x="82.0" y="96.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.0" font-weight="400" fill="#59636e" text-anchor="end">10M</text>
+<line x1="92.0" y1="180.3" x2="848.0" y2="180.3" stroke="#59636e" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="100.0" y="174.3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.0" font-weight="400" fill="#59636e" text-anchor="start">200k context window</text>
+<path d="M141.5,352.0 V253.4 Q141.5,249.4 145.5,249.4 H181.5 Q185.5,249.4 185.5,253.4 V352.0 Z" fill="#257de0"><title>paste: 9386 tokens</title></path>
+<text x="163.5" y="243.4" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1f2328" text-anchor="middle">9.4k</text>
+<path d="M187.5,352.0 V331.1 Q187.5,327.1 191.5,327.1 H227.5 Q231.5,327.1 231.5,331.1 V352.0 Z" fill="#f47230"><title>codec: 301 tokens</title></path>
+<text x="209.5" y="321.1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1f2328" text-anchor="middle">301</text>
+<text x="186.5" y="374.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1f2328" text-anchor="middle">1 meeting</text>
+<text x="186.5" y="392.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.0" font-weight="400" fill="#59636e" text-anchor="middle">31× less</text>
+<path d="M330.5,352.0 V216.6 Q330.5,212.6 334.5,212.6 H370.5 Q374.5,212.6 374.5,216.6 V352.0 Z" fill="#257de0"><title>paste: 47966 tokens</title></path>
+<text x="352.5" y="206.6" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1f2328" text-anchor="middle">48k</text>
+<path d="M376.5,352.0 V294.8 Q376.5,290.8 380.5,290.8 H416.5 Q420.5,290.8 420.5,294.8 V352.0 Z" fill="#f47230"><title>codec: 1500 tokens</title></path>
+<text x="398.5" y="284.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1f2328" text-anchor="middle">1.5k</text>
+<text x="375.5" y="374.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1f2328" text-anchor="middle">5 meetings</text>
+<text x="375.5" y="392.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.0" font-weight="400" fill="#59636e" text-anchor="middle">32× less</text>
+<path d="M519.5,352.0 V169.7 Q519.5,165.7 523.5,165.7 H559.5 Q563.5,165.7 563.5,169.7 V352.0 Z" fill="#257de0"><title>paste: 382422 tokens</title></path>
+<text x="541.5" y="159.7" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1f2328" text-anchor="middle">382k</text>
+<path d="M565.5,352.0 V288.5 Q565.5,284.5 569.5,284.5 H605.5 Q609.5,284.5 609.5,288.5 V352.0 Z" fill="#f47230"><title>codec: 1990 tokens</title></path>
+<text x="587.5" y="278.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1f2328" text-anchor="middle">2k</text>
+<text x="564.5" y="374.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1f2328" text-anchor="middle">40 meetings</text>
+<text x="564.5" y="392.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.0" font-weight="400" fill="#59636e" text-anchor="middle">192× less</text>
+<path d="M708.5,352.0 V112.5 Q708.5,108.5 712.5,108.5 H748.5 Q752.5,108.5 752.5,112.5 V352.0 Z" fill="#257de0"><title>paste: 4810954 tokens</title></path>
+<text x="730.5" y="102.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1f2328" text-anchor="middle">4.8M</text>
+<path d="M754.5,352.0 V276.6 Q754.5,272.6 758.5,272.6 H794.5 Q798.5,272.6 798.5,276.6 V352.0 Z" fill="#f47230"><title>codec: 3369 tokens</title></path>
+<text x="776.5" y="266.6" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1f2328" text-anchor="middle">3.4k</text>
+<text x="753.5" y="374.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1f2328" text-anchor="middle">500 meetings</text>
+<text x="753.5" y="392.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.0" font-weight="400" fill="#59636e" text-anchor="middle">1428× less</text>
+<line x1="92.0" y1="352.0" x2="848.0" y2="352.0" stroke="#59636e" stroke-width="1"/>
+</svg>

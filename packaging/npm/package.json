@@ -1,0 +1,19 @@
+{
+  "name": "meeting-codec",
+  "version": "0.1.0",
+  "description": "Encode meeting transcripts into a local memory your agent can seek within a token budget. Wrapper that runs the meeting-codec binary.",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/doluz/meeting-codec",
+  "repository": { "type": "git", "url": "git+https://github.com/doluz/meeting-codec.git" },
+  "bin": {
+    "meeting-codec": "bin/run.js",
+    "mcodec": "bin/run.js"
+  },
+  "scripts": {
+    "postinstall": "node bin/run.js --install-only || true"
+  },
+  "files": ["bin/run.js", "README.md"],
+  "engines": { "node": ">=18" },
+  "os": ["darwin", "linux", "win32"],
+  "cpu": ["x64", "arm64"]
+}

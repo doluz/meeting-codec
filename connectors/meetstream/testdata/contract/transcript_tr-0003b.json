@@ -1,0 +1,30 @@
+[
+ {
+  "speaker": "Jane Smith",
+  "start_time": 2,
+  "end_time": 5.4,
+  "absolute_start_time": "2026-12-03T15:00:02Z",
+  "transcript": "Can everyone hear me? Let's start with the launch plan."
+ },
+ {
+  "speaker": "Ravi Kumar",
+  "start_time": 9.5,
+  "end_time": 13.1,
+  "absolute_start_time": "2026-12-03T15:00:09.5Z",
+  "transcript": "Yes. The CLI release candidate is ready for testing on Wednesday."
+ },
+ {
+  "speaker": "Jane Smith",
+  "start_time": 17.2,
+  "end_time": 19,
+  "absolute_start_time": "2026-12-03T15:00:17.2Z",
+  "transcript": "Good. Who owns the harness run?"
+ },
+ {
+  "speaker": "Ana Lopez",
+  "start_time": 21.8,
+  "end_time": 24.6,
+  "absolute_start_time": "2026-12-03T15:00:21.8Z",
+  "transcript": "I do. I will send the scores on Friday."
+ }
+]

@@ -1,0 +1,20 @@
+{
+ "bots": [
+  {
+   "bot_id": "ms-bot-0002",
+   "bot_name": "Design review",
+   "created_at": "2026-12-02T11:00:00Z",
+   "meeting_link": "https://meet.google.com/abc-defg-hij",
+   "status": "Done"
+  },
+  {
+   "bot_id": "ms-bot-0001",
+   "bot_name": "Weekly standup",
+   "created_at": "2026-12-01T09:30:00Z",
+   "meeting_link": "https://meet.google.com/ddd-eeee-fff",
+   "status": "Done"
+  }
+ ],
+ "hasNextPage": false,
+ "nextCursor": null
+}

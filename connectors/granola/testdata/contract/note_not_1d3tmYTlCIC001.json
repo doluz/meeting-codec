@@ -1,0 +1,35 @@
+{
+ "id": "not_1d3tmYTlCIC001",
+ "object": "note",
+ "title": "1:1 with Bo",
+ "owner": {
+  "name": "Alice Example",
+  "email": "alice@acme.example"
+ },
+ "created_at": "2026-12-01T10:01:00Z",
+ "updated_at": "2026-12-01T10:01:00Z",
+ "deleted_at": null,
+ "web_url": "https://notes.granola.ai/d/not_1d3tmYTlCIC001",
+ "attendees": [
+  {
+   "name": "Bo Lin",
+   "email": "bo@acme.example"
+  }
+ ],
+ "calendar_event": {
+  "event_title": "1:1 with Bo",
+  "invitees": [
+   {
+    "email": "bo@acme.example"
+   }
+  ],
+  "organiser": "alice@acme.example",
+  "calendar_event_id": "evt_001",
+  "scheduled_start_time": "2026-12-01T09:30:00Z",
+  "scheduled_end_time": null
+ },
+ "summary_text": "Short summary.",
+ "summary_markdown": "Short summary.",
+ "attachments": [],
+ "transcript": null
+}

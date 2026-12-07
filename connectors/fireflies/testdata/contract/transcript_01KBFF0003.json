@@ -1,0 +1,36 @@
+{
+ "data": {
+  "transcript": {
+   "id": "01KBFF0003",
+   "title": "Pricing review",
+   "date": 1796310000000,
+   "dateString": "2026-12-03T15:00:00.000Z",
+   "duration": 21.25,
+   "is_live": true,
+   "meeting_link": "https://meet.google.com/pri-cing-rev",
+   "transcript_url": "https://app.fireflies.ai/view/01KBFF0003",
+   "organizer_email": "sam@vendor.example",
+   "participants": [
+    "sam@vendor.example"
+   ],
+   "meeting_attendees": [
+    {
+     "displayName": "Sam Ortiz",
+     "email": "sam@vendor.example",
+     "name": null
+    }
+   ],
+   "sentences": [
+    {
+     "index": 0,
+     "speaker_name": "Sam Ortiz",
+     "speaker_id": 0,
+     "raw_text": "okay so the",
+     "text": "Okay, so the",
+     "start_time": 0.5,
+     "end_time": 3.0
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "meeting-codec": {
+      "command": "mcodec",
+      "args": ["serve"]
+    }
+  }
+}

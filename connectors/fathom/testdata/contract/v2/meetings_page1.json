@@ -1,0 +1,84 @@
+{
+ "limit": 10,
+ "next_cursor": "cur-2",
+ "items": [
+  {
+   "title": "Onboarding kickoff",
+   "meeting_title": "Onboarding kickoff",
+   "meeting_type": null,
+   "recording_id": 123456103,
+   "url": "https://fathom.video/calls/123456103",
+   "share_url": "https://fathom.video/share/x123456103",
+   "meeting_url": "https://zoom.us/j/9123456103",
+   "created_at": "2026-12-03T15:30:00Z",
+   "scheduled_start_time": "2026-12-03T15:00:00Z",
+   "scheduled_end_time": "2026-12-03T15:30:00Z",
+   "recording_start_time": "2026-12-03T15:00:00Z",
+   "recording_end_time": "2026-12-03T15:30:00Z",
+   "calendar_invitees_domains_type": "one_or_more_external",
+   "shared_with": "single_team",
+   "transcript_language": "en",
+   "calendar_invitees": [
+    {
+     "name": "Priya Nair",
+     "email": "priya@ourco.example",
+     "email_domain": "ourco.example",
+     "is_external": false,
+     "matched_speaker_display_name": "Priya Nair"
+    },
+    {
+     "name": "Tom Reyes",
+     "email": "tom@client.example",
+     "email_domain": "client.example",
+     "is_external": true,
+     "matched_speaker_display_name": "Tom Reyes"
+    }
+   ],
+   "recorded_by": {
+    "name": "Priya Nair",
+    "email": "priya@ourco.example",
+    "email_domain": "ourco.example",
+    "team": "Sales"
+   }
+  },
+  {
+   "title": "Discovery call",
+   "meeting_title": "Discovery call",
+   "meeting_type": null,
+   "recording_id": 123456102,
+   "url": "https://fathom.video/calls/123456102",
+   "share_url": "https://fathom.video/share/x123456102",
+   "meeting_url": "https://zoom.us/j/9123456102",
+   "created_at": "2026-12-02T11:45:00Z",
+   "scheduled_start_time": "2026-12-02T11:00:00Z",
+   "scheduled_end_time": "2026-12-02T11:45:00Z",
+   "recording_start_time": "2026-12-02T11:00:00Z",
+   "recording_end_time": "2026-12-02T11:45:00Z",
+   "calendar_invitees_domains_type": "one_or_more_external",
+   "shared_with": "single_team",
+   "transcript_language": "en",
+   "calendar_invitees": [
+    {
+     "name": "Priya Nair",
+     "email": "priya@ourco.example",
+     "email_domain": "ourco.example",
+     "is_external": false,
+     "matched_speaker_display_name": "Priya Nair"
+    },
+    {
+     "name": "Kim Osei",
+     "email": "kim@prospect.example",
+     "email_domain": "prospect.example",
+     "is_external": true,
+     "matched_speaker_display_name": "Kim Osei"
+    }
+   ],
+   "recorded_by": {
+    "name": "Priya Nair",
+    "email": "priya@ourco.example",
+    "email_domain": "ourco.example",
+    "team": "Sales"
+   }
+  }
+ ]
+}

@@ -1,0 +1,68 @@
+{
+ "id": "01JE3K0A6JM4R7MZ2E6X5T9B02",
+ "title": "Weekly status sync",
+ "start_time_ms": 1796209200000,
+ "end_time_ms": 1796211000000,
+ "scheduled_start_time_ms": 1796209200000,
+ "scheduled_end_time_ms": 1796211000000,
+ "participants": [
+  {
+   "name": "Alice Example",
+   "email": "alice@example.com",
+   "invited": true,
+   "attended": true
+  },
+  {
+   "name": "Bruno Silva",
+   "email": "bruno@example.com",
+   "invited": true,
+   "attended": true
+  }
+ ],
+ "owner": {
+  "name": "Alice Example",
+  "email": "alice@example.com"
+ },
+ "report_url": "https://app.read.ai/analytics/meetings/01JE3K0A6JM4R7MZ2E6X5T9B02",
+ "platform": "zoom",
+ "platform_id": "987654321",
+ "folders": [],
+ "live_enabled": false,
+ "transcript": {
+  "speakers": [
+   {
+    "name": "Alice Example"
+   },
+   {
+    "name": "Bruno Silva"
+   }
+  ],
+  "turns": [
+   {
+    "speaker": {
+     "name": "Alice Example"
+    },
+    "text": "Let's start with blockers.",
+    "start_time_ms": 1796209200000,
+    "end_time_ms": 1796209203500
+   },
+   {
+    "speaker": {
+     "name": "Bruno Silva"
+    },
+    "text": "No blockers on my side.",
+    "start_time_ms": 1796209204000,
+    "end_time_ms": 1796209206250
+   },
+   {
+    "speaker": {
+     "name": "Alice Example"
+    },
+    "text": "Great, then the launch date.",
+    "start_time_ms": 1796209207000,
+    "end_time_ms": 1796209209900
+   }
+  ],
+  "text": "[Alice Example]: Let's start with blockers.\n[Bruno Silva]: No blockers on my side.\n[Alice Example]: Great, then the launch date."
+ }
+}

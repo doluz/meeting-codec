@@ -1,0 +1,6 @@
+[
+  {"speaker": "Alice", "transcript": "Hello everyone.", "start_time": 0.5, "end_time": 3.2, "absolute_start_time": "2026-11-04T10:00:00.500Z"},
+  {"speaker": "Bob", "transcript": "Hi Alice.", "start_time": 3.5, "end_time": 5.0},
+  {"speaker": "Alice", "transcript": "Thank you.", "start_time": 40.0, "end_time": 41.0},
+  {"speaker": "Bob", "transcript": "", "start_time": 41.5, "end_time": 42.0}
+]

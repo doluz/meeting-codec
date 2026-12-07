@@ -1,0 +1,18 @@
+{
+  "bot_id": "305e708e-d0b5-4081-b982-fb9af84a716b",
+  "speakerName": "Alex Rivera",
+  "timestamp": "2026-05-26T10:21:43.681Z",
+  "transcript": "Uh, not in detail",
+  "utterance": "",
+  "words": [
+    { "word": "Uh", "start": 26.136, "end": 26.416, "confidence": 0, "speaker": "Alex Rivera", "punctuated_word": "Uh,", "speech_confidence": 0 },
+    { "word": "not", "start": 26.416, "end": 26.6, "confidence": 0, "speaker": "Alex Rivera", "punctuated_word": "not", "speech_confidence": 0 },
+    { "word": "in", "start": 26.6, "end": 26.7, "confidence": 0, "speaker": "Alex Rivera", "punctuated_word": "in", "speech_confidence": 0 },
+    { "word": "detail", "start": 26.7, "end": 27.1, "confidence": 0, "speaker": "Alex Rivera", "punctuated_word": "detail", "speech_confidence": 0 }
+  ],
+  "is_final": false,
+  "end_of_turn": false,
+  "turn_is_formatted": false,
+  "transcription_mode": "raw",
+  "custom_attributes": { "your_keys": "echoed back" }
+}

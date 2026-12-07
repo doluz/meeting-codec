@@ -1,0 +1,20 @@
+{
+ "transcript": [
+  {
+   "speaker": {
+    "display_name": "Priya Nair",
+    "matched_calendar_invitee_email": "priya@ourco.example"
+   },
+   "text": "Welcome to onboarding.",
+   "timestamp": "00:00:01"
+  },
+  {
+   "speaker": {
+    "display_name": "Speaker 2",
+    "matched_calendar_invitee_email": null
+   },
+   "text": "Glad to start.",
+   "timestamp": "00:00:04"
+  }
+ ]
+}

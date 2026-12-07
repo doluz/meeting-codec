@@ -1,0 +1,15 @@
+[
+  {"participant": {"id": 100, "name": "Alice", "is_host": true}, "language_code": "en",
+   "words": [
+     {"text": "Hello everyone.", "start_timestamp": {"relative": 0.5, "absolute": "2026-11-04T10:00:00.500Z"}, "end_timestamp": {"relative": 3.2}},
+     {"text": "Let's begin.", "start_timestamp": {"relative": 7.0}, "end_timestamp": {"relative": 8.25}}
+   ]},
+  {"participant": {"id": 200, "name": "Bob"},
+   "words": [
+     {"text": "Hi Alice.", "start_timestamp": {"relative": 3.5}, "end_timestamp": {"relative": 5.0}}
+   ]},
+  {"participant": null,
+   "words": [
+     {"text": "Unknown voice.", "start_timestamp": {"relative": 9.0}, "end_timestamp": {"relative": 10.0}}
+   ]}
+]

@@ -1,0 +1,67 @@
+{
+ "meetings": [
+  {
+   "source_id": "m-03",
+   "title": "Board prep",
+   "started_at": "2026-12-03T15:00:00Z",
+   "url": "https://meet.example.com/m-03",
+   "language": "en",
+   "participants": [
+    {
+     "name": "Ana Lopez",
+     "email": "ana@example.com"
+    },
+    {
+     "name": "Ben Ode"
+    }
+   ],
+   "utterances": [
+    {
+     "speaker": "Ana Lopez",
+     "start_ms": 0,
+     "end_ms": 2500,
+     "text": "Slides are due tomorrow morning."
+    }
+   ],
+   "payload": {
+    "vendor_meeting_id": "m-03",
+    "raw": true
+   }
+  },
+  {
+   "source_id": "m-02",
+   "title": "Support escalation",
+   "started_at": "2026-12-02T11:00:00Z",
+   "url": "https://meet.example.com/m-02",
+   "language": "en",
+   "participants": [
+    {
+     "name": "Ana Lopez",
+     "email": "ana@example.com"
+    },
+    {
+     "name": "Ben Ode"
+    }
+   ],
+   "utterances": [
+    {
+     "speaker": "Ben Ode",
+     "start_ms": 1200,
+     "end_ms": 4800,
+     "text": "The outage started at noon."
+    },
+    {
+     "speaker": "Ana Lopez",
+     "start_ms": 5000,
+     "end_ms": 7400,
+     "text": "Who is on call?"
+    }
+   ],
+   "payload": {
+    "vendor_meeting_id": "m-02",
+    "raw": true
+   }
+  }
+ ],
+ "next": "/feed?page=2"
+}

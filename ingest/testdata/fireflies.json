@@ -1,0 +1,16 @@
+{"data": {"transcript": {
+  "id": "ff-1",
+  "title": "Weekly sync",
+  "date": 1730700000000,
+  "transcript_url": "https://app.fireflies.ai/view/ff-1",
+  "meeting_attendees": [
+    {"displayName": "Ana Ruiz", "email": "ana@example.com", "name": null},
+    {"displayName": "Eve Quiet", "email": "eve@example.com"}
+  ],
+  "participants": ["ana@example.com", "ben@example.com"],
+  "sentences": [
+    {"index": 0, "speaker_name": "Ana Ruiz", "text": "Let's start.", "raw_text": "let's start", "start_time": 1.2, "end_time": 3.4},
+    {"index": 1, "speaker_name": "Ben Kim", "text": "Sounds good.", "start_time": 3.6, "end_time": 4.9},
+    {"index": 2, "speaker_name": null, "text": "Who said that?", "start_time": 5.0, "end_time": 6.0}
+  ]
+}}}

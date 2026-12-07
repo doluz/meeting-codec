@@ -1,0 +1,38 @@
+[
+ {
+  "deviceId": "spaces/q/devices/101",
+  "displayName": "Jane Smith",
+  "fullName": "Jane Smith",
+  "profilePicture": "",
+  "status": 1,
+  "humanized_status": "in_meeting",
+  "streamIds": [
+   "a"
+  ],
+  "lastUpdated": "2026-12-03T15:00:01Z"
+ },
+ {
+  "deviceId": "spaces/q/devices/102",
+  "displayName": "Ravi",
+  "fullName": "Ravi Kumar",
+  "profilePicture": "",
+  "status": 1,
+  "humanized_status": "in_meeting",
+  "streamIds": [
+   "b"
+  ],
+  "lastUpdated": "2026-12-03T15:00:03Z"
+ },
+ {
+  "deviceId": "spaces/q/devices/103",
+  "displayName": "Ana Lopez",
+  "fullName": "Ana Lopez",
+  "profilePicture": "",
+  "status": 2,
+  "humanized_status": "left",
+  "streamIds": [
+   "c"
+  ],
+  "lastUpdated": "2026-12-03T15:25:00Z"
+ }
+]

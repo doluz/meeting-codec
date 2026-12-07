@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "id": "2026-01-05-weekly",
+  "title": "Weekly sync",
+  "date": "2026-01-05",
+  "started_at": "2026-01-05T15:00:00Z",
+  "duration_ms": 90000,
+  "rev": 1,
+  "compact_rules": 1,
+  "sources": [{"source": "zoom", "source_id": "z-100", "hash": "aa00aa00aa00aa00", "primary": true}],
+  "participants": [
+    {"short": "A", "person": "p-alice", "name": "Alice Smith", "labels": ["zoom:Alice S."]},
+    {"short": "B", "person": "p-bob", "name": "Bob Lee", "labels": ["zoom:Bob Lee"]}
+  ]
+}

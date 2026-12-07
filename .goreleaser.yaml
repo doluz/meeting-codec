@@ -1,0 +1,72 @@
+# GoReleaser v2. One static binary per platform, under two names:
+# meeting-codec and mcodec. Nothing is published until a tag is pushed and
+# a release is approved; releases start as drafts.
+version: 2
+project_name: meeting-codec
+
+before:
+  hooks:
+    - go mod tidy
+    - go test -short ./...
+
+builds:
+  - id: meeting-codec
+    main: ./cmd/meeting-codec
+    binary: meeting-codec
+    env: [CGO_ENABLED=0]
+    goos: [darwin, linux, windows]
+    goarch: [amd64, arm64]
+    flags: [-trimpath]
+    ldflags:
+      - -s -w -X github.com/doluz/meeting-codec/codec.Version={{ .Version }}
+  - id: mcodec
+    main: ./cmd/mcodec
+    binary: mcodec
+    env: [CGO_ENABLED=0]
+    goos: [darwin, linux, windows]
+    goarch: [amd64, arm64]
+    flags: [-trimpath]
+    ldflags:
+      - -s -w -X github.com/doluz/meeting-codec/codec.Version={{ .Version }}
+
+archives:
+  - id: default
+    ids: [meeting-codec, mcodec]
+    formats: [tar.gz]
+    format_overrides:
+      - goos: windows
+        formats: [zip]
+    name_template: "{{ .ProjectName }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
+    files:
+      - LICENSE
+      - README.md
+      - FORMAT.md
+      - skills/meeting-codec/SKILL.md
+
+checksum:
+  name_template: checksums.txt
+
+changelog:
+  use: git
+  sort: asc
+
+release:
+  draft: true
+  prerelease: auto
+
+brews:
+  - name: meeting-codec
+    ids: [default]
+    repository:
+      owner: doluz
+      name: homebrew-tap
+      token: "{{ .Env.HOMEBREW_TAP_GITHUB_TOKEN }}"
+    directory: Formula
+    homepage: https://github.com/doluz/meeting-codec
+    description: Encode meeting transcripts into a local memory your agent can seek within a token budget
+    license: Apache-2.0
+    install: |
+      bin.install "meeting-codec"
+      bin.install "mcodec"
+    test: |
+      system "#{bin}/mcodec", "--version"

@@ -1,0 +1,36 @@
+{
+ "data": {
+  "transcript": {
+   "id": "01KBFF0001",
+   "title": "Weekly standup",
+   "date": 1796117400000,
+   "dateString": "2026-12-01T09:30:00.000Z",
+   "duration": 21.25,
+   "is_live": false,
+   "meeting_link": "",
+   "transcript_url": "https://app.fireflies.ai/view/01KBFF0001",
+   "organizer_email": "lee@vendor.example",
+   "participants": [
+    "lee@vendor.example"
+   ],
+   "meeting_attendees": [
+    {
+     "displayName": "Lee Park",
+     "email": "lee@vendor.example",
+     "name": null
+    }
+   ],
+   "sentences": [
+    {
+     "index": 0,
+     "speaker_name": "Lee Park",
+     "speaker_id": 0,
+     "raw_text": "nothing blocking me",
+     "text": "Nothing blocking me.",
+     "start_time": 0,
+     "end_time": 2.5
+    }
+   ]
+  }
+ }
+}

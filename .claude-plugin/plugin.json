@@ -1,0 +1,10 @@
+{
+  "name": "meeting-codec",
+  "version": "0.1.0",
+  "description": "Answer questions about your meetings from a local encoded memory: a keyframe of what is true now, a delta per meeting, a ranked seek index and the verbatim archive, read within a token budget. Needs the mcodec binary on PATH.",
+  "author": { "name": "doluz" },
+  "homepage": "https://github.com/doluz/meeting-codec",
+  "repository": "https://github.com/doluz/meeting-codec",
+  "license": "Apache-2.0",
+  "keywords": ["meetings", "transcripts", "memory", "mcp", "seek", "local-first"]
+}

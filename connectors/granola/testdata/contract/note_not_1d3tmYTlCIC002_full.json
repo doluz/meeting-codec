@@ -1,0 +1,71 @@
+{
+ "id": "not_1d3tmYTlCIC002",
+ "object": "note",
+ "title": "Vendor intro",
+ "owner": {
+  "name": "Alice Example",
+  "email": "alice@acme.example"
+ },
+ "created_at": "2026-12-02T11:46:00Z",
+ "updated_at": "2026-12-02T11:46:00Z",
+ "deleted_at": null,
+ "web_url": "https://notes.granola.ai/d/not_1d3tmYTlCIC002",
+ "attendees": [
+  {
+   "name": "Alice Example",
+   "email": "alice@acme.example"
+  },
+  {
+   "name": "Raj Patel",
+   "email": "raj@vendor.example"
+  }
+ ],
+ "calendar_event": {
+  "event_title": "Vendor intro",
+  "invitees": [
+   {
+    "email": "alice@acme.example"
+   },
+   {
+    "email": "raj@vendor.example"
+   }
+  ],
+  "organiser": "alice@acme.example",
+  "calendar_event_id": "evt_002",
+  "scheduled_start_time": "2026-12-02T11:00:00Z",
+  "scheduled_end_time": null
+ },
+ "summary_text": "Short summary.",
+ "summary_markdown": "Short summary.",
+ "attachments": [],
+ "transcript": [
+  {
+   "speaker": {
+    "source": "microphone",
+    "attribution": "me"
+   },
+   "text": "Hi Raj, thanks for the time.",
+   "start_time": "2026-12-02T11:00:05Z",
+   "end_time": "2026-12-02T11:00:08Z"
+  },
+  {
+   "speaker": {
+    "source": "speaker",
+    "attribution": "them"
+   },
+   "text": "Happy to walk you through the product.",
+   "start_time": "2026-12-02T11:00:09Z",
+   "end_time": "2026-12-02T11:00:13Z"
+  },
+  {
+   "speaker": {
+    "source": "speaker",
+    "attribution": "them",
+    "name": "Raj Patel"
+   },
+   "text": "Pricing is per seat.",
+   "start_time": "2026-12-02T11:00:20.500Z",
+   "end_time": "2026-12-02T11:00:23Z"
+  }
+ ]
+}

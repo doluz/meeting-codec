@@ -1,0 +1,20 @@
+{
+  "bot_id": "8ceabf49-d392-4c04-8e91-bd9601a0df6e",
+  "speakerName": "Jane Smith",
+  "speakerId": "16778240",
+  "timestamp": "2026-09-20T17:00:30.354452",
+  "utterance": "Can everyone hear me?",
+  "transcript": "Can everyone hear me?",
+  "words": [
+    { "word": "can", "start": 2.0, "end": 2.08, "confidence": 0.99, "punctuated_word": "Can" },
+    { "word": "everyone", "start": 2.08, "end": 2.5, "confidence": 0.99, "punctuated_word": "everyone" },
+    { "word": "hear", "start": 2.5, "end": 2.7, "confidence": 0.99, "punctuated_word": "hear" },
+    { "word": "me", "start": 2.7, "end": 2.94, "confidence": 0.99, "punctuated_word": "me?" }
+  ],
+  "end_of_turn": true,
+  "turn_is_formatted": false,
+  "turn_order": 4,
+  "end_of_turn_confidence": null,
+  "transcription_mode": "sentence",
+  "custom_attributes": { "crm_id": "88421" }
+}

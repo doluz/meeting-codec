@@ -1,0 +1,20 @@
+{
+ "data": {
+  "transcripts": [
+   {
+    "id": "01KBFF0003",
+    "title": "Pricing review",
+    "date": 1796310000000,
+    "duration": 4.5,
+    "is_live": true
+   },
+   {
+    "id": "01KBFF0002",
+    "title": "Customer call: Acme",
+    "date": 1796209200000,
+    "duration": 21.25,
+    "is_live": false
+   }
+  ]
+ }
+}

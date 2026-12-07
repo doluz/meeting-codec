@@ -1,0 +1,11 @@
+{
+  "delta": [
+    {"kind": "done", "id": "A1", "text": "Pricing page draft shared", "span": "0:08-0:15"},
+    {"kind": "done", "id": "A2", "text": "Contract terms reviewed: 14 of the top 20 have a 12-month price lock", "span": "0:20-0:28"},
+    {"kind": "answer", "id": "Q1", "text": "Yes: existing customers keep their price for 6 months; price-locked ones for their full term", "span": "0:29-0:37"},
+    {"kind": "action", "text": "Write up the grandfathering rule for support", "owner": "Chloe", "span": "0:38-0:41"},
+    {"kind": "decision", "text": "Launch date is December 1", "span": "1:46-1:57"},
+    {"kind": "action", "text": "Own the press list and the announcement", "owner": "Chloe", "due": "2026-11-20", "span": "1:51-2:02"},
+    {"kind": "question", "text": "Do we need a plan-changed webhook before launch?", "owner": "Ben", "span": "2:03-2:12"}
+  ]
+}

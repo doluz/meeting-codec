@@ -1,0 +1,48 @@
+1
+00:00:04,000 --> 00:00:08,180
+Ana Ruiz: Welcome back. Quick launch sync. Ben, how is the pricing page?
+
+2
+00:00:08,880 --> 00:00:15,720
+Ben Kim: The draft is done. I shared it on Monday, it has the fifteen percent annual discount in it.
+
+3
+00:00:16,420 --> 00:00:20,220
+Ana Ruiz: Perfect, thank you. Chloe, did you get through the contracts?
+
+4
+00:00:20,920 --> 00:00:28,900
+Chloe Park: I did. Fourteen of the top twenty have a price lock for twelve months, so we have to grandfather them anyway.
+
+5
+00:00:29,600 --> 00:00:37,580
+Ana Ruiz: Then the answer is yes: existing customers keep their current price for six months, the locked ones for their full term.
+
+6
+00:00:38,280 --> 00:00:41,320
+Chloe Park: Makes sense. I'll write that up for support.
+
+7
+00:00:42,020 --> 00:00:45,820
+Ana Ruiz: Now the launch date. Can we do December first?
+
+8
+00:01:46,520 --> 00:01:51,080
+Ben Kim: December first is fine for engineering, the billing changes are already merged.
+
+9
+00:01:51,780 --> 00:01:58,240
+Ana Ruiz: Then the launch date is December first. Chloe, can you own the press list and the announcement?
+
+10
+00:01:58,940 --> 00:02:02,360
+Chloe Park: Yes. I'll have the press list by the twentieth.
+
+11
+00:02:03,060 --> 00:02:08,380
+Ben Kim: One open thing: do we need a new webhook for plan changes before launch?
+
+12
+00:02:09,080 --> 00:02:11,580
+Ana Ruiz: Let's figure that out next week.
+

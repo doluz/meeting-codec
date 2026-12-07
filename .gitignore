@@ -1,0 +1,14 @@
+# build output
+/dist/
+/mcodec
+/meeting-codec
+*.test
+*.out
+
+# npm / PyPI wrappers: downloaded binaries and build output
+packaging/npm/bin/native/
+packaging/npm/node_modules/
+packaging/pypi/dist/
+__pycache__/
+
+.DS_Store

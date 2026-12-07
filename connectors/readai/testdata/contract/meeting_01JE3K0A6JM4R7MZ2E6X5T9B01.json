@@ -1,0 +1,52 @@
+{
+ "id": "01JE3K0A6JM4R7MZ2E6X5T9B01",
+ "title": "Hiring loop debrief",
+ "start_time_ms": 1796117400000,
+ "end_time_ms": 1796118300000,
+ "scheduled_start_time_ms": 1796117400000,
+ "scheduled_end_time_ms": 1796119200000,
+ "participants": [
+  {
+   "name": "Alice Example",
+   "email": "alice@example.com",
+   "invited": true,
+   "attended": true
+  },
+  {
+   "name": "Bruno Silva",
+   "email": "bruno@example.com",
+   "invited": true,
+   "attended": true
+  }
+ ],
+ "owner": {
+  "name": "Alice Example",
+  "email": "alice@example.com"
+ },
+ "report_url": "https://app.read.ai/analytics/meetings/01JE3K0A6JM4R7MZ2E6X5T9B01",
+ "platform": "zoom",
+ "platform_id": "987654321",
+ "folders": [],
+ "live_enabled": false,
+ "transcript": {
+  "speakers": [
+   {
+    "name": "Alice Example"
+   },
+   {
+    "name": "Bruno Silva"
+   }
+  ],
+  "turns": [
+   {
+    "speaker": {
+     "name": "Bruno Silva"
+    },
+    "text": "Strong yes from me.",
+    "start_time_ms": 1796117400500,
+    "end_time_ms": 1796117402000
+   }
+  ],
+  "text": "[Bruno Silva]: Strong yes from me."
+ }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "doluz",
+  "owner": { "name": "doluz" },
+  "metadata": {
+    "description": "Plugins by doluz."
+  },
+  "plugins": [
+    {
+      "name": "meeting-codec",
+      "source": "./",
+      "description": "Answer questions about your meetings from a local encoded memory, within a token budget. Needs the mcodec binary on PATH.",
+      "version": "0.1.0",
+      "license": "Apache-2.0",
+      "keywords": ["meetings", "transcripts", "memory", "mcp"]
+    }
+  ]
+}

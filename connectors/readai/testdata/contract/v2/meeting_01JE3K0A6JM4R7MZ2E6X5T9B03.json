@@ -1,0 +1,60 @@
+{
+ "id": "01JE3K0A6JM4R7MZ2E6X5T9B03",
+ "title": "Roadmap planning",
+ "start_time_ms": 1796310000000,
+ "end_time_ms": 1796312400000,
+ "scheduled_start_time_ms": 1796310000000,
+ "scheduled_end_time_ms": 1796311800000,
+ "participants": [
+  {
+   "name": "Alice Example",
+   "email": "alice@example.com",
+   "invited": true,
+   "attended": true
+  },
+  {
+   "name": "Bruno Silva",
+   "email": "bruno@example.com",
+   "invited": true,
+   "attended": true
+  }
+ ],
+ "owner": {
+  "name": "Alice Example",
+  "email": "alice@example.com"
+ },
+ "report_url": "https://app.read.ai/analytics/meetings/01JE3K0A6JM4R7MZ2E6X5T9B03",
+ "platform": "zoom",
+ "platform_id": "987654321",
+ "folders": [],
+ "live_enabled": false,
+ "transcript": {
+  "speakers": [
+   {
+    "name": "Alice Example"
+   },
+   {
+    "name": "Bruno Silva"
+   }
+  ],
+  "turns": [
+   {
+    "speaker": {
+     "name": "Alice Example"
+    },
+    "text": "Okay, first the Q1 themes.",
+    "start_time_ms": 1796310000000,
+    "end_time_ms": 1796310002600
+   },
+   {
+    "speaker": {
+     "name": "Bruno Silva"
+    },
+    "text": "I have the draft list.",
+    "start_time_ms": 1796310003000,
+    "end_time_ms": 1796310005200
+   }
+  ],
+  "text": "[Alice Example]: Okay, first the Q1 themes.\n[Bruno Silva]: I have the draft list."
+ }
+}

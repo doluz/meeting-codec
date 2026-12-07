@@ -1,0 +1,60 @@
+{
+ "data": {
+  "transcript": {
+   "id": "01KBFF0002",
+   "title": "Customer call: Acme",
+   "date": 1796209200000,
+   "dateString": "2026-12-02T11:00:00.000Z",
+   "duration": 21.25,
+   "is_live": false,
+   "meeting_link": "https://zoom.us/j/81234567890",
+   "transcript_url": "https://app.fireflies.ai/view/01KBFF0002",
+   "organizer_email": "dana@acme.example",
+   "participants": [
+    "dana@acme.example",
+    "lee@vendor.example"
+   ],
+   "meeting_attendees": [
+    {
+     "displayName": "Dana Whitfield",
+     "email": "dana@acme.example",
+     "name": null
+    },
+    {
+     "displayName": "Lee Park",
+     "email": "lee@vendor.example",
+     "name": null
+    }
+   ],
+   "sentences": [
+    {
+     "index": 0,
+     "speaker_name": "Dana Whitfield",
+     "speaker_id": 0,
+     "raw_text": "thanks for joining everyone",
+     "text": "Thanks for joining, everyone.",
+     "start_time": 0.24,
+     "end_time": 4.12
+    },
+    {
+     "index": 1,
+     "speaker_name": "Lee Park",
+     "speaker_id": 1,
+     "raw_text": "happy to be here lets look at the renewal",
+     "text": "Happy to be here. Let's look at the renewal.",
+     "start_time": "4.5",
+     "end_time": "9.875"
+    },
+    {
+     "index": 2,
+     "speaker_name": "Dana Whitfield",
+     "speaker_id": 0,
+     "raw_text": "we need the new seat count by friday",
+     "text": "We need the new seat count by Friday.",
+     "start_time": 10.2,
+     "end_time": 15.0
+    }
+   ]
+  }
+ }
+}

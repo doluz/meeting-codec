@@ -1,0 +1,13 @@
+{
+  "delta": [
+    {"kind": "decision", "text": "Annual discount is 15%", "span": "0:22-0:33"},
+    {"kind": "question", "text": "Do existing customers keep the old monthly price (grandfathering)?", "owner": "Chloe", "span": "0:34-0:46"},
+    {"kind": "action", "text": "Draft the new pricing page", "owner": "Ben", "due": "2026-11-11", "span": "1:53-2:02"},
+    {"kind": "action", "text": "Pull contract terms for the top 20 accounts", "owner": "Chloe", "span": "2:03-2:09"},
+    {"kind": "decision", "text": "Free tier stays as it is", "span": "2:10-2:19"}
+  ],
+  "outline": [
+    {"span": "0:04-0:46", "topic": "Annual discount and grandfathering", "keywords": "annual discount, 15%, competitors, grandfathering"},
+    {"span": "0:47-2:22", "topic": "Pricing page and free tier", "keywords": "pricing page, contracts, free tier"}
+  ]
+}

@@ -1,0 +1,22 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "meeting-codec"
+version = "0.1.0"
+description = "Encode meeting transcripts into a local memory your agent can seek within a token budget. Wrapper that runs the meeting-codec binary."
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.9"
+classifiers = ["Environment :: Console", "Operating System :: MacOS", "Operating System :: POSIX :: Linux", "Operating System :: Microsoft :: Windows"]
+
+[project.urls]
+Homepage = "https://github.com/doluz/meeting-codec"
+
+[project.scripts]
+meeting-codec = "meeting_codec:main"
+mcodec = "meeting_codec:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/meeting_codec"]

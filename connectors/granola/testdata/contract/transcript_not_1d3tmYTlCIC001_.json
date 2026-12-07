@@ -1,0 +1,15 @@
+{
+ "transcript": [
+  {
+   "speaker": {
+    "source": "microphone",
+    "attribution": "me"
+   },
+   "text": "How is the new role going?",
+   "start_time": "2026-12-01T09:30:01Z",
+   "end_time": "2026-12-01T09:30:04Z"
+  }
+ ],
+ "hasMore": true,
+ "cursor": "t2"
+}

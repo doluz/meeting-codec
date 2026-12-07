@@ -1,0 +1,1 @@
+{"code":"TRANSCRIPT_TOO_LARGE","message":"Transcript is too large to include. Use GET /v1/notes/{note_id}/transcript.","requestId":"req_123","timestamp":"2026-12-05T09:00:00Z"}

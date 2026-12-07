@@ -1,0 +1,13 @@
+Pricing follow-up
+2026-11-18
+
+[00:00:04] Ana Ruiz: Pricing follow-up. I talked to five prospects this week and fifteen percent is not landing.
+[00:00:10] Ben Kim: Same from sales. Two deals asked for twenty percent explicitly.
+[00:00:14] Chloe Park: Twenty would match the two-months-free offers more cleanly too.
+[00:00:19] Ana Ruiz: Then let's change it. The annual discount is twenty percent, not fifteen. That replaces what we decided on the fourth.
+[00:00:27] Ben Kim: Okay. I'll update the pricing page to twenty percent by Friday the twenty-first.
+[00:00:32] Ana Ruiz: On the webhook question from last week: yes, we need a plan-changed webhook before launch.
+[00:00:39] Ben Kim: Then I'll spec the plan-changed webhook. Give me until the twenty-fifth.
+[00:00:44] Chloe Park: The press list is done, I sent it to Ana yesterday.
+[00:00:49] Ana Ruiz: I got it, thanks. And let's drop the separate launch blog post; the announcement email covers it.
+[00:00:56] Chloe Park: Fine by me, one less thing.

@@ -1,0 +1,45 @@
+{
+ "id": "not_1d3tmYTlCIC003",
+ "object": "note",
+ "title": "Quarterly budget review",
+ "owner": {
+  "name": "Alice Example",
+  "email": "alice@acme.example"
+ },
+ "created_at": "2026-12-03T15:31:00Z",
+ "updated_at": "2026-12-03T15:31:00Z",
+ "deleted_at": null,
+ "web_url": "https://notes.granola.ai/d/not_1d3tmYTlCIC003",
+ "attendees": [
+  {
+   "name": "Alice Example",
+   "email": "alice@acme.example"
+  }
+ ],
+ "calendar_event": {
+  "event_title": "Quarterly budget review",
+  "invitees": [
+   {
+    "email": "alice@acme.example"
+   }
+  ],
+  "organiser": "alice@acme.example",
+  "calendar_event_id": "evt_003",
+  "scheduled_start_time": "2026-12-03T15:00:00Z",
+  "scheduled_end_time": null
+ },
+ "summary_text": "Short summary.",
+ "summary_markdown": "Short summary.",
+ "attachments": [],
+ "transcript": [
+  {
+   "speaker": {
+    "source": "microphone",
+    "attribution": "me"
+   },
+   "text": "Budget is up five percent this quarter.",
+   "start_time": "2026-12-03T15:00:02Z",
+   "end_time": "2026-12-03T15:00:06Z"
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+{
+  "title": "Ops review",
+  "language": "es",
+  "entries": [
+    {"user": {"name": "Lucía", "email": "lucia@example.com"}, "content": "Empezamos.", "start_ms": 1000, "end_ms": 2500},
+    {"user": "Marco", "content": "Vale.", "startMs": 3000},
+    {"user": "Lucía", "content": "Siguiente punto.", "start_ms": 61000, "endMs": 64000}
+  ]
+}

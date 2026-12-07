@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="500" viewBox="0 0 960 500" role="img" aria-label="Meeting Codec: sources in, one encoded memory, readers out">
+<title>Meeting Codec: sources in, one encoded memory, readers out</title>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9198a1"/></marker></defs>
+<rect width="960" height="500" rx="12" fill="#0d1117"/>
+<text x="24.0" y="36.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.0" font-weight="600" fill="#9198a1" text-anchor="start">UPSTREAM</text>
+<rect x="24.0" y="50.0" width="200.0" height="52.0" rx="8.0" fill="#151b23" stroke="#3d444d" stroke-width="1"/>
+<text x="124.0" y="73.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.0" font-weight="600" fill="#e6edf3" text-anchor="middle">MeetStream</text>
+<text x="124.0" y="91.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.0" font-weight="400" fill="#9198a1" text-anchor="middle">API sync, live stream</text>
+<line x1="226.0" y1="76.0" x2="262.0" y2="76.0" stroke="#9198a1" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="24.0" y="114.0" width="200.0" height="52.0" rx="8.0" fill="#151b23" stroke="#3d444d" stroke-width="1"/>
+<text x="124.0" y="137.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.0" font-weight="600" fill="#e6edf3" text-anchor="middle">Fireflies · Fathom</text>
+<text x="124.0" y="155.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.0" font-weight="400" fill="#9198a1" text-anchor="middle">API connectors</text>
+<line x1="226.0" y1="140.0" x2="262.0" y2="140.0" stroke="#9198a1" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="24.0" y="178.0" width="200.0" height="52.0" rx="8.0" fill="#151b23" stroke="#3d444d" stroke-width="1"/>
+<text x="124.0" y="201.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.0" font-weight="600" fill="#e6edf3" text-anchor="middle">Read AI · Granola</text>
+<text x="124.0" y="219.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.0" font-weight="400" fill="#9198a1" text-anchor="middle">API connectors</text>
+<line x1="226.0" y1="204.0" x2="262.0" y2="204.0" stroke="#9198a1" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="24.0" y="242.0" width="200.0" height="52.0" rx="8.0" fill="#151b23" stroke="#3d444d" stroke-width="1"/>
+<text x="124.0" y="265.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.0" font-weight="600" fill="#e6edf3" text-anchor="middle">Otter</text>
+<text x="124.0" y="283.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.0" font-weight="400" fill="#9198a1" text-anchor="middle">export files</text>
+<line x1="226.0" y1="268.0" x2="262.0" y2="268.0" stroke="#9198a1" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="24.0" y="306.0" width="200.0" height="52.0" rx="8.0" fill="#151b23" stroke="#3d444d" stroke-width="1"/>
+<text x="124.0" y="329.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.0" font-weight="600" fill="#e6edf3" text-anchor="middle">Any JSON API</text>
+<text x="124.0" y="347.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.0" font-weight="400" fill="#9198a1" text-anchor="middle">one JSON adapter</text>
+<line x1="226.0" y1="332.0" x2="262.0" y2="332.0" stroke="#9198a1" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="24.0" y="370.0" width="200.0" height="52.0" rx="8.0" fill="#151b23" stroke="#3d444d" stroke-width="1"/>
+<text x="124.0" y="393.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.0" font-weight="600" fill="#e6edf3" text-anchor="middle">Any file</text>
+<text x="124.0" y="411.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.0" font-weight="400" fill="#9198a1" text-anchor="middle">.vtt .srt .txt .json .md</text>
+<line x1="226.0" y1="396.0" x2="262.0" y2="396.0" stroke="#9198a1" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="268.0" y="50.0" width="424.0" height="370.0" rx="12.0" fill="#0f1f33" stroke="#4493f8" stroke-width="1"/>
+<text x="480.0" y="76.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.0" font-weight="700" fill="#e6edf3" text-anchor="middle">Meeting Codec</text>
+<text x="480.0" y="94.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.0" font-weight="400" fill="#9198a1" text-anchor="middle">one Go binary, on your machine</text>
+<text x="284.0" y="120.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.0" font-weight="600" fill="#9198a1" text-anchor="start">ENCODE</text>
+<rect x="284.0" y="128.0" width="124.0" height="48.0" rx="8.0" fill="#0d1117" stroke="#3d444d" stroke-width="1"/>
+<text x="346.0" y="149.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.0" font-weight="600" fill="#e6edf3" text-anchor="middle">Normalize</text>
+<text x="346.0" y="167.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.0" font-weight="400" fill="#9198a1" text-anchor="middle">spans, revisions</text>
+<rect x="416.0" y="128.0" width="124.0" height="48.0" rx="8.0" fill="#0d1117" stroke="#3d444d" stroke-width="1"/>
+<text x="478.0" y="149.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.0" font-weight="600" fill="#e6edf3" text-anchor="middle">Resolve identity</text>
+<text x="478.0" y="167.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.0" font-weight="400" fill="#9198a1" text-anchor="middle">one person, any source</text>
+<rect x="548.0" y="128.0" width="124.0" height="48.0" rx="8.0" fill="#0d1117" stroke="#3d444d" stroke-width="1"/>
+<text x="610.0" y="149.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.0" font-weight="600" fill="#e6edf3" text-anchor="middle">Align</text>
+<text x="610.0" y="167.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.0" font-weight="400" fill="#9198a1" text-anchor="middle">merge duplicates</text>
+<rect x="284.0" y="186.0" width="392.0" height="30.0" rx="6.0" fill="#0d1117" stroke="#3d444d" stroke-width="1"/>
+<text x="480.0" y="206.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.0" font-weight="400" fill="#e6edf3" text-anchor="middle">Event log · append-only · every span hashed</text>
+<text x="284.0" y="240.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.0" font-weight="600" fill="#9198a1" text-anchor="start">BUILD</text>
+<rect x="284.0" y="250.0" width="124.0" height="64.0" rx="8.0" fill="#0d1117" stroke="#3d444d" stroke-width="1"/>
+<text x="346.0" y="279.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.0" font-weight="600" fill="#e6edf3" text-anchor="middle">Keyframe</text>
+<text x="346.0" y="297.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.0" font-weight="400" fill="#9198a1" text-anchor="middle">state now, ≤ 2k tokens</text>
+<rect x="416.0" y="250.0" width="124.0" height="64.0" rx="8.0" fill="#0d1117" stroke="#3d444d" stroke-width="1"/>
+<text x="478.0" y="279.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.0" font-weight="600" fill="#e6edf3" text-anchor="middle">Deltas</text>
+<text x="478.0" y="297.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.0" font-weight="400" fill="#9198a1" text-anchor="middle">outline + digest</text>
+<rect x="548.0" y="250.0" width="124.0" height="64.0" rx="8.0" fill="#0d1117" stroke="#3d444d" stroke-width="1"/>
+<text x="610.0" y="279.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.0" font-weight="600" fill="#e6edf3" text-anchor="middle">Graph</text>
+<text x="610.0" y="297.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.0" font-weight="400" fill="#9198a1" text-anchor="middle">who, what, when</text>
+<rect x="284.0" y="330.0" width="124.0" height="64.0" rx="8.0" fill="#0d1117" stroke="#3d444d" stroke-width="1"/>
+<text x="346.0" y="359.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.0" font-weight="600" fill="#e6edf3" text-anchor="middle">Seek index</text>
+<text x="346.0" y="377.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.0" font-weight="400" fill="#9198a1" text-anchor="middle">ranked, p99 17 ms</text>
+<rect x="416.0" y="330.0" width="124.0" height="64.0" rx="8.0" fill="#0d1117" stroke="#3d444d" stroke-width="1"/>
+<text x="478.0" y="359.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.0" font-weight="600" fill="#e6edf3" text-anchor="middle">Source</text>
+<text x="478.0" y="377.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.0" font-weight="400" fill="#9198a1" text-anchor="middle">compact transcript</text>
+<rect x="548.0" y="330.0" width="124.0" height="64.0" rx="8.0" fill="#0d1117" stroke="#3d444d" stroke-width="1"/>
+<text x="610.0" y="359.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.0" font-weight="600" fill="#e6edf3" text-anchor="middle">Archive</text>
+<text x="610.0" y="377.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.0" font-weight="400" fill="#9198a1" text-anchor="middle">verbatim, zstd</text>
+<text x="724.0" y="36.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.0" font-weight="600" fill="#9198a1" text-anchor="start">DOWNSTREAM</text>
+<line x1="694.0" y1="80.0" x2="728.0" y2="80.0" stroke="#9198a1" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="732.0" y="50.0" width="204.0" height="60.0" rx="8.0" fill="#151b23" stroke="#3d444d" stroke-width="1"/>
+<text x="834.0" y="77.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.0" font-weight="600" fill="#e6edf3" text-anchor="middle">Your agent</text>
+<text x="834.0" y="95.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.0" font-weight="400" fill="#9198a1" text-anchor="middle">Claude Code, Codex, Cursor</text>
+<line x1="694.0" y1="164.0" x2="728.0" y2="164.0" stroke="#9198a1" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="732.0" y="134.0" width="204.0" height="60.0" rx="8.0" fill="#151b23" stroke="#3d444d" stroke-width="1"/>
+<text x="834.0" y="161.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.0" font-weight="600" fill="#e6edf3" text-anchor="middle">MCP clients</text>
+<text x="834.0" y="179.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.0" font-weight="400" fill="#9198a1" text-anchor="middle">mcodec serve</text>
+<line x1="694.0" y1="248.0" x2="728.0" y2="248.0" stroke="#9198a1" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="732.0" y="218.0" width="204.0" height="60.0" rx="8.0" fill="#151b23" stroke="#3d444d" stroke-width="1"/>
+<text x="834.0" y="245.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.0" font-weight="600" fill="#e6edf3" text-anchor="middle">Memory tools</text>
+<text x="834.0" y="263.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.0" font-weight="400" fill="#9198a1" text-anchor="middle">Mem0, Zep, Letta, Cognee</text>
+<line x1="694.0" y1="332.0" x2="728.0" y2="332.0" stroke="#9198a1" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="732.0" y="302.0" width="204.0" height="60.0" rx="8.0" fill="#151b23" stroke="#3d444d" stroke-width="1"/>
+<text x="834.0" y="329.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.0" font-weight="600" fill="#e6edf3" text-anchor="middle">Notes vaults</text>
+<text x="834.0" y="347.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.0" font-weight="400" fill="#9198a1" text-anchor="middle">Obsidian, Markdown</text>
+<text x="480.0" y="456.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.0" font-weight="400" fill="#e6edf3" text-anchor="middle">Every item in every layer, and every export, carries its span:</text>
+<text x="480.0" y="478.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.0" font-weight="400" fill="#4493f8" text-anchor="middle">meeting@rev:start-end #hash</text>
+</svg>

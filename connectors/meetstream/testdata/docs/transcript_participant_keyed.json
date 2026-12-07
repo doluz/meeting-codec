@@ -1,0 +1,17 @@
+[
+  {
+    "participant": { "id": 100, "name": "Alice", "platform": "desktop", "extra_data": {} },
+    "words": [
+      { "text": "Hello everyone, let's get started.", "start_timestamp": { "relative": 0.5, "absolute": null }, "end_timestamp": { "relative": 3.2, "absolute": null } },
+      { "text": "First item is the launch date.", "start_timestamp": { "relative": 9.0, "absolute": null }, "end_timestamp": { "relative": 11.25, "absolute": null } }
+    ],
+    "language_code": "en"
+  },
+  {
+    "participant": { "id": 200, "name": "Bob", "platform": "desktop", "extra_data": {} },
+    "words": [
+      { "text": "Thanks Alice. I have the numbers ready.", "start_timestamp": { "relative": 3.6, "absolute": null }, "end_timestamp": { "relative": 8.4, "absolute": null } }
+    ],
+    "language_code": "en"
+  }
+]
