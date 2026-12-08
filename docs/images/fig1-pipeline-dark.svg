@@ -54,7 +54,7 @@
 <text x="610.0" y="297.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.0" font-weight="400" fill="#9198a1" text-anchor="middle">who, what, when</text>
 <rect x="284.0" y="330.0" width="124.0" height="64.0" rx="8.0" fill="#0d1117" stroke="#3d444d" stroke-width="1"/>
 <text x="346.0" y="359.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.0" font-weight="600" fill="#e6edf3" text-anchor="middle">Seek index</text>
-<text x="346.0" y="377.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.0" font-weight="400" fill="#9198a1" text-anchor="middle">ranked, p99 17 ms</text>
+<text x="346.0" y="377.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.0" font-weight="400" fill="#9198a1" text-anchor="middle">ranked, p99 39 ms</text>
 <rect x="416.0" y="330.0" width="124.0" height="64.0" rx="8.0" fill="#0d1117" stroke="#3d444d" stroke-width="1"/>
 <text x="478.0" y="359.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.0" font-weight="600" fill="#e6edf3" text-anchor="middle">Source</text>
 <text x="478.0" y="377.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.0" font-weight="400" fill="#9198a1" text-anchor="middle">compact transcript</text>

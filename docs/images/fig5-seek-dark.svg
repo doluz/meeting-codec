@@ -8,7 +8,7 @@
 <line x1="194.0" y1="180.0" x2="212.0" y2="180.0" stroke="#9198a1" stroke-width="1.5" marker-end="url(#arr)"/>
 <rect x="214.0" y="150.0" width="168.0" height="60.0" rx="8.0" fill="#0f1f33" stroke="#4493f8" stroke-width="1"/>
 <text x="298.0" y="177.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.0" font-weight="600" fill="#e6edf3" text-anchor="middle">Seek index</text>
-<text x="298.0" y="195.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.0" font-weight="400" fill="#9198a1" text-anchor="middle">0 model tokens · p99 17 ms</text>
+<text x="298.0" y="195.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.0" font-weight="400" fill="#9198a1" text-anchor="middle">0 model tokens · p99 39 ms</text>
 <line x1="384.0" y1="180.0" x2="402.0" y2="180.0" stroke="#9198a1" stroke-width="1.5" marker-end="url(#arr)"/>
 <rect x="404.0" y="150.0" width="168.0" height="60.0" rx="8.0" fill="#151b23" stroke="#3d444d" stroke-width="1"/>
 <text x="488.0" y="177.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.0" font-weight="600" fill="#e6edf3" text-anchor="middle">Hits</text>
@@ -28,5 +28,5 @@
 <line x1="868.0" y1="70.0" x2="868.0" y2="146.0" stroke="#9198a1" stroke-width="1.5" marker-end="url(#arr)"/>
 <text x="488.0" y="62.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.0" font-weight="400" fill="#9198a1" text-anchor="middle">about what is open or decided now: often answered from the keyframe, no seek</text>
 <text x="480.0" y="252.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.0" font-weight="600" fill="#e6edf3" text-anchor="middle">The codec picks each hit's size to fit the budget, the way a video player picks a bitrate.</text>
-<text x="480.0" y="274.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.0" font-weight="400" fill="#9198a1" text-anchor="middle">Seek returns a median of 1,482 tokens per question at 5 meetings and 1,486 at 500 (budget 1500).</text>
+<text x="480.0" y="274.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.0" font-weight="400" fill="#9198a1" text-anchor="middle">Seek returns a median of 1,481 tokens per question at 5 meetings and 1,485 at 500 (budget 1500).</text>
 </svg>

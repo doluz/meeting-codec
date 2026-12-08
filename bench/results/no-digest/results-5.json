@@ -1,0 +1,306 @@
+{
+  "questions": [
+    {
+      "kind": "current decision",
+      "text": "What is the current launch date?",
+      "evidence": [
+        "the launch date is april 7"
+      ]
+    },
+    {
+      "kind": "exact quote",
+      "text": "What exactly did Chloe say about the hiring plan recruiter numbers on 2026-01-09?",
+      "evidence": [
+        "one designer could work"
+      ]
+    },
+    {
+      "kind": "not found",
+      "text": "What did we decide about the logo redesign?",
+      "evidence": null
+    },
+    {
+      "kind": "when decided",
+      "text": "When did we last decide that the hiring plan is no new hires?",
+      "evidence": [
+        "the hiring plan is no new hires",
+        "2026-01-09"
+      ]
+    },
+    {
+      "kind": "who owns",
+      "text": "Who has to update the partner portal for the partner program, and by when?",
+      "evidence": [
+        "hana",
+        "2026-01-18"
+      ]
+    },
+    {
+      "kind": "current decision",
+      "text": "What is the current data retention?",
+      "evidence": [
+        "the data retention is 90 days"
+      ]
+    },
+    {
+      "kind": "not found",
+      "text": "What did we decide about the coffee machine?",
+      "evidence": null
+    },
+    {
+      "kind": "when decided",
+      "text": "When did we last decide that the partner program is no program?",
+      "evidence": [
+        "the partner program is no program",
+        "2026-01-07"
+      ]
+    },
+    {
+      "kind": "who owns",
+      "text": "Who has to update the job description for the hiring plan, and by when?",
+      "evidence": [
+        "ivan",
+        "2026-01-16"
+      ]
+    },
+    {
+      "kind": "current decision",
+      "text": "What is the current security audit?",
+      "evidence": [
+        "the security audit is drata"
+      ]
+    },
+    {
+      "kind": "not found",
+      "text": "What did we decide about the company offsite?",
+      "evidence": null
+    },
+    {
+      "kind": "when decided",
+      "text": "When did we last decide that the mobile app is react native?",
+      "evidence": [
+        "the mobile app is react native",
+        "2026-01-05"
+      ]
+    },
+    {
+      "kind": "who owns",
+      "text": "Who has to update the pricing page for the annual discount, and by when?",
+      "evidence": [
+        "ana",
+        "2026-01-20"
+      ]
+    },
+    {
+      "kind": "current decision",
+      "text": "What is the current hiring plan?",
+      "evidence": [
+        "the hiring plan is no new hires"
+      ]
+    },
+    {
+      "kind": "not found",
+      "text": "What did we decide about the kubernetes migration?",
+      "evidence": null
+    },
+    {
+      "kind": "when decided",
+      "text": "When did we last decide that the launch date is april 7?",
+      "evidence": [
+        "the launch date is april 7",
+        "2026-01-06"
+      ]
+    },
+    {
+      "kind": "who owns",
+      "text": "Who has to update the launch checklist for the launch date, and by when?",
+      "evidence": [
+        "ivan",
+        "2026-01-15"
+      ]
+    },
+    {
+      "kind": "current decision",
+      "text": "What is the current annual discount?",
+      "evidence": [
+        "the annual discount is 15 percent"
+      ]
+    },
+    {
+      "kind": "not found",
+      "text": "What did we decide about the office move?",
+      "evidence": null
+    },
+    {
+      "kind": "who owns",
+      "text": "Who has to update the job description for the hiring plan, and by when?",
+      "evidence": [
+        "jade",
+        "2026-01-20"
+      ]
+    },
+    {
+      "kind": "current decision",
+      "text": "What is the current partner program?",
+      "evidence": [
+        "the partner program is 30 percent revenue share"
+      ]
+    },
+    {
+      "kind": "not found",
+      "text": "What did we decide about the parental leave policy?",
+      "evidence": null
+    },
+    {
+      "kind": "current decision",
+      "text": "What is the current mobile app?",
+      "evidence": [
+        "the mobile app is react native"
+      ]
+    }
+  ],
+  "report": {
+    "meetings": 5,
+    "hours": 2.513534444444444,
+    "questions": 23,
+    "budget": 1500,
+    "keyframe_tokens": 261,
+    "questions_per_session": 5,
+    "questions_per_meeting": 2,
+    "no_digest": true,
+    "answered_from_keyframe": 0,
+    "digest_tokens_per_meeting": 0,
+    "bytes_per_hour": 151001,
+    "ways": [
+      {
+        "way": "paste",
+        "retrieved_n": 23,
+        "median_tokens": 47966,
+        "p90_tokens": 47966,
+        "mean_tokens": 47966,
+        "retrieved": 1,
+        "retrieved_ci95_low": 0.8568788745827374,
+        "retrieved_ci95_high": 1,
+        "fits_200k": 1,
+        "per_kind": {
+          "current decision": 1,
+          "exact quote": 1,
+          "not found": 1,
+          "when decided": 1,
+          "who owns": 1
+        }
+      },
+      {
+        "way": "grep",
+        "retrieved_n": 23,
+        "median_tokens": 11903,
+        "p90_tokens": 18134,
+        "mean_tokens": 10301.478260869566,
+        "retrieved": 1,
+        "retrieved_ci95_low": 0.8568788745827374,
+        "retrieved_ci95_high": 1,
+        "fits_200k": 1,
+        "per_kind": {
+          "current decision": 1,
+          "exact quote": 1,
+          "not found": 1,
+          "when decided": 1,
+          "who owns": 1
+        }
+      },
+      {
+        "way": "seek",
+        "retrieved_n": 14,
+        "median_tokens": 1483,
+        "p90_tokens": 1500,
+        "mean_tokens": 1181.1739130434783,
+        "retrieved": 0.6086956521739131,
+        "retrieved_ci95_low": 0.4078517960374599,
+        "retrieved_ci95_high": 0.7784262201761787,
+        "fits_200k": 1,
+        "per_kind": {
+          "exact quote": 1,
+          "not found": 1,
+          "when decided": 0.5,
+          "who owns": 1
+        },
+        "p99_ms": 6.929
+      },
+      {
+        "way": "codec",
+        "retrieved_n": 14,
+        "median_tokens": 1744,
+        "p90_tokens": 1761,
+        "mean_tokens": 1442.7391304347825,
+        "retrieved": 0.6086956521739131,
+        "retrieved_ci95_low": 0.4078517960374599,
+        "retrieved_ci95_high": 0.7784262201761787,
+        "fits_200k": 1,
+        "per_kind": {
+          "exact quote": 1,
+          "not found": 1,
+          "when decided": 0.5,
+          "who owns": 1
+        }
+      },
+      {
+        "way": "codec-no-oracle",
+        "retrieved_n": 14,
+        "median_tokens": 1744,
+        "p90_tokens": 1761,
+        "mean_tokens": 1442.7391304347825,
+        "retrieved": 0.6086956521739131,
+        "retrieved_ci95_low": 0.4078517960374599,
+        "retrieved_ci95_high": 0.7784262201761787,
+        "fits_200k": 1,
+        "per_kind": {
+          "exact quote": 1,
+          "not found": 1,
+          "when decided": 0.5,
+          "who owns": 1
+        }
+      },
+      {
+        "way": "codec-per-session",
+        "retrieved_n": 14,
+        "median_tokens": 1535,
+        "p90_tokens": 1552,
+        "mean_tokens": 1233.1739130434783,
+        "retrieved": 0.6086956521739131,
+        "retrieved_ci95_low": 0.4078517960374599,
+        "retrieved_ci95_high": 0.7784262201761787,
+        "fits_200k": 1,
+        "per_kind": {
+          "exact quote": 1,
+          "not found": 1,
+          "when decided": 0.5,
+          "who owns": 1
+        }
+      },
+      {
+        "way": "codec-all-in",
+        "retrieved_n": 14,
+        "median_tokens": 1535,
+        "p90_tokens": 1552,
+        "mean_tokens": 1233.1739130434783,
+        "retrieved": 0.6086956521739131,
+        "retrieved_ci95_low": 0.4078517960374599,
+        "retrieved_ci95_high": 0.7784262201761787,
+        "fits_200k": 1,
+        "per_kind": {
+          "exact quote": 1,
+          "not found": 1,
+          "when decided": 0.5,
+          "who owns": 1
+        }
+      }
+    ],
+    "questions_by_kind": {
+      "current decision": 7,
+      "exact quote": 1,
+      "not found": 6,
+      "when decided": 4,
+      "who owns": 5
+    }
+  }
+}

@@ -68,14 +68,16 @@ Meeting Codec does the narrowing locally, with no model tokens, so the agent rea
   <img alt="Bar chart, log scale: median tokens an agent reads per question. Paste every transcript versus Meeting Codec at 1, 5, 40 and 500 meetings. The numbers are in the table below." src="docs/images/fig2-tokens-light.svg">
 </picture>
 
-*Figure 2. Tokens an agent reads to answer one question (median), measured with the harness in [bench/](bench/). Codec numbers include the keyframe.*
+*Figure 2. Tokens an agent reads to answer one question (median), measured with the harness in [bench/](bench/). Codec numbers are seek plus the keyframe once per 5-question session.*
 
-| Meetings (30 min each) | Paste every transcript | Meeting Codec | Seek alone |
-|---:|---:|---:|---:|
-| 1 | 9,386 | 301 | 84 |
-| 5 | 47,966 | 1,500 | 1,482 |
-| 40 | 382,422 | 1,990 | 1,490 |
-| 500 | 4,810,954 | 3,369 | 1,486 |
+| Meetings (30 min each) | Paste every transcript | Meeting Codec, per session | Meeting Codec, all in | Seek, no keyframe |
+|---:|---:|---:|---:|---:|
+| 1 | 9,386 | 131 | 4,076 | 84 |
+| 5 | 47,966 | 1,793 | 5,960 | 1,481 |
+| 40 | 382,422 | 1,865 | 6,092 | 1,489 |
+| 500 | 4,810,954 | 1,864 | 6,127 | 1,485 |
+
+Per session: seek plus the keyframe loaded once per 5-question session. All in: the same plus the one-time digest cost (about 8.5k tokens per meeting) spread over 2 questions per meeting.
 
 ## The bitrate ladder
 
@@ -241,39 +243,53 @@ Any quote an agent gives you can be checked against the words that were said:
 
 ## Benchmark
 
-The harness in [bench/](bench/) builds synthetic meetings (12 people, 15 topics, decisions that get reversed, actions that get done, quotes), writes the digests an agent would write, and asks questions four ways: paste every transcript, grep, seek alone, and the full codec (the keyframe, then seek if the keyframe doesn't hold the evidence). It counts the tokens each way puts in front of the agent and whether that text holds the evidence for the right answer.
+The harness in [bench/](bench/) builds synthetic meetings (12 people, 15 topics, decisions that get reversed, actions that get done, quotes), applies the digests an agent would write (made from the generator's ground truth), and asks every question several ways. It counts the tokens each way puts in front of the agent and whether that text holds the evidence for the right answer.
 
-**20 meetings (10 hours), 42 questions, budget 1500**
-
-| Way | Median tokens | p90 tokens | vs paste | Retrieved |
-|---|---:|---:|---:|---:|
-| paste | 193,200 | 193,200 | 1× | 100% |
-| grep | 23,567 | 55,123 | 1/8 | 100% |
-| seek | 1,489 | 1,498 | 1/130 | 100% |
-| codec | 1,905 | 3,401 | 1/101 | 100% |
+| Way | What the agent reads per question |
+|---|---|
+| paste | every transcript |
+| grep | every line holding a word of the question |
+| seek, transcripts only | `mcodec seek` over transcripts and outlines, no digests (run with `-no-digest`) |
+| seek | `mcodec seek`, digests included |
+| codec, per session | `seek`, plus the keyframe loaded once per 5-question session |
+| codec, all in | the same, plus the one-time digest cost spread over 2 questions per meeting |
 
 **500 meetings (251 hours), 176 questions, budget 1500**
 
-| Way | Median tokens | p90 tokens | vs paste | Retrieved | Fits a 200k context |
-|---|---:|---:|---:|---:|---:|
-| paste | 4,810,954 | 4,810,954 | 1× | 100% | 0% |
-| grep | 1,000,096 | 1,524,848 | 1/5 | 100% | 3% |
-| seek | 1,486 | 1,498 | 1/3238 | 97% | 100% |
-| codec | 3,369 | 3,387 | 1/1428 | 97% | 100% |
+| Way | Median tokens | vs paste | Retrieved | 95% CI |
+|---|---:|---:|---:|---:|
+| paste | 4,810,954 | 1× | 100% | 98–100% |
+| grep | 1,000,096 | 1/5 | 100% | 98–100% |
+| seek, transcripts only | 1,490 | 1/3229 | 61% | 54–68% |
+| seek | 1,485 | 1/3240 | 97% | 93–98% |
+| codec, per session | 1,864 | 1/2581 | 97% | 94–99% |
+| codec, all in | 6,127 | 1/785 | 97% | 94–99% |
 
-At 500 meetings seek misses 5 of 87 exact-quote questions and 1 of 15 current-decision questions; the keyframe holds that decision, so the codec gets it. The keyframe is 1,890 tokens and answers 39 of the 176 questions with no seek. Per-kind tables are in [bench/results/](bench/results/).
+**20 meetings (10 hours), 42 questions, budget 1500**
+
+| Way | Median tokens | vs paste | Retrieved | 95% CI |
+|---|---:|---:|---:|---:|
+| paste | 193,200 | 1× | 100% | 92–100% |
+| grep | 23,567 | 1/8 | 100% | 92–100% |
+| seek, transcripts only | 1,490 | 1/130 | 48% | 33–62% |
+| seek | 1,486 | 1/130 | 100% | 92–100% |
+| codec, per session | 1,862 | 1/104 | 100% | 92–100% |
+| codec, all in | 6,117 | 1/32 | 100% | 92–100% |
+
+What the digests buy: without them, seek finds the current decision for 0 of 15 questions at 500 meetings and the date of the last decision for 18% of them; with them, 93–100%. Exact quotes are found either way (94–98%). The keyframe (about 1,900 tokens) holds the current decision that seek misses at 500 meetings. Full per-kind tables, including the keyframe-plus-seek-every-time row, are in [bench/results/](bench/results/) and [bench/results/no-digest/](bench/results/no-digest/).
 
 On 500 synthetic meetings: cold seek p50 9.4 ms and p99 12.5 ms, `state` p50 4.9 ms (test T17, Apple silicon laptop), and the folder takes 315 KiB per hour of meetings.
 
 What these numbers are, and aren't:
 
-- **Retrieved is an upper bound on accuracy, not accuracy.** It says the text in front of the agent holds the evidence. Runs with an agent in the loop (answer correct, citation correct) are not done yet.
+- **Retrieved is an upper bound on accuracy, not accuracy.** It says the text in front of the agent holds the evidence. Runs with an agent in the loop (answer correct, citation verified) are not done yet, so no accuracy is claimed.
+- **The digests are ideal.** They come from the generator's ground truth. Digests an agent writes will miss and misphrase some items; measuring that is the next benchmark.
 - **The meetings are synthetic.** Real meetings are less repetitive and less dense; the harness and the questions are published so anyone can rerun them.
-- **Tokens are estimated**, with an estimator calibrated never to count fewer tokens than tiktoken `cl100k_base` or `o200k_base` on 592 samples (and at least 15% more on any sample of 20 tokens or more). Claude's tokenizer was not measured.
-- The digest cost (about 8.5k tokens per meeting, once) is not included in the per-question numbers.
+- **Tokens are estimated**, with an estimator calibrated never to count fewer tokens than tiktoken `cl100k_base` or `o200k_base` on 592 samples (and at least 15% more on any sample of 20 tokens or more). Claude's tokenizer was not measured. Retries and the agent's own reasoning are not counted.
 
 ```bash
 go run ./bench -meetings 20 -questions 50
+go run ./bench -meetings 20 -questions 50 -no-digest
 go run ./bench -meetings 500 -questions 200 -out bench/results
 ```
 
