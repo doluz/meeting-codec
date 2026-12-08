@@ -7,7 +7,7 @@
    "dateString": "2026-12-03T15:00:00.000Z",
    "duration": 21.25,
    "is_live": true,
-   "meeting_link": "https://meet.google.com/pri-cing-rev",
+   "meeting_link": "https://meet.example.invalid/pri-cing-rev",
    "transcript_url": "https://app.fireflies.ai/view/01KBFF0003",
    "organizer_email": "sam@vendor.example",
    "participants": [

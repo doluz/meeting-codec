@@ -7,7 +7,7 @@
    "dateString": "2026-12-02T11:00:00.000Z",
    "duration": 21.25,
    "is_live": false,
-   "meeting_link": "https://zoom.us/j/81234567890",
+   "meeting_link": "https://zoom.example.invalid/j/81234567890",
    "transcript_url": "https://app.fireflies.ai/view/01KBFF0002",
    "organizer_email": "dana@acme.example",
    "participants": [

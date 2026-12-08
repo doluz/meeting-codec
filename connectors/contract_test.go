@@ -219,7 +219,7 @@ func cases() []contractCase {
 			since:    day("2026-12-02T00:00:00Z"),
 			sinceIDs: []string{"ms-bot-0003", "ms-bot-0002"},
 			spots: []spot{{
-				id: "ms-bot-0003", title: "Launch sync", url: "https://meet.google.com/qrs-tuvw-xyz",
+				id: "ms-bot-0003", title: "Launch sync", url: "https://meet.example.invalid/qrs-tuvw-xyz",
 				started: "2026-12-03T15:00:00Z", utterances: 4,
 				checks: []wantUtt{
 					{i: 0, speaker: "Jane Smith", start: 2000, end: 9500, text: "Can everyone hear me? Let's start with the launch plan."},
@@ -278,7 +278,7 @@ func cases() []contractCase {
 			since:    day("2026-12-02T00:00:00Z"),
 			sinceIDs: []string{"01KBFF0003", "01KBFF0002"},
 			spots: []spot{{
-				id: "01KBFF0002", title: "Customer call: Acme", url: "https://zoom.us/j/81234567890",
+				id: "01KBFF0002", title: "Customer call: Acme", url: "https://zoom.example.invalid/j/81234567890",
 				started: "2026-12-02T11:00:00Z", utterances: 3,
 				checks: []wantUtt{
 					{i: 0, speaker: "Dana Whitfield", start: 240, end: 4120, text: "Thanks for joining, everyone."},

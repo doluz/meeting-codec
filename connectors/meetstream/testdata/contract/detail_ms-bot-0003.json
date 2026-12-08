@@ -5,7 +5,7 @@
   "TranscriptStatus": "Success",
   "bot_id": "ms-bot-0003",
   "bot_name": "Launch sync",
-  "meeting_link": "https://meet.google.com/qrs-tuvw-xyz",
+  "meeting_link": "https://meet.example.invalid/qrs-tuvw-xyz",
   "status": "Done",
   "transcript_id": "tr-0003"
  }
