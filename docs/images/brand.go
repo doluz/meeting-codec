@@ -5,10 +5,10 @@
 //
 //	go run ./docs/images/brand.go
 //
-// The strip lists sources and readers by name. Vendor logos go in only for
-// shipped connectors, from each vendor's own press kit and under its brand
-// rules; put them in docs/images/logos/<slug>.svg and they are used instead
-// of the name.
+// The strip lists sources and readers by name, with a logo beside the name
+// when docs/images/logos holds one (docs/images/logos/SOURCES.md says where
+// each came from). Logos go in only for products Meeting Codec ships support
+// for.
 package main
 
 import (
@@ -32,28 +32,46 @@ var themes = []theme{
 const sans = `-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif`
 const mono = `ui-monospace, SFMono-Regular, Menlo, Consolas, monospace`
 
-type item struct{ slug, name, note string }
+// item is one tile. logos are file names under docs/images/logos without
+// .svg; a missing file is skipped and the tile shows the name only.
+type item struct {
+	name, note string
+	logos      []string
+}
 
 var sources = []item{
-	{"meetstream", "MeetStream", "live"},
-	{"fireflies", "Fireflies", "API"},
-	{"fathom", "Fathom", "API"},
-	{"readai", "Read AI", "API"},
-	{"granola", "Granola", "API"},
-	{"otter", "Otter", "export"},
-	{"platforms", "Zoom · Meet · Teams", "transcripts"},
-	{"files", ".vtt .srt .txt .json", "any file"},
+	{"MeetStream", "live", []string{"meetstream"}},
+	{"Fireflies", "API", nil},
+	{"Fathom", "API", nil},
+	{"Read AI", "API", nil},
+	{"Granola", "API", nil},
+	{"Otter", "export", nil},
+	{"Zoom · Meet · Teams", "transcripts", nil},
+	{".vtt .srt .txt .json", "any file", nil},
 }
 
 var readers = []item{
-	{"claude-code", "Claude Code", "skill + plugin"},
-	{"codex", "Codex", "skill"},
-	{"gemini-cli", "Gemini CLI", "skill"},
-	{"cursor", "Cursor", "skill"},
-	{"copilot-cli", "GitHub Copilot CLI", "skill"},
-	{"mcp", "Any MCP client", "mcodec serve"},
-	{"memory", "Memory tools", "Mem0 · Zep · Letta · Cognee"},
-	{"obsidian", "Obsidian", "export"},
+	{"Claude Code", "skill + plugin", []string{"claude-code"}},
+	{"Codex", "skill", nil},
+	{"Gemini CLI", "skill", []string{"gemini-cli"}},
+	{"Cursor", "skill", []string{"cursor"}},
+	{"GitHub Copilot CLI", "skill", []string{"copilot-cli"}},
+	{"Any MCP client", "mcodec serve", []string{"mcp"}},
+	{"Memory tools", "Mem0 · Zep · Letta · Cognee", nil},
+	{"Obsidian", "export", []string{"obsidian"}},
+}
+
+// logoColor is the brand colour of each single-colour mark. "fg" marks are
+// black, so they take the theme's text colour and stay visible on dark
+// backgrounds; "" keeps the file's own colours.
+var logoColor = map[string]string{
+	"claude-code": "#D97757",
+	"gemini-cli":  "#8E75B2",
+	"obsidian":    "#7C3AED",
+	"cursor":      "fg",
+	"copilot-cli": "fg",
+	"mcp":         "fg",
+	"meetstream":  "",
 }
 
 func main() {
@@ -106,6 +124,7 @@ func hero(t theme) string {
 func worksWith(root string, t theme) string {
 	const w = 880
 	const tileW, tileH, gap, cols = 211, 58, 12, 4
+	const ls, lgap = 22, 6 // logo size and the gap between two logos
 	rows := func(n int) int { return (n + cols - 1) / cols }
 	h := 40 + rows(len(sources))*(tileH+gap) + 44 + rows(len(readers))*(tileH+gap) + 8
 	var b strings.Builder
@@ -118,16 +137,37 @@ func worksWith(root string, t theme) string {
 			cx := (i % cols) * (tileW + gap)
 			cy := y + (i/cols)*(tileH+gap)
 			stroke := t.line
-			if it.slug == "meetstream" {
+			if it.name == "MeetStream" {
 				stroke = t.accent
 			}
 			fmt.Fprintf(&b, `<rect x="%d.5" y="%d.5" width="%d" height="%d" rx="10" fill="%s" stroke="%s"/>`, cx, cy, tileW-1, tileH-1, t.panel, stroke)
-			if logo := readLogo(root, it.slug); logo != "" {
-				fmt.Fprintf(&b, `<svg x="%d" y="%d" width="%d" height="26" viewBox="%s" preserveAspectRatio="xMidYMid meet">%s</svg>`, cx+16, cy+9, tileW-32, logoViewBox(logo), logoBody(logo))
-			} else {
-				fmt.Fprintf(&b, `<text x="%d" y="%d" text-anchor="middle" font-family="%s" font-size="15" font-weight="600" fill="%s">%s</text>`, cx+tileW/2, cy+27, sans, t.fg, html.EscapeString(it.name))
+			type mark struct{ slug, svg string }
+			var marks []mark
+			for _, slug := range it.logos {
+				if svg := readLogo(root, slug); svg != "" {
+					marks = append(marks, mark{slug, svg})
+				}
 			}
-			fmt.Fprintf(&b, `<text x="%d" y="%d" text-anchor="middle" font-family="%s" font-size="12" fill="%s">%s</text>`, cx+tileW/2, cy+46, sans, t.muted, html.EscapeString(it.note))
+			// Logos sit at the left; the name and note are centred in the
+			// space that is left.
+			lw := 0
+			if len(marks) > 0 {
+				lw = len(marks)*ls + (len(marks)-1)*lgap + 8
+			}
+			for j, m := range marks {
+				attr := ""
+				switch fill := logoColor[m.slug]; fill {
+				case "":
+				case "fg":
+					attr = ` fill="` + t.fg + `"`
+				default:
+					attr = ` fill="` + fill + `"`
+				}
+				fmt.Fprintf(&b, `<svg x="%d" y="%d" width="%d" height="%d" viewBox="%s"%s>%s</svg>`, cx+14+j*(ls+lgap), cy+(tileH-ls)/2, ls, ls, logoViewBox(m.svg), attr, logoBody(m.svg))
+			}
+			tx := cx + 14 + lw + (tileW-28-lw)/2
+			fmt.Fprintf(&b, `<text x="%d" y="%d" text-anchor="middle" font-family="%s" font-size="15" font-weight="600" fill="%s">%s</text>`, tx, cy+26, sans, t.fg, html.EscapeString(it.name))
+			fmt.Fprintf(&b, `<text x="%d" y="%d" text-anchor="middle" font-family="%s" font-size="12" fill="%s">%s</text>`, tx, cy+45, sans, t.muted, html.EscapeString(it.note))
 		}
 		y += rows(len(items))*(tileH+gap) + 30
 	}
@@ -162,13 +202,24 @@ func logoViewBox(s string) string {
 	return "0 0 24 24"
 }
 
+// logoBody returns what is inside the outer <svg>, without its <title>.
 func logoBody(s string) string {
-	start := strings.Index(s, ">")
-	end := strings.LastIndex(s, "</svg>")
-	if start < 0 || end < 0 {
+	start := strings.Index(s, "<svg")
+	if start < 0 {
 		return ""
 	}
-	return s[start+1 : end]
+	open := strings.Index(s[start:], ">")
+	end := strings.LastIndex(s, "</svg>")
+	if open < 0 || end < 0 {
+		return ""
+	}
+	body := s[start+open+1 : end]
+	if i := strings.Index(body, "<title>"); i >= 0 {
+		if j := strings.Index(body, "</title>"); j > i {
+			body = body[:i] + body[j+len("</title>"):]
+		}
+	}
+	return body
 }
 
 func must(err error) {
