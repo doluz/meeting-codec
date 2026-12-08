@@ -61,6 +61,7 @@ func main() {
 	out := flag.String("out", "", "folder for results.json and results.md (empty = stdout only)")
 	show := flag.String("show", "", "print the seek output for questions of this kind (debugging)")
 	keep := flag.String("keep", "", "build the memory in this folder and keep it (debugging)")
+	noDigest := flag.Bool("no-digest", false, "do not apply digests: seek reads transcripts and outlines only (the spec's seek-alone baseline)")
 	flag.Parse()
 
 	ctx := context.Background()
@@ -74,14 +75,14 @@ func main() {
 	c, err := codec.Open(filepath.Join(dir, "mem"))
 	must(err)
 	ms := synth.Generate(*seed, *nMeetings, time.Date(2026, 1, 5, 0, 0, 0, 0, time.UTC), *minutes)
-	digestTokens := load(ctx, c, ms)
+	digestTokens := load(ctx, c, ms, !*noDigest)
 
 	qs := questions(ms, *nQuestions, *seed)
 	paste, pasteTexts := pasteAll(ms)
 	keyframe, _ := c.Store.ReadFile(store.KeyframeFile)
 	kfTokens := tokens.Estimate(string(keyframe))
 
-	ways := []*Result{{Way: "paste"}, {Way: "grep"}, {Way: "seek"}, {Way: "codec"}}
+	ways := []*Result{{Way: "paste"}, {Way: "grep"}, {Way: "seek"}, {Way: "codec"}, {Way: "codec-no-oracle"}}
 	for _, w := range ways {
 		w.PerKind = map[string]float64{}
 	}
@@ -112,6 +113,10 @@ func main() {
 			fromKeyframe++
 		}
 		record(ways[3], q, read, tokens.Estimate(read))
+		// codec without the oracle: an agent cannot know the keyframe holds the
+		// evidence, so it reads the keyframe and always seeks.
+		both := string(keyframe) + "\n" + s
+		record(ways[4], q, both, tokens.Estimate(both))
 	}
 	for _, w := range ways {
 		finish(w, len(qs), kindN)
@@ -143,7 +148,7 @@ func main() {
 // load encodes the meetings and applies their ground-truth digests, the way
 // an agent would through the skill. It returns the tokens an agent spends to
 // write the digests: reading each transcript.md plus writing the digest.
-func load(ctx context.Context, c *codec.Codec, ms []*synth.Meeting) int {
+func load(ctx context.Context, c *codec.Codec, ms []*synth.Meeting, digests bool) int {
 	var ts []*format.Transcript
 	for _, m := range ms {
 		ts = append(ts, m.T)
@@ -159,6 +164,9 @@ func load(ctx context.Context, c *codec.Codec, ms []*synth.Meeting) int {
 		ids[m.Sources[0].SourceID] = id
 	}
 	total := 0
+	if !digests {
+		return 0
+	}
 	for _, m := range ms {
 		in := &codec.DigestInput{Meeting: ids[m.T.SourceID], By: "bench"}
 		for _, r := range m.Digest() {
