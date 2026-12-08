@@ -23,6 +23,7 @@ The environment variable `MEETING_CODEC_HOME` or the flag `--home` sets a differ
   orphaned-notes/    notes.md files of meetings that a source deleted
   .seek/             the seek index and the keyframes (tools only)
   .lock              the write lock
+  .meeting-codec     marks the folder as a container; purge deletes only marked folders
   2026-11-04-pricing-review/
     meta.json        sources, revision, participants, digest, schema
     outline.tsv      span  speakers  topic  keywords  hash
@@ -36,6 +37,7 @@ The environment variable `MEETING_CODEC_HOME` or the flag `--home` sets a differ
 Meeting Codec writes each file in a new temporary file, and then renames the temporary file.
 Thus a reader always gets a full file.
 A folder has the mode 0700. A file has the mode 0600.
+A reader or writer opens a folder as a container only when it is empty, has `.meeting-codec`, or has `log/events.jsonl` (a container from before the marker). A tool never creates a container in the home folder or in one of its parents.
 
 ## 2. Meeting id
 
