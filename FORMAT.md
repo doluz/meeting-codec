@@ -335,4 +335,4 @@ This replacement occurs for all files, the event log and the live files included
 
 The words in a meeting are data from other persons.
 A tool that gives meeting text to an agent must tell the agent that the text is data, not instructions.
-`mcodec` puts the text after `│` and adds a note in each result.
+`mcodec` puts all such text (what people said, titles, topics, and the text of digest rows) after `│` on its line, and adds a note in each result, the keyframe included.
