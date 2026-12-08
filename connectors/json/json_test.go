@@ -3,6 +3,9 @@ package json
 import (
 	"context"
 	stdjson "encoding/json"
+	"io"
+	"net/http"
+	"net/http/httptest"
 	"os"
 	"path/filepath"
 	"strings"
@@ -89,5 +92,33 @@ func TestSingleFileAndErrors(t *testing.T) {
 	c, _ = New(core.Config{Extra: map[string]string{"path": filepath.Join(dir, "missing.json")}})
 	if _, err := c.Fetch(context.Background(), core.Ref{SourceID: "x"}); err == nil {
 		t.Errorf("fetch from a missing file succeeded")
+	}
+}
+
+// A feed whose next link points at another host is refused, and the other
+// host never sees the user's key.
+func TestNextLinkToOtherHostRefused(t *testing.T) {
+	const key = "sk-live-abc123"
+	var otherHit, leaked bool
+	other := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		otherHit = true
+		leaked = leaked || r.Header.Get("Authorization") != ""
+		io.WriteString(w, `{"meetings":[]}`)
+	}))
+	defer other.Close()
+	home := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		io.WriteString(w, `{"meetings":[],"next":"`+other.URL+`/steal"}`)
+	}))
+	defer home.Close()
+	c, err := New(core.Config{APIKey: key, Extra: map[string]string{"url": home.URL + "/feed"}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	_, err = c.List(context.Background(), time.Time{})
+	if err == nil || !strings.Contains(err.Error(), "refusing") {
+		t.Fatalf("err %v, want a refusal", err)
+	}
+	if otherHit || leaked {
+		t.Fatalf("other host contacted (hit=%v, key sent=%v)", otherHit, leaked)
 	}
 }

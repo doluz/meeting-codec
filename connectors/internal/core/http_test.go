@@ -204,3 +204,38 @@ func TestParseTime(t *testing.T) {
 		t.Errorf("garbage parsed")
 	}
 }
+
+// A request to another origin (for example a "next" link a response points
+// at) must not carry the user's key.
+func TestAuthHeaderOnlyToAuthOrigin(t *testing.T) {
+	const key = "sk-live-abc123"
+	var leaked atomic.Bool
+	other := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.Header.Get("Authorization") != "" {
+			leaked.Store(true)
+		}
+		io.WriteString(w, `{}`)
+	}))
+	defer other.Close()
+	home := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.Header.Get("Authorization") != "Bearer "+key {
+			t.Errorf("auth header not sent to its own origin")
+		}
+		io.WriteString(w, `{}`)
+	}))
+	defer home.Close()
+
+	for _, base := range []string{home.URL, ""} {
+		c := NewClient("src", Config{BaseURL: base, APIKey: key}, "")
+		c.Header.Set("Authorization", "Bearer "+key)
+		if _, err := c.Do(context.Background(), Request{Path: home.URL + "/a"}); err != nil {
+			t.Fatal(err)
+		}
+		if _, err := c.Do(context.Background(), Request{Path: other.URL + "/b"}); err != nil {
+			t.Fatal(err)
+		}
+		if leaked.Load() {
+			t.Fatalf("base %q: key sent to another origin", base)
+		}
+	}
+}

@@ -47,8 +47,37 @@ type Client struct {
 	Source  string // connector name, used in errors
 	BaseURL string // joined with relative request paths
 	HTTP    *http.Client
-	Header  http.Header // sent on every request (auth goes here)
+	Header  http.Header // sent only to the auth origin (auth goes here)
 	Secret  string      // removed from error excerpts
+
+	// AuthOrigin is the only scheme://host[:port] that receives Header.
+	// Empty means the origin of BaseURL, or, when BaseURL is empty, the
+	// origin of the first request. A request to any other origin (a "next"
+	// link from a response, say) is sent without Header, so a source can
+	// never redirect the user's key to another host.
+	AuthOrigin string
+}
+
+// Origin returns scheme://host[:port] of raw in lower case, or "" if raw
+// does not parse as an absolute URL.
+func Origin(raw string) string {
+	u, err := url.Parse(raw)
+	if err != nil || u.Scheme == "" || u.Host == "" {
+		return ""
+	}
+	return strings.ToLower(u.Scheme + "://" + u.Host)
+}
+
+// authOrigin pins and returns the origin allowed to receive Header.
+func (c *Client) authOrigin(u string) string {
+	if c.AuthOrigin == "" {
+		if c.BaseURL != "" {
+			c.AuthOrigin = Origin(c.BaseURL)
+		} else {
+			c.AuthOrigin = Origin(u)
+		}
+	}
+	return c.AuthOrigin
 }
 
 // NewClient builds a client for source from cfg. base is used when
@@ -214,9 +243,11 @@ func (c *Client) once(ctx context.Context, method, u string, body []byte) (*Resp
 	if err != nil {
 		return nil, err
 	}
-	for k, vs := range c.Header {
-		for _, v := range vs {
-			req.Header.Add(k, v)
+	if o := Origin(u); o != "" && o == c.authOrigin(u) {
+		for k, vs := range c.Header {
+			for _, v := range vs {
+				req.Header.Add(k, v)
+			}
 		}
 	}
 	req.Header.Set("User-Agent", UserAgent())
