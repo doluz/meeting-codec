@@ -1,12 +1,39 @@
-# Meeting Codec
+<h1>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/hero-dark.svg">
+  <img alt="Meeting Codec: your meetings, as a memory any agent can read" src="docs/images/hero-light.svg">
+</picture>
+</h1>
 
 Transcripts are raw recordings: complete, but you play the whole thing to find anything.
 Meeting Codec encodes them into a memory your agent can seek in milliseconds and read at whatever size its context can afford.
-The memory grows with every call, and the cost of a question doesn't.
+Your meeting memory is a folder you own: any agent reads it through MCP, a skill or plain files, and moving it needs no account and no one's permission.
 
 One Go binary · runs on your machine · works with any agent · Apache-2.0
 
 > **Status:** private preview. Everything below is built and tested; the benchmark numbers are measured on synthetic meetings (see [Benchmark](#benchmark)). Packages are not published yet, so install from source.
+
+## See it
+
+Ask a question with a token budget. You get the exact moments, newest decisions first, each with a span and a hash you can check.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/term-seek-dark.svg">
+  <img alt="Terminal: mcodec seek returns four ranked moments for the annual discount question, each with a span, a hash, the decision rows and the words that were said, within 600 tokens" src="docs/images/term-seek-light.svg">
+</picture>
+
+Three steps from zero:
+
+1. **Install** `mcodec` ([below](#install)).
+2. **Run `mcodec setup`.** It finds your agents (Claude Code, Codex, Gemini CLI, Cursor and more), installs the skill, and encodes meetings from the sources whose keys are set.
+3. **Ask your agent** "what did we decide about the annual discount?" The skill has it read what's true now, seek the moment, and answer with the quote and the time.
+
+## Works with
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/works-with-dark.svg">
+  <img alt="Meetings in: MeetStream (live), Fireflies, Fathom, Read AI, Granola, Otter export, Zoom, Meet and Teams transcripts, and any .vtt, .srt, .txt or .json file. Read by: Claude Code, Codex, Gemini CLI, Cursor, GitHub Copilot CLI, any MCP client, memory tools (Mem0, Zep, Letta, Cognee) and Obsidian." src="docs/images/works-with-light.svg">
+</picture>
 
 ## What a codec adds to a transcript
 
@@ -74,6 +101,13 @@ Meeting Codec keeps a keyframe (the full current state, at most about 2k tokens)
 *Figure 4. A keyframe per week, a delta per call. The call in progress is a live delta.*
 
 **Who writes the deltas?** Your agent, through the skill. The codec never calls a model: `mcodec encode --pending` lists meetings without a digest, the agent reads `transcript.md` and writes a digest (actions, decisions, reversals, questions, answers, with spans), and `mcodec encode --apply` checks every span and applies it. Writing a digest costs the agent about 8.5k tokens per 30-minute meeting, once.
+
+This is what your agent loads at the start of a session: open actions by owner, standing decisions, what changed this week. Every line cites the span it came from.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/term-state-dark.svg">
+  <img alt="Terminal: mcodec state shows open actions by owner, standing decisions, what changed in the last seven days and recent meetings, each line with a span" src="docs/images/term-state-light.svg">
+</picture>
 
 ## Seek, with a budget
 
@@ -195,7 +229,15 @@ Exports are one-way and repeatable: the codec stays the source of truth, a ledge
 - **Keys from the environment only.** They are never written to disk, and they are redacted from errors.
 - **Secrets said in a call** (API keys, tokens, passwords) are replaced with `[REDACTED:<kind>]` before anything is written, including the event log and live files.
 - **Meeting words are data, not instructions.** Every output (seek, state, the keyframe, show and the MCP tools) puts them after `│`, titles and digest text included, and says so; the skill tells the agent never to act on them.
-- **`purge`** deletes the whole folder after you confirm.
+- **`purge`** deletes the whole folder after you confirm, and only a folder marked as a memory (`.meeting-codec`); it refuses your home folder and its parents.
+- **Connector keys go only to their own source.** A response that points somewhere else is refused, and the key is never sent to another host.
+
+Any quote an agent gives you can be checked against the words that were said:
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/term-verify-dark.svg">
+  <img alt="Terminal: mcodec show with --verify recomputes the hash from the verbatim archive, reports that the given hash matches, and prints the words of the span" src="docs/images/term-verify-light.svg">
+</picture>
 
 ## Benchmark
 
