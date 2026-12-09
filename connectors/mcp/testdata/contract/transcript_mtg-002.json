@@ -1,0 +1,47 @@
+{
+ "jsonrpc": "2.0",
+ "id": 1,
+ "result": {
+  "content": [
+   {
+    "type": "text",
+    "text": "{\"title\": \"Customer call\", \"url\": \"https://meet.example.invalid/abc-defg-hij\", \"participants\": [{\"name\": \"Dana Whitfield\", \"email\": \"dana@acme.example\"}, {\"name\": \"Lee Park\", \"email\": \"lee@prospect.example\"}], \"transcript\": [{\"speaker\": \"Dana Whitfield\", \"start_ms\": 240, \"end_ms\": 4120, \"text\": \"Thanks for joining, everyone.\"}, {\"speaker\": \"Lee Park\", \"start_ms\": 4500, \"end_ms\": 9875, \"text\": \"Happy to be here. Let's look at the renewal.\"}, {\"speaker\": \"Dana Whitfield\", \"start_ms\": 10200, \"end_ms\": 15000, \"text\": \"We need the new seat count by Friday.\"}]}"
+   }
+  ],
+  "structuredContent": {
+   "title": "Customer call",
+   "url": "https://meet.example.invalid/abc-defg-hij",
+   "participants": [
+    {
+     "name": "Dana Whitfield",
+     "email": "dana@acme.example"
+    },
+    {
+     "name": "Lee Park",
+     "email": "lee@prospect.example"
+    }
+   ],
+   "transcript": [
+    {
+     "speaker": "Dana Whitfield",
+     "start_ms": 240,
+     "end_ms": 4120,
+     "text": "Thanks for joining, everyone."
+    },
+    {
+     "speaker": "Lee Park",
+     "start_ms": 4500,
+     "end_ms": 9875,
+     "text": "Happy to be here. Let's look at the renewal."
+    },
+    {
+     "speaker": "Dana Whitfield",
+     "start_ms": 10200,
+     "end_ms": 15000,
+     "text": "We need the new seat count by Friday."
+    }
+   ]
+  },
+  "isError": false
+ }
+}

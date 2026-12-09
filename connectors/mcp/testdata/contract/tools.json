@@ -1,0 +1,43 @@
+{
+ "jsonrpc": "2.0",
+ "id": 1,
+ "result": {
+  "tools": [
+   {
+    "name": "list_meetings",
+    "description": "List meetings",
+    "inputSchema": {
+     "type": "object"
+    },
+    "annotations": {
+     "readOnlyHint": true
+    }
+   },
+   {
+    "name": "get_transcript",
+    "description": "One transcript",
+    "inputSchema": {
+     "type": "object",
+     "properties": {
+      "meeting_id": {
+       "type": "string"
+      }
+     }
+    },
+    "annotations": {
+     "readOnlyHint": true
+    }
+   },
+   {
+    "name": "delete_meeting",
+    "description": "Delete",
+    "inputSchema": {
+     "type": "object"
+    },
+    "annotations": {
+     "destructiveHint": true
+    }
+   }
+  ]
+ }
+}

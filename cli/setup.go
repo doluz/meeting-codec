@@ -82,7 +82,7 @@ Every change is idempotent. Edited config files are backed up once
 				}
 				if len(cfg.Sources) > 0 && !noEncode {
 					g.say("First encode from %d source(s); this can take a few minutes...", len(cfg.Sources))
-					r, err := encodeOnce(cmd.Context(), g, c, "", "", nil, false, true)
+					r, err := encodeOnce(cmd.Context(), g, c, "", "", nil, nil, false, true)
 					if err != nil {
 						g.say("encode: %v (run `mcodec encode` again later)", err)
 					}

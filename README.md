@@ -33,7 +33,7 @@ Three steps from zero:
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/works-with-dark.svg">
-  <img alt="Meetings in: Fathom, Fireflies, Granola, MeetStream (API and live), Otter export, Read AI, Zoom, Meet and Teams transcripts, and any .vtt, .srt, .txt or .json file. Read by: Claude Code, Codex, Gemini CLI, Cursor, GitHub Copilot CLI, any MCP client, memory tools (Mem0, Zep, Letta, Cognee) and Obsidian." src="docs/images/works-with-light.svg">
+  <img alt="Meetings in: Fathom, Fireflies, Granola, MeetStream (API and live), Otter export, Read AI, Zoom, Meet and Teams transcripts, any .vtt, .srt, .txt or .json file, any JSON API, and any meeting tool's own MCP server. Read by: Claude Code, Codex, Gemini CLI, Cursor, GitHub Copilot CLI, any MCP client, memory tools (Mem0, Zep, Letta, Cognee) and Obsidian." src="docs/images/works-with-light.svg">
 </picture>
 
 ## What a codec adds to a transcript
@@ -208,9 +208,28 @@ Plus `show` (print a span's words and check its hash), `setup`, `serve` (an MCP 
 | Read AI | REST API (open beta), OAuth access token; experimental | `READAI_ACCESS_TOKEN` |
 | Any JSON API | one documented JSON shape; point it at a URL or folder | `MEETING_CODEC_JSON_TOKEN` (optional) |
 | Any file | `.vtt` `.srt` `.txt` `.json` `.md` | none |
-| A notetaker's own MCP server | planned: read meetings through the MCP server a notetaker already runs (Granola and Fireflies publish one), with the same contract test | the server's own sign-in |
+| Any meeting tool's MCP server | the tool's own MCP server, over HTTP or as a local stdio command; read tools only | `MEETING_CODEC_MCP_TOKEN`, or `token_env` per server |
 
 Every connector does one thing: turn a source's transcript into the codec's shape (speaker, start, end, text, source id, revision). Identity resolution and alignment happen once, after that, for every source alike. Each API connector passes the same contract test against recorded fixtures: speakers, timings, revisions, deletion, pagination, rate limits and expired tokens.
+
+### Reading through a tool's own MCP server
+
+Many meeting tools run an MCP server for agents. The `mcp` source is a client for any of them: you name the tool that lists meetings and the tool that returns one transcript, and Meeting Codec calls only those two.
+
+```bash
+mcodec encode --from mcp --opt label=notes \
+  --opt url=https://mcp.example.com/mcp \
+  --opt list_tool=list_meetings --opt fetch_tool=get_transcript --opt id_arg=meeting_id
+```
+
+- **Finding the tools.** Leave out `list_tool` or `fetch_tool` and the error lists the server's tools.
+- **One source per server.** `label` makes the source `mcp-<label>`. Deletions are checked per source, so give every server its own label.
+- **Local servers.** `--opt command="npx -y some-mcp-server"` starts the server and speaks to it over stdio. It is stopped when the encode ends.
+- **Read only.** A tool the server marks as destructive or not read-only is refused. So is a tool whose name starts with a write verb (create, update, delete, send, and so on). No other tool is ever called.
+- **Results.** Structured content, JSON in text, and plain-text transcripts (timed lines, `Name: text`, WebVTT) all go through the same readers as files. Where the list does not use the default field names, set `items`, `id_field`, `start_field`, `rev_field` and `cursor_field`.
+- **Running it every time.** Add the source to `config.json` with its settings under `"options"`. Tokens stay in the environment; `token_env` names the variable for that server.
+
+Some servers sign in only through a browser (OAuth). Pass the access token in the environment for now; a built-in sign-in is planned.
 
 ## Downstream: who reads it
 
@@ -235,6 +254,7 @@ Exports are one-way and repeatable: the codec stays the source of truth, a ledge
 - **Meeting words are data, not instructions.** Every output (seek, state, the keyframe, show and the MCP tools) puts them after `│`, titles and digest text included, and says so; the skill tells the agent never to act on them.
 - **`purge`** deletes the whole folder after you confirm, and only a folder marked as a memory (`.meeting-codec`); it refuses your home folder and its parents.
 - **Connector keys go only to their own source.** A response that points somewhere else is refused, and the key is never sent to another host.
+- **MCP sources are read only.** Only the two tools you name are called, and write tools are refused.
 
 Any quote an agent gives you can be checked against the words that were said:
 

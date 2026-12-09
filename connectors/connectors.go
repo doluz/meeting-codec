@@ -19,6 +19,7 @@ import (
 	"github.com/doluz/meeting-codec/connectors/granola"
 	"github.com/doluz/meeting-codec/connectors/internal/core"
 	jsonsrc "github.com/doluz/meeting-codec/connectors/json"
+	mcpsrc "github.com/doluz/meeting-codec/connectors/mcp"
 	"github.com/doluz/meeting-codec/connectors/meetstream"
 	"github.com/doluz/meeting-codec/connectors/otter"
 	"github.com/doluz/meeting-codec/connectors/readai"
@@ -75,6 +76,8 @@ var registry = []entry{
 		func(c Config) (Connector, error) { return otter.New(c) }},
 	{Info{Name: "json", Description: "any JSON feed or folder in the codec's transcript shape (Extra url or path)", KeyEnv: "MEETING_CODEC_JSON_TOKEN"},
 		func(c Config) (Connector, error) { return jsonsrc.New(c) }},
+	{Info{Name: "mcp", Description: "any meeting tool's own MCP server, read-only (Extra url or command, list_tool, fetch_tool)", KeyEnv: "MEETING_CODEC_MCP_TOKEN"},
+		func(c Config) (Connector, error) { return mcpsrc.New(c) }},
 }
 
 // New returns the connector called name.

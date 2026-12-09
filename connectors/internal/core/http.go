@@ -99,6 +99,10 @@ type Request struct {
 	Path   string     // relative to BaseURL, or an absolute http(s) URL
 	Query  url.Values // merged into the URL query
 	Body   any        // JSON-encoded when not nil
+	// Header is added to this request only, after the defaults (so it can
+	// replace Accept). Unlike Client.Header it goes to any origin, so it
+	// must never carry a credential.
+	Header http.Header
 }
 
 // Response is a finished API call.
@@ -181,7 +185,7 @@ func (c *Client) Do(ctx context.Context, r Request) (*Response, error) {
 	}
 	var waited time.Duration
 	for try := 1; ; try++ {
-		resp, err := c.once(ctx, method, u, body)
+		resp, err := c.once(ctx, method, u, body, r.Header)
 		if ctxErr := ctx.Err(); ctxErr != nil {
 			return nil, fmt.Errorf("%s: %w", c.Source, ctxErr)
 		}
@@ -234,7 +238,7 @@ func (c *Client) GetJSON(ctx context.Context, path string, q url.Values, out any
 	return resp, nil
 }
 
-func (c *Client) once(ctx context.Context, method, u string, body []byte) (*Response, error) {
+func (c *Client) once(ctx context.Context, method, u string, body []byte, extra http.Header) (*Response, error) {
 	var rd io.Reader
 	if body != nil {
 		rd = bytes.NewReader(body)
@@ -254,6 +258,12 @@ func (c *Client) once(ctx context.Context, method, u string, body []byte) (*Resp
 	req.Header.Set("Accept", "application/json")
 	if body != nil {
 		req.Header.Set("Content-Type", "application/json")
+	}
+	for k, vs := range extra {
+		req.Header.Del(k)
+		for _, v := range vs {
+			req.Header.Add(k, v)
+		}
 	}
 	res, err := c.HTTP.Do(req)
 	if err != nil {

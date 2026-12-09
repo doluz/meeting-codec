@@ -48,6 +48,8 @@ var sources = []item{
 	{"Read AI", "API", nil},
 	{"Zoom · Meet · Teams", "transcripts", nil},
 	{".vtt .srt .txt .json", "any file", nil},
+	{"Any JSON API", "one documented shape", nil},
+	{"Any MCP server", "read tools only", []string{"mcp"}},
 }
 
 var readers = []item{

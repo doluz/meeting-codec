@@ -449,6 +449,83 @@ func cases() []contractCase {
 			changed: "m-03", newText: "due tomorrow morning", same: "m-02",
 			deleted: "m-01", flagged: true,
 		},
+		{
+			name: "mcp",
+			base: func(u string) string { return u + "/mcp" },
+			extra: func(string) map[string]string {
+				return map[string]string{"list_tool": "list_meetings", "fetch_tool": "get_transcript", "id_arg": "meeting_id"}
+			},
+			auth: [2]string{"Authorization", "Bearer " + testKey},
+			router: func(t *testing.T, r *http.Request, body []byte) route {
+				if r.Method != http.MethodPost || r.URL.Path != "/mcp" {
+					return route{}
+				}
+				if a := r.Header.Get("Accept"); !strings.Contains(a, "application/json") || !strings.Contains(a, "text/event-stream") {
+					t.Errorf("Accept = %q, want application/json and text/event-stream", a)
+				}
+				var req struct {
+					Method string `json:"method"`
+					Params struct {
+						Name      string            `json:"name"`
+						Arguments map[string]string `json:"arguments"`
+					} `json:"params"`
+				}
+				if err := json.Unmarshal(body, &req); err != nil {
+					t.Errorf("JSON-RPC body: %v", err)
+					return route{}
+				}
+				if req.Method != "initialize" && r.Header.Get("MCP-Protocol-Version") != "2025-06-18" {
+					t.Errorf("%s without MCP-Protocol-Version", req.Method)
+				}
+				switch req.Method {
+				case "initialize":
+					return route{file: "initialize.json"}
+				case "notifications/initialized":
+					return route{file: "accepted.json"}
+				case "tools/list":
+					return route{file: "tools.json"}
+				case "tools/call":
+					switch req.Params.Name {
+					case "list_meetings":
+						switch req.Params.Arguments["cursor"] {
+						case "":
+							return route{"list_page1.json", true}
+						case "p2":
+							return route{"list_page2.json", true}
+						}
+					case "get_transcript":
+						return route{file: "transcript_" + req.Params.Arguments["meeting_id"] + ".json"}
+					default:
+						t.Errorf("called tool %q", req.Params.Name)
+					}
+				}
+				return route{}
+			},
+			wantIDs:  []string{"mtg-003", "mtg-002", "mtg-001"},
+			since:    day("2026-12-02T00:00:00Z"),
+			sinceIDs: []string{"mtg-003", "mtg-002"},
+			spots: []spot{{
+				id: "mtg-002", title: "Customer call", url: "https://meet.example.invalid/abc-defg-hij",
+				started: "2026-12-02T11:00:00Z", utterances: 3,
+				checks: []wantUtt{
+					{i: 0, speaker: "Dana Whitfield", start: 240, end: 4120, text: "Thanks for joining, everyone."},
+					{i: 1, speaker: "Lee Park", start: 4500, end: 9875, text: "Happy to be here. Let's look at the renewal."},
+					{i: 2, speaker: "Dana Whitfield", start: 10200, end: 15000, text: "We need the new seat count by Friday."},
+				},
+				participants: 2, firstPerson: format.Participant{Name: "Dana Whitfield", Email: "dana@acme.example"},
+				payloadHas: `"structuredContent"`,
+			}, {
+				id: "mtg-003", title: "Pricing follow-up", started: "2026-12-03T15:00:00Z", utterances: 3, // plain text with timed lines
+				checks: []wantUtt{
+					{i: 0, speaker: "Jane Smith", start: 2000, end: 9000, text: "Let's settle the annual discount."},
+					{i: 1, speaker: "Ravi Kumar", start: 9000, end: 21000, text: "Fifteen percent for annual plans."},
+				},
+				payloadHas: `"type":"text"`,
+			}},
+			also:    []string{"mtg-001"}, // JSON sent as text content
+			changed: "mtg-003", newText: "new tiers start in January", same: "mtg-002",
+			deleted: "mtg-001",
+		},
 	}
 }
 

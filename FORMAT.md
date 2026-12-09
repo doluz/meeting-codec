@@ -182,6 +182,8 @@ If a crash stops a write, the next run reads the journal and completes the work.
 
 `config.json` lists the sources that `mcodec encode` uses when you give no `--from`.
 The file does not contain API keys. The keys come from environment variables only.
+A source can carry connector settings under `"options"` (string keys and values), for example the `mcp` source's `label`, `url` or `command`, `list_tool` and `fetch_tool`. The option `token_env` names the environment variable that holds that source's token.
+An `mcp` source with a `label` is named `mcp-<label>` in `meta.json` and the event log, so two servers stay separate sources.
 
 ### 4.8 exports/&lt;target&gt;.tsv
 

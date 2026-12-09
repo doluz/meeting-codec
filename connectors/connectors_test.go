@@ -8,7 +8,7 @@ import (
 )
 
 func TestRegistry(t *testing.T) {
-	want := []string{"meetstream", "fireflies", "fathom", "readai", "granola", "otter", "json"}
+	want := []string{"meetstream", "fireflies", "fathom", "readai", "granola", "otter", "json", "mcp"}
 	infos := connectors.Names()
 	if len(infos) != len(want) {
 		t.Fatalf("Names() = %+v", infos)

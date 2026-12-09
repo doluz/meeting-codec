@@ -1,0 +1,13 @@
+{
+ "jsonrpc": "2.0",
+ "id": 1,
+ "result": {
+  "content": [
+   {
+    "type": "text",
+    "text": "[00:00:02] Jane Smith: Let's settle the annual discount.\n[00:00:09] Ravi Kumar: Twelve percent, and new tiers start in January.\n[00:00:21] Jane Smith: Agreed. I will update the price list.\n"
+   }
+  ],
+  "isError": false
+ }
+}

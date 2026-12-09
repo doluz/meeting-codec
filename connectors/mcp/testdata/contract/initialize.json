@@ -1,0 +1,14 @@
+{
+ "jsonrpc": "2.0",
+ "id": 1,
+ "result": {
+  "protocolVersion": "2025-06-18",
+  "capabilities": {
+   "tools": {}
+  },
+  "serverInfo": {
+   "name": "fake-notetaker",
+   "version": "1.0"
+  }
+ }
+}
