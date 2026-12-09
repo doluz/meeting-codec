@@ -51,7 +51,8 @@
 //	fetch_args   JSON object merged into every fetch_tool call
 //
 // Config.APIKey (MEETING_CODEC_MCP_TOKEN) is sent as a bearer token on the
-// HTTP transport only, and only to the url's origin.
+// HTTP transport only, and only to the url's origin. Without it, a sign-in
+// saved by Login (`mcodec login`, see oauth.go) is used and refreshed.
 package mcp
 
 import (
@@ -346,12 +347,50 @@ func (c *Connector) transport() (transport, error) {
 		c.t = t
 		return t, nil
 	}
-	cl := core.NewClient(name, c.cfg, c.cfg.Get("url", c.cfg.BaseURL))
+	u := c.cfg.Get("url", c.cfg.BaseURL)
+	cl := core.NewClient(name, c.cfg, u)
+	h := &httpTransport{c: cl, hint: c.loginHint(u)}
 	if c.cfg.APIKey != "" {
 		cl.Header.Set("Authorization", "Bearer "+c.cfg.APIKey)
+	} else {
+		tok, err := c.savedSignIn(u)
+		if err != nil {
+			return nil, err
+		}
+		if tok != nil {
+			cl.Auth, h.oauth = tok.get, tok
+		}
 	}
-	c.t = &httpTransport{c: cl}
+	c.t = h
 	return c.t, nil
+}
+
+func (c *Connector) loginHint(u string) string {
+	if l := c.cfg.Get("label", ""); l != "" {
+		return fmt.Sprintf("sign in with: mcodec login %s --label %s", u, l)
+	}
+	return "sign in with: mcodec login " + u
+}
+
+// savedSignIn loads the token file that `mcodec login` saved for this
+// server, or returns nil when there is none.
+func (c *Connector) savedSignIn(u string) (*oauthToken, error) {
+	path := tokenPath(AuthDir(), c.cfg.Get("label", ""), u)
+	tf, err := loadToken(path)
+	if errors.Is(err, os.ErrNotExist) {
+		return nil, nil
+	}
+	if err != nil {
+		return nil, err
+	}
+	if !sameURL(tf.URL, u) {
+		return nil, fmt.Errorf("%s: %w: the saved sign-in %s is for %s, not %s; %s", name, core.ErrAuth, path, tf.URL, u, c.loginHint(u))
+	}
+	hc := c.cfg.HTTP
+	if hc == nil {
+		hc = &http.Client{Timeout: 30 * time.Second}
+	}
+	return &oauthToken{path: path, tf: tf, hc: hc, hint: c.loginHint(u), now: time.Now}, nil
 }
 
 // ensure connects, initializes and checks the two tools once per connector.
@@ -604,6 +643,8 @@ func rpcErr(m *rpcMessage, method string) error {
 // id 1: each POST carries exactly one request, so ids never overlap.
 type httpTransport struct {
 	c       *core.Client
+	oauth   *oauthToken // nil without a saved sign-in
+	hint    string      // how to sign in, for a 401
 	mu      sync.Mutex
 	session string
 	version string
@@ -635,6 +676,14 @@ func (h *httpTransport) headers(method string) http.Header {
 func (h *httpTransport) post(ctx context.Context, msg rpcMessage) (*core.Response, error) {
 	hd := h.headers(msg.Method)
 	resp, err := h.c.Do(ctx, core.Request{Method: http.MethodPost, Body: msg, Header: hd})
+	if err != nil && core.HasStatus(err, http.StatusUnauthorized) {
+		if h.oauth != nil && h.oauth.reject() { // refresh once and resend
+			resp, err = h.c.Do(ctx, core.Request{Method: http.MethodPost, Body: msg, Header: hd})
+		}
+		if err != nil && core.HasStatus(err, http.StatusUnauthorized) && h.c.Header.Get("Authorization") == "" {
+			err = fmt.Errorf("%w; %s", err, h.hint)
+		}
+	}
 	if err != nil && hd.Get("Mcp-Session-Id") != "" && core.HasStatus(err, http.StatusNotFound) {
 		return nil, errSessionGone
 	}

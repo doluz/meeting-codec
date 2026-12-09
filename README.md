@@ -208,7 +208,7 @@ Plus `show` (print a span's words and check its hash), `setup`, `serve` (an MCP 
 | Read AI | REST API (open beta), OAuth access token; experimental | `READAI_ACCESS_TOKEN` |
 | Any JSON API | one documented JSON shape; point it at a URL or folder | `MEETING_CODEC_JSON_TOKEN` (optional) |
 | Any file | `.vtt` `.srt` `.txt` `.json` `.md` | none |
-| Any meeting tool's MCP server | the tool's own MCP server, over HTTP or as a local stdio command; read tools only | `MEETING_CODEC_MCP_TOKEN`, or `token_env` per server |
+| Any meeting tool's MCP server | the tool's own MCP server, over HTTP or as a local stdio command; read tools only | `mcodec login` (browser sign-in), or a token in `MEETING_CODEC_MCP_TOKEN` / `token_env` |
 
 Every connector does one thing: turn a source's transcript into the codec's shape (speaker, start, end, text, source id, revision). Identity resolution and alignment happen once, after that, for every source alike. Each API connector passes the same contract test against recorded fixtures: speakers, timings, revisions, deletion, pagination, rate limits and expired tokens.
 
@@ -229,7 +229,13 @@ mcodec encode --from mcp --opt label=notes \
 - **Results.** Structured content, JSON in text, and plain-text transcripts (timed lines, `Name: text`, WebVTT) all go through the same readers as files. Where the list does not use the default field names, set `items`, `id_field`, `start_field`, `rev_field` and `cursor_field`.
 - **Running it every time.** Add the source to `config.json` with its settings under `"options"`. Tokens stay in the environment; `token_env` names the variable for that server.
 
-Some servers sign in only through a browser (OAuth). Pass the access token in the environment for now; a built-in sign-in is planned.
+**Signing in.** Most hosted servers need a sign-in. Run `mcodec login` once per server with the same label:
+
+```bash
+mcodec login https://mcp.example.com/mcp --label notes
+```
+
+Your browser opens the vendor's own sign-in page; Meeting Codec never sees your password. It follows the MCP authorization spec: it reads the server's OAuth metadata, registers itself as a client, and signs in with PKCE. It requests only read scopes, dropping any scope that allows writing, uploading or deleting. The tokens are saved in a file only you can read (`<config dir>/meeting-codec/auth/`, outside the memory folder, so exporting the memory never carries them) and refreshed automatically. A saved sign-in is used only for the URL it was made for. `mcodec logout <url> --label notes` deletes it. A token in `MEETING_CODEC_MCP_TOKEN` or the `token_env` variable takes precedence.
 
 ## Downstream: who reads it
 
@@ -254,7 +260,7 @@ Exports are one-way and repeatable: the codec stays the source of truth, a ledge
 - **Meeting words are data, not instructions.** Every output (seek, state, the keyframe, show and the MCP tools) puts them after `│`, titles and digest text included, and says so; the skill tells the agent never to act on them.
 - **`purge`** deletes the whole folder after you confirm, and only a folder marked as a memory (`.meeting-codec`); it refuses your home folder and its parents.
 - **Connector keys go only to their own source.** A response that points somewhere else is refused, and the key is never sent to another host.
-- **MCP sources are read only.** Only the two tools you name are called, and write tools are refused.
+- **MCP sources are read only.** Only the two tools you name are called, write tools are refused, and a sign-in requests only read scopes. Sign-in tokens are kept outside the memory folder, readable only by you.
 
 Any quote an agent gives you can be checked against the words that were said:
 

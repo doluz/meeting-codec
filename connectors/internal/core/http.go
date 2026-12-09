@@ -56,6 +56,11 @@ type Client struct {
 	// link from a response, say) is sent without Header, so a source can
 	// never redirect the user's key to another host.
 	AuthOrigin string
+
+	// Auth, when set, returns the bearer token for each request to the
+	// auth origin (it may refresh an OAuth token). Like Header, it is never
+	// sent to any other origin.
+	Auth func(ctx context.Context) (string, error)
 }
 
 // Origin returns scheme://host[:port] of raw in lower case, or "" if raw
@@ -191,6 +196,8 @@ func (c *Client) Do(ctx context.Context, r Request) (*Response, error) {
 		}
 		var wait time.Duration
 		switch {
+		case err != nil && errors.Is(err, ErrAuth): // the Auth hook failed
+			return nil, err
 		case err != nil:
 			var ne net.Error
 			if try >= maxTries || (errors.As(err, &ne) && ne.Timeout()) {
@@ -252,6 +259,13 @@ func (c *Client) once(ctx context.Context, method, u string, body []byte, extra 
 			for _, v := range vs {
 				req.Header.Add(k, v)
 			}
+		}
+		if c.Auth != nil {
+			tok, err := c.Auth(ctx)
+			if err != nil {
+				return nil, err
+			}
+			req.Header.Set("Authorization", "Bearer "+tok)
 		}
 	}
 	req.Header.Set("User-Agent", UserAgent())
