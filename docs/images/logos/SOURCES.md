@@ -6,7 +6,6 @@ project. Follow each owner's brand rules when you reuse one.
 
 | File | Mark | Source | Notes |
 |---|---|---|---|
-| meetstream.svg | MeetStream | MeetStream's own app icon | Owned by MeetStream |
 | claude-code.svg | Claude | Simple Icons 16.40.0 (`claude`), CC0 path data | Brand page: claude.ai |
 | gemini-cli.svg | Google Gemini | Simple Icons 16.40.0 (`googlegemini`) | |
 | cursor.svg | Cursor | Simple Icons 16.40.0 (`cursor`) | Brand rules: cursor.com/brand |

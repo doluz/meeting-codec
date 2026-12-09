@@ -7,6 +7,7 @@
 
 Transcripts are raw recordings: complete, but you play the whole thing to find anything.
 Meeting Codec encodes them into a memory your agent can seek in milliseconds and read at whatever size its context can afford.
+It brings meetings from every tool you use (notetakers, meeting platforms, bots, exported files) into one memory, so a question is answered across all of them, with the same identities, the same timeline and one way to cite.
 Your meeting memory is a folder you own: any agent reads it through MCP, a skill or plain files, and moving it needs no account and no one's permission.
 
 One Go binary · runs on your machine · works with any agent · Apache-2.0
@@ -32,7 +33,7 @@ Three steps from zero:
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/works-with-dark.svg">
-  <img alt="Meetings in: MeetStream (live), Fireflies, Fathom, Read AI, Granola, Otter export, Zoom, Meet and Teams transcripts, and any .vtt, .srt, .txt or .json file. Read by: Claude Code, Codex, Gemini CLI, Cursor, GitHub Copilot CLI, any MCP client, memory tools (Mem0, Zep, Letta, Cognee) and Obsidian." src="docs/images/works-with-light.svg">
+  <img alt="Meetings in: Fathom, Fireflies, Granola, MeetStream (API and live), Otter export, Read AI, Zoom, Meet and Teams transcripts, and any .vtt, .srt, .txt or .json file. Read by: Claude Code, Codex, Gemini CLI, Cursor, GitHub Copilot CLI, any MCP client, memory tools (Mem0, Zep, Letta, Cognee) and Obsidian." src="docs/images/works-with-light.svg">
 </picture>
 
 ## What a codec adds to a transcript
@@ -53,7 +54,7 @@ Two more things no single transcript can do: **one identity across sources**, so
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/fig1-pipeline-dark.svg">
-  <img alt="Sources on the left (MeetStream, Fireflies, Fathom, Read AI, Granola, Otter, any JSON API, any file) flow into Meeting Codec, which encodes (normalize, resolve identity, align) into an append-only event log and builds a keyframe, deltas, a graph, a seek index, the compact source and the verbatim archive. Readers on the right: your agent, MCP clients, memory tools and notes vaults." src="docs/images/fig1-pipeline-light.svg">
+  <img alt="Sources on the left (Fathom, Fireflies, Granola, MeetStream, Read AI, Otter, any JSON API, any file) flow into Meeting Codec, which encodes (normalize, resolve identity, align) into an append-only event log and builds a keyframe, deltas, a graph, a seek index, the compact source and the verbatim archive. Readers on the right: your agent, MCP clients, memory tools and notes vaults." src="docs/images/fig1-pipeline-light.svg">
 </picture>
 
 *Figure 1. Any source in, one encoded memory, any reader out. Every item, and every export, carries its span.*
@@ -199,14 +200,15 @@ Plus `show` (print a span's words and check its hash), `setup`, `serve` (an MCP 
 
 | Source | How | Key (environment only) |
 |---|---|---|
-| MeetStream | API sync, and live transcript webhooks while a bot is in the call (`stream`, on 127.0.0.1 behind your own tunnel) | `MEETSTREAM_API_KEY` |
-| Fireflies | GraphQL API: sentences with speaker, start and end | `FIREFLIES_API_KEY` |
 | Fathom | REST API | `FATHOM_API_KEY` |
-| Read AI | REST API (open beta), OAuth access token; experimental | `READAI_ACCESS_TOKEN` |
+| Fireflies | GraphQL API: sentences with speaker, start and end | `FIREFLIES_API_KEY` |
 | Granola | public API (Business and Enterprise plans); the local cache is not read | `GRANOLA_API_KEY` |
+| MeetStream | API sync, and live transcript webhooks while a bot is in the call (`stream`, on 127.0.0.1 behind your own tunnel) | `MEETSTREAM_API_KEY` |
 | Otter | the API is Enterprise-only: export `.txt` files and use `--from file` | none |
+| Read AI | REST API (open beta), OAuth access token; experimental | `READAI_ACCESS_TOKEN` |
 | Any JSON API | one documented JSON shape; point it at a URL or folder | `MEETING_CODEC_JSON_TOKEN` (optional) |
 | Any file | `.vtt` `.srt` `.txt` `.json` `.md` | none |
+| A notetaker's own MCP server | planned: read meetings through the MCP server a notetaker already runs (Granola and Fireflies publish one), with the same contract test | the server's own sign-in |
 
 Every connector does one thing: turn a source's transcript into the codec's shape (speaker, start, end, text, source id, revision). Identity resolution and alignment happen once, after that, for every source alike. Each API connector passes the same contract test against recorded fixtures: speakers, timings, revisions, deletion, pagination, rate limits and expired tokens.
 

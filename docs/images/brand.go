@@ -40,12 +40,12 @@ type item struct {
 }
 
 var sources = []item{
-	{"MeetStream", "live", []string{"meetstream"}},
-	{"Fireflies", "API", nil},
 	{"Fathom", "API", nil},
-	{"Read AI", "API", nil},
+	{"Fireflies", "API", nil},
 	{"Granola", "API", nil},
+	{"MeetStream", "API · live", nil},
 	{"Otter", "export", nil},
+	{"Read AI", "API", nil},
 	{"Zoom · Meet · Teams", "transcripts", nil},
 	{".vtt .srt .txt .json", "any file", nil},
 }
@@ -71,7 +71,6 @@ var logoColor = map[string]string{
 	"cursor":      "fg",
 	"copilot-cli": "fg",
 	"mcp":         "fg",
-	"meetstream":  "",
 }
 
 func main() {
@@ -137,9 +136,6 @@ func worksWith(root string, t theme) string {
 			cx := (i % cols) * (tileW + gap)
 			cy := y + (i/cols)*(tileH+gap)
 			stroke := t.line
-			if it.name == "MeetStream" {
-				stroke = t.accent
-			}
 			fmt.Fprintf(&b, `<rect x="%d.5" y="%d.5" width="%d" height="%d" rx="10" fill="%s" stroke="%s"/>`, cx, cy, tileW-1, tileH-1, t.panel, stroke)
 			type mark struct{ slug, svg string }
 			var marks []mark

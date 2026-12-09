@@ -150,9 +150,9 @@ func main() {
 func fig1(t theme) {
 	s := newSVG(t, 960, 500, "Meeting Codec: sources in, one encoded memory, readers out")
 	up := [][2]string{
-		{"MeetStream", "API sync, live stream"},
-		{"Fireflies · Fathom", "API connectors"},
-		{"Read AI · Granola", "API connectors"},
+		{"Fathom · Fireflies", "API connectors"},
+		{"Granola · MeetStream", "API connectors, live stream"},
+		{"Read AI", "API connector"},
 		{"Otter", "export files"},
 		{"Any JSON API", "one JSON adapter"},
 		{"Any file", ".vtt .srt .txt .json .md"},
