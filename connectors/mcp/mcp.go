@@ -68,6 +68,7 @@ import (
 	"net/url"
 	"os"
 	"os/exec"
+	"reflect"
 	"regexp"
 	"strconv"
 	"strings"
@@ -691,7 +692,7 @@ func (h *httpTransport) post(ctx context.Context, msg rpcMessage) (*core.Respons
 }
 
 func (h *httpTransport) call(ctx context.Context, method string, params any) (json.RawMessage, error) {
-	resp, err := h.post(ctx, rpcMessage{JSONRPC: "2.0", ID: json.RawMessage("1"), Method: method, Params: params})
+	resp, err := h.post(ctx, rpcMessage{JSONRPC: "2.0", ID: json.RawMessage("1"), Method: method, Params: omitNull(params)})
 	if err != nil {
 		return nil, err
 	}
@@ -713,7 +714,7 @@ func (h *httpTransport) call(ctx context.Context, method string, params any) (js
 }
 
 func (h *httpTransport) notify(ctx context.Context, method string, params any) error {
-	_, err := h.post(ctx, rpcMessage{JSONRPC: "2.0", Method: method, Params: params})
+	_, err := h.post(ctx, rpcMessage{JSONRPC: "2.0", Method: method, Params: omitNull(params)})
 	return err
 }
 
@@ -867,7 +868,7 @@ func (s *stdioTransport) call(ctx context.Context, method string, params any) (j
 	ch := make(chan *rpcMessage, 1)
 	s.wait[id] = ch
 	s.mu.Unlock()
-	if err := s.write(rpcMessage{JSONRPC: "2.0", ID: json.RawMessage(id), Method: method, Params: params}); err != nil {
+	if err := s.write(rpcMessage{JSONRPC: "2.0", ID: json.RawMessage(id), Method: method, Params: omitNull(params)}); err != nil {
 		return nil, fmt.Errorf("%s: %s: %w", name, method, err)
 	}
 	select {
@@ -891,7 +892,7 @@ func (s *stdioTransport) call(ctx context.Context, method string, params any) (j
 }
 
 func (s *stdioTransport) notify(_ context.Context, method string, params any) error {
-	return s.write(rpcMessage{JSONRPC: "2.0", Method: method, Params: params})
+	return s.write(rpcMessage{JSONRPC: "2.0", Method: method, Params: omitNull(params)})
 }
 
 func (s *stdioTransport) close() error {
@@ -930,6 +931,21 @@ func (t *tail) String() string {
 }
 
 // --- helpers ---
+
+// omitNull turns a typed nil (a nil map, say) into a plain nil, so params is
+// left out of the message: servers reject "params": null as invalid JSON-RPC.
+func omitNull(p any) any {
+	if p == nil {
+		return nil
+	}
+	switch v := reflect.ValueOf(p); v.Kind() {
+	case reflect.Map, reflect.Pointer, reflect.Slice, reflect.Interface:
+		if v.IsNil() {
+			return nil
+		}
+	}
+	return p
+}
 
 // checkURL allows https anywhere and http only on loopback, unless a test
 // client is injected.

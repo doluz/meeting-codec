@@ -2,6 +2,7 @@ package mcp
 
 import (
 	"bufio"
+	"bytes"
 	"context"
 	"encoding/json"
 	"fmt"
@@ -132,7 +133,12 @@ func httpFake(t *testing.T, inits, forget *atomic.Int32) *httptest.Server {
 			Method string          `json:"method"`
 			Params json.RawMessage `json:"params"`
 		}
-		json.NewDecoder(r.Body).Decode(&req)
+		raw, _ := io.ReadAll(r.Body)
+		json.Unmarshal(raw, &req)
+		if bytes.Contains(raw, []byte(`"params":null`)) { // as real servers do
+			http.Error(w, `{"jsonrpc":"2.0","error":{"code":-32700,"message":"Parse error: Invalid JSON-RPC message"},"id":null}`, http.StatusBadRequest)
+			return
+		}
 		session := fmt.Sprintf("s%d", inits.Load())
 		if req.Method == "initialize" {
 			inits.Add(1)
