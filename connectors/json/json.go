@@ -137,6 +137,7 @@ func New(cfg core.Config) (*Connector, error) {
 		}
 		cfg.BaseURL = ""
 		c.c = core.NewClient(c.name, cfg, "")
+		c.c.AuthOrigin = core.Origin(c.url)
 		if key := strings.TrimSpace(cfg.APIKey); key != "" {
 			if h := cfg.Get("auth_header", "Authorization"); strings.EqualFold(h, "Authorization") {
 				c.c.Header.Set("Authorization", "Bearer "+key)
@@ -283,7 +284,11 @@ func (c *Connector) loadURL(ctx context.Context) ([]entry, error) {
 		if err != nil {
 			return nil, fmt.Errorf("%s: bad next link %q: %w", c.name, nextRef, err)
 		}
-		next = base.ResolveReference(ref).String()
+		resolved := base.ResolveReference(ref).String()
+		if core.Origin(resolved) != core.Origin(c.url) {
+			return nil, fmt.Errorf("%s: next link %q leaves %s; refusing to follow it", c.name, core.Origin(resolved), core.Origin(c.url))
+		}
+		next = resolved
 	}
 	return out, nil
 }

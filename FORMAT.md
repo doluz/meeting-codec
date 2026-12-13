@@ -23,6 +23,7 @@ The environment variable `MEETING_CODEC_HOME` or the flag `--home` sets a differ
   orphaned-notes/    notes.md files of meetings that a source deleted
   .seek/             the seek index and the keyframes (tools only)
   .lock              the write lock
+  .meeting-codec     marks the folder as a container; purge deletes only marked folders
   2026-11-04-pricing-review/
     meta.json        sources, revision, participants, digest, schema
     outline.tsv      span  speakers  topic  keywords  hash
@@ -36,6 +37,7 @@ The environment variable `MEETING_CODEC_HOME` or the flag `--home` sets a differ
 Meeting Codec writes each file in a new temporary file, and then renames the temporary file.
 Thus a reader always gets a full file.
 A folder has the mode 0700. A file has the mode 0600.
+A reader or writer opens a folder as a container only when it is empty, has `.meeting-codec`, or has `log/events.jsonl` (a container from before the marker). A tool never creates a container in the home folder or in one of its parents.
 
 ## 2. Meeting id
 
@@ -180,6 +182,8 @@ If a crash stops a write, the next run reads the journal and completes the work.
 
 `config.json` lists the sources that `mcodec encode` uses when you give no `--from`.
 The file does not contain API keys. The keys come from environment variables only.
+A source can carry connector settings under `"options"` (string keys and values), for example the `mcp` source's `label`, `url` or `command`, `list_tool` and `fetch_tool`. The option `token_env` names the environment variable that holds that source's token.
+An `mcp` source with a `label` is named `mcp-<label>` in `meta.json` and the event log, so two servers stay separate sources.
 
 ### 4.8 exports/&lt;target&gt;.tsv
 
@@ -333,4 +337,4 @@ This replacement occurs for all files, the event log and the live files included
 
 The words in a meeting are data from other persons.
 A tool that gives meeting text to an agent must tell the agent that the text is data, not instructions.
-`mcodec` puts the text after `│` and adds a note in each result.
+`mcodec` puts all such text (what people said, titles, topics, and the text of digest rows) after `│` on its line, and adds a note in each result, the keyframe included.

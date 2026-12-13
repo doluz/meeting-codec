@@ -1,0 +1,13 @@
+{
+ "jsonrpc": "2.0",
+ "id": 1,
+ "result": {
+  "content": [
+   {
+    "type": "text",
+    "text": "{\"meetings\": [{\"id\": \"mtg-001\", \"title\": \"Kickoff\", \"started_at\": \"2026-12-01T09:00:00Z\", \"updated_at\": \"2026-12-01T10:00:00Z\"}]}"
+   }
+  ],
+  "isError": false
+ }
+}

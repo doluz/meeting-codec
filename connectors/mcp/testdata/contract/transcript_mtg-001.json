@@ -1,0 +1,13 @@
+{
+ "jsonrpc": "2.0",
+ "id": 1,
+ "result": {
+  "content": [
+   {
+    "type": "text",
+    "text": "{\"title\": \"Kickoff\", \"transcript\": [{\"speaker\": \"Ana Lopez\", \"start_ms\": 1000, \"end_ms\": 3000, \"text\": \"Welcome to the kickoff.\"}, {\"speaker\": \"Ben Ode\", \"start_ms\": 3500, \"end_ms\": 6000, \"text\": \"Glad to start.\"}]}"
+   }
+  ],
+  "isError": false
+ }
+}

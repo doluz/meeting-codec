@@ -8,7 +8,14 @@ It compares four ways to get the text for the answer.
 | `paste` | All the transcripts, in full |
 | `grep` | Each transcript line that contains a word of the question |
 | `seek` | The output of `mcodec seek` with a budget of 1500 tokens |
-| `codec` | The keyframe. If the keyframe does not hold the evidence, also the output of `seek`. |
+| `codec` | The keyframe. If the keyframe does not hold the evidence, also the output of `seek`. The harness uses the known answer to decide this, which an agent cannot do, so this row is an upper bound. |
+| `codec-no-oracle` | The keyframe and the output of `seek`, for every question |
+| `codec-per-session` | The output of `seek`, plus the keyframe divided by the questions per session (`-session`, default 5) |
+| `codec-all-in` | `codec-per-session`, plus the digest cost of a meeting divided by the questions asked per meeting (`-questions-per-meeting`, default 2) |
+
+With `-no-digest` the harness applies no digests, so `seek` reads only transcripts and outlines. This is the baseline for the question "do the digests and the keyframe add anything over seek alone?". Its results are in `results/no-digest/`.
+
+Each row has a 95% confidence interval (Wilson) for the share retrieved.
 
 ## What the harness does
 
@@ -39,7 +46,8 @@ Each run writes `results-<N>.md` and `results-<N>.json`. The JSON file also cont
 - The harness does not measure an agent. The accuracy of an agent with a correct citation is not measured.
 - The token counts come from the estimator in `tokens/`. The estimator does not count fewer tokens than tiktoken `cl100k_base` or `o200k_base` on the calibration samples. We did not measure the tokenizer of Claude.
 - The meetings are synthetic. Real meetings have more words that are not important, and more variation.
-- The cost to write the digests (about 8,500 tokens for each meeting, one time) is not in the tokens for each question.
+- The cost to write the digests (about 8,500 tokens for each meeting, one time) is only in the row `codec-all-in`.
+- The digests come from the known facts of each meeting. Digests that an agent writes can miss items.
 
 ## Run the benchmark
 

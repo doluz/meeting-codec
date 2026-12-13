@@ -98,6 +98,8 @@ Commands:
   export   hand the memory to another tool (mem0, zep, letta, cognee, obsidian)
   show     print a span's words and check its hash
   setup    install the skill into your agents and connect sources
+  login    sign in to a meeting tool's MCP server (OAuth in your browser)
+  logout   delete a saved MCP sign-in
   serve    MCP server over stdio (seek, state, show, pending, apply_digest)
   purge    delete the whole memory folder`,
 		SilenceUsage:  true,
@@ -118,7 +120,7 @@ Commands:
 	}
 	root.AddCommand(
 		encodeCmd(g), seekCmd(g), stateCmd(g), streamCmd(g), exportCmd(g),
-		showCmd(g), setupCmd(g), serveCmd(g), purgeCmd(g),
+		showCmd(g), setupCmd(g), serveCmd(g), purgeCmd(g), loginCmd(g), logoutCmd(g),
 	)
 	return root
 }

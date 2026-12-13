@@ -1,0 +1,179 @@
+{
+  "questions": [
+    {
+      "kind": "current decision",
+      "text": "What is the current annual discount?",
+      "evidence": [
+        "the annual discount is 25 percent"
+      ]
+    },
+    {
+      "kind": "not found",
+      "text": "What did we decide about the logo redesign?",
+      "evidence": null
+    },
+    {
+      "kind": "when decided",
+      "text": "When did we last decide that the mobile app is react native?",
+      "evidence": [
+        "the mobile app is react native",
+        "2026-01-05"
+      ]
+    },
+    {
+      "kind": "current decision",
+      "text": "What is the current mobile app?",
+      "evidence": [
+        "the mobile app is react native"
+      ]
+    },
+    {
+      "kind": "not found",
+      "text": "What did we decide about the coffee machine?",
+      "evidence": null
+    },
+    {
+      "kind": "not found",
+      "text": "What did we decide about the kubernetes migration?",
+      "evidence": null
+    },
+    {
+      "kind": "not found",
+      "text": "What did we decide about the company offsite?",
+      "evidence": null
+    },
+    {
+      "kind": "not found",
+      "text": "What did we decide about the parental leave policy?",
+      "evidence": null
+    },
+    {
+      "kind": "not found",
+      "text": "What did we decide about the office move?",
+      "evidence": null
+    }
+  ],
+  "report": {
+    "meetings": 1,
+    "hours": 0.5033838888888889,
+    "questions": 9,
+    "budget": 1500,
+    "keyframe_tokens": 131,
+    "questions_per_session": 5,
+    "questions_per_meeting": 2,
+    "no_digest": true,
+    "answered_from_keyframe": 0,
+    "digest_tokens_per_meeting": 0,
+    "bytes_per_hour": 150270,
+    "ways": [
+      {
+        "way": "paste",
+        "retrieved_n": 9,
+        "median_tokens": 9386,
+        "p90_tokens": 9386,
+        "mean_tokens": 9386,
+        "retrieved": 1,
+        "retrieved_ci95_low": 0.7008472464490406,
+        "retrieved_ci95_high": 1,
+        "fits_200k": 1,
+        "per_kind": {
+          "current decision": 1,
+          "not found": 1,
+          "when decided": 1
+        }
+      },
+      {
+        "way": "grep",
+        "retrieved_n": 9,
+        "median_tokens": 0,
+        "p90_tokens": 6070,
+        "mean_tokens": 1908.7777777777778,
+        "retrieved": 1,
+        "retrieved_ci95_low": 0.7008472464490406,
+        "retrieved_ci95_high": 1,
+        "fits_200k": 1,
+        "per_kind": {
+          "current decision": 1,
+          "not found": 1,
+          "when decided": 1
+        }
+      },
+      {
+        "way": "seek",
+        "retrieved_n": 6,
+        "median_tokens": 84,
+        "p90_tokens": 1493,
+        "mean_tokens": 693.4444444444445,
+        "retrieved": 0.6666666666666666,
+        "retrieved_ci95_low": 0.3541973474990899,
+        "retrieved_ci95_high": 0.8794184013172572,
+        "fits_200k": 1,
+        "per_kind": {
+          "not found": 1
+        },
+        "p99_ms": 5.687
+      },
+      {
+        "way": "codec",
+        "retrieved_n": 6,
+        "median_tokens": 216,
+        "p90_tokens": 1625,
+        "mean_tokens": 825.2222222222222,
+        "retrieved": 0.6666666666666666,
+        "retrieved_ci95_low": 0.3541973474990899,
+        "retrieved_ci95_high": 0.8794184013172572,
+        "fits_200k": 1,
+        "per_kind": {
+          "not found": 1
+        }
+      },
+      {
+        "way": "codec-no-oracle",
+        "retrieved_n": 6,
+        "median_tokens": 216,
+        "p90_tokens": 1625,
+        "mean_tokens": 825.2222222222222,
+        "retrieved": 0.6666666666666666,
+        "retrieved_ci95_low": 0.3541973474990899,
+        "retrieved_ci95_high": 0.8794184013172572,
+        "fits_200k": 1,
+        "per_kind": {
+          "not found": 1
+        }
+      },
+      {
+        "way": "codec-per-session",
+        "retrieved_n": 6,
+        "median_tokens": 110,
+        "p90_tokens": 1519,
+        "mean_tokens": 719.4444444444445,
+        "retrieved": 0.6666666666666666,
+        "retrieved_ci95_low": 0.3541973474990899,
+        "retrieved_ci95_high": 0.8794184013172572,
+        "fits_200k": 1,
+        "per_kind": {
+          "not found": 1
+        }
+      },
+      {
+        "way": "codec-all-in",
+        "retrieved_n": 6,
+        "median_tokens": 110,
+        "p90_tokens": 1519,
+        "mean_tokens": 719.4444444444445,
+        "retrieved": 0.6666666666666666,
+        "retrieved_ci95_low": 0.3541973474990899,
+        "retrieved_ci95_high": 0.8794184013172572,
+        "fits_200k": 1,
+        "per_kind": {
+          "not found": 1
+        }
+      }
+    ],
+    "questions_by_kind": {
+      "current decision": 2,
+      "not found": 6,
+      "when decided": 1
+    }
+  }
+}

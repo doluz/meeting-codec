@@ -1,0 +1,1436 @@
+{
+  "questions": [
+    {
+      "kind": "current decision",
+      "text": "What is the current incident review?",
+      "evidence": [
+        "the incident review is a weekly review"
+      ]
+    },
+    {
+      "kind": "exact quote",
+      "text": "What exactly did Eva say about the mobile app Android numbers on 2026-08-19?",
+      "evidence": [
+        "react native could work"
+      ]
+    },
+    {
+      "kind": "not found",
+      "text": "What did we decide about the office move?",
+      "evidence": null
+    },
+    {
+      "kind": "when decided",
+      "text": "When did we last decide that the api rate limit is 100 requests per minute?",
+      "evidence": [
+        "the api rate limit is 100 requests per minute",
+        "2027-11-22"
+      ]
+    },
+    {
+      "kind": "who owns",
+      "text": "Who has to update the interview loop for the hiring plan, and by when?",
+      "evidence": [
+        "ivan",
+        "2027-12-01"
+      ]
+    },
+    {
+      "kind": "current decision",
+      "text": "What is the current launch date?",
+      "evidence": [
+        "the launch date is march 3"
+      ]
+    },
+    {
+      "kind": "exact quote",
+      "text": "What exactly did Hana say about the support SLA tickets numbers on 2027-08-27?",
+      "evidence": [
+        "one business day could work"
+      ]
+    },
+    {
+      "kind": "not found",
+      "text": "What did we decide about the parental leave policy?",
+      "evidence": null
+    },
+    {
+      "kind": "when decided",
+      "text": "When did we last decide that the analytics dashboard is a custom react page?",
+      "evidence": [
+        "the analytics dashboard is a custom react page",
+        "2027-07-13"
+      ]
+    },
+    {
+      "kind": "who owns",
+      "text": "Who has to update the app store listing for the mobile app, and by when?",
+      "evidence": [
+        "ben",
+        "2027-11-30"
+      ]
+    },
+    {
+      "kind": "current decision",
+      "text": "What is the current partner program?",
+      "evidence": [
+        "the partner program is 20 percent revenue share"
+      ]
+    },
+    {
+      "kind": "exact quote",
+      "text": "What exactly did Jade say about the localization i18n numbers on 2026-01-15?",
+      "evidence": [
+        "spanish first could work"
+      ]
+    },
+    {
+      "kind": "not found",
+      "text": "What did we decide about the kubernetes migration?",
+      "evidence": null
+    },
+    {
+      "kind": "when decided",
+      "text": "When did we last decide that the launch date is march 3?",
+      "evidence": [
+        "the launch date is march 3",
+        "2027-10-20"
+      ]
+    },
+    {
+      "kind": "who owns",
+      "text": "Who has to update the status page for the incident review, and by when?",
+      "evidence": [
+        "ana",
+        "2027-12-14"
+      ]
+    },
+    {
+      "kind": "current decision",
+      "text": "What is the current localization?",
+      "evidence": [
+        "the localization is german first"
+      ]
+    },
+    {
+      "kind": "exact quote",
+      "text": "What exactly did Ben say about the launch date waitlist numbers on 2027-06-28?",
+      "evidence": [
+        "april 21 could work"
+      ]
+    },
+    {
+      "kind": "not found",
+      "text": "What did we decide about the logo redesign?",
+      "evidence": null
+    },
+    {
+      "kind": "when decided",
+      "text": "When did we last decide that the partner program is a flat referral fee?",
+      "evidence": [
+        "the partner program is a flat referral fee",
+        "2027-11-17"
+      ]
+    },
+    {
+      "kind": "who owns",
+      "text": "Who has to update the rate limit docs for the API rate limit, and by when?",
+      "evidence": [
+        "jade",
+        "2027-12-06"
+      ]
+    },
+    {
+      "kind": "current decision",
+      "text": "What is the current security audit?",
+      "evidence": [
+        "the security audit is drata"
+      ]
+    },
+    {
+      "kind": "exact quote",
+      "text": "What exactly did Chloe say about the API rate limit abuse numbers on 2027-05-26?",
+      "evidence": [
+        "1000 requests per minute could work"
+      ]
+    },
+    {
+      "kind": "not found",
+      "text": "What did we decide about the company offsite?",
+      "evidence": null
+    },
+    {
+      "kind": "when decided",
+      "text": "When did we last decide that the design system is tailwind?",
+      "evidence": [
+        "the design system is tailwind",
+        "2027-11-30"
+      ]
+    },
+    {
+      "kind": "who owns",
+      "text": "Who has to update the audit scope for the security audit, and by when?",
+      "evidence": [
+        "eva",
+        "2027-11-21"
+      ]
+    },
+    {
+      "kind": "current decision",
+      "text": "What is the current API rate limit?",
+      "evidence": [
+        "the api rate limit is 600 requests per minute"
+      ]
+    },
+    {
+      "kind": "exact quote",
+      "text": "What exactly did Gus say about the design system spacing numbers on 2026-12-18?",
+      "evidence": [
+        "radix could work"
+      ]
+    },
+    {
+      "kind": "not found",
+      "text": "What did we decide about the coffee machine?",
+      "evidence": null
+    },
+    {
+      "kind": "when decided",
+      "text": "When did we last decide that the data retention is one year?",
+      "evidence": [
+        "the data retention is one year",
+        "2027-10-07"
+      ]
+    },
+    {
+      "kind": "who owns",
+      "text": "Who has to update the SLA policy for the support SLA, and by when?",
+      "evidence": [
+        "ben",
+        "2027-12-10"
+      ]
+    },
+    {
+      "kind": "current decision",
+      "text": "What is the current billing migration?",
+      "evidence": [
+        "the billing migration is stripe billing"
+      ]
+    },
+    {
+      "kind": "exact quote",
+      "text": "What exactly did Chloe say about the data retention GDPR numbers on 2026-05-18?",
+      "evidence": [
+        "one year could work"
+      ]
+    },
+    {
+      "kind": "when decided",
+      "text": "When did we last decide that the mobile app is a web wrapper?",
+      "evidence": [
+        "the mobile app is a web wrapper",
+        "2027-11-26"
+      ]
+    },
+    {
+      "kind": "who owns",
+      "text": "Who has to update the token audit for the design system, and by when?",
+      "evidence": [
+        "jade",
+        "2027-12-10"
+      ]
+    },
+    {
+      "kind": "current decision",
+      "text": "What is the current analytics dashboard?",
+      "evidence": [
+        "the analytics dashboard is metabase"
+      ]
+    },
+    {
+      "kind": "exact quote",
+      "text": "What exactly did Eva say about the API rate limit quota numbers on 2026-02-02?",
+      "evidence": [
+        "600 requests per minute could work"
+      ]
+    },
+    {
+      "kind": "when decided",
+      "text": "When did we last decide that the hiring plan is two engineers?",
+      "evidence": [
+        "the hiring plan is two engineers",
+        "2027-11-16"
+      ]
+    },
+    {
+      "kind": "who owns",
+      "text": "Who has to update the rate limit docs for the API rate limit, and by when?",
+      "evidence": [
+        "dev",
+        "2027-12-10"
+      ]
+    },
+    {
+      "kind": "current decision",
+      "text": "What is the current support SLA?",
+      "evidence": [
+        "the support sla is 8 hours"
+      ]
+    },
+    {
+      "kind": "exact quote",
+      "text": "What exactly did Ben say about the incident review pager numbers on 2027-06-10?",
+      "evidence": [
+        "a review after every outage could work"
+      ]
+    },
+    {
+      "kind": "when decided",
+      "text": "When did we last decide that the hiring plan is three engineers?",
+      "evidence": [
+        "the hiring plan is three engineers",
+        "2027-11-09"
+      ]
+    },
+    {
+      "kind": "current decision",
+      "text": "What is the current onboarding flow?",
+      "evidence": [
+        "the onboarding flow is three steps"
+      ]
+    },
+    {
+      "kind": "exact quote",
+      "text": "What exactly did Ivan say about the API rate limit abuse numbers on 2026-02-16?",
+      "evidence": [
+        "600 requests per minute could work"
+      ]
+    },
+    {
+      "kind": "when decided",
+      "text": "When did we last decide that the onboarding flow is three steps?",
+      "evidence": [
+        "the onboarding flow is three steps",
+        "2027-12-03"
+      ]
+    },
+    {
+      "kind": "current decision",
+      "text": "What is the current mobile app?",
+      "evidence": [
+        "the mobile app is react native"
+      ]
+    },
+    {
+      "kind": "exact quote",
+      "text": "What exactly did Femi say about the annual discount prospects numbers on 2027-07-26?",
+      "evidence": [
+        "10 percent could work"
+      ]
+    },
+    {
+      "kind": "when decided",
+      "text": "When did we last decide that the billing migration is paddle?",
+      "evidence": [
+        "the billing migration is paddle",
+        "2027-11-12"
+      ]
+    },
+    {
+      "kind": "current decision",
+      "text": "What is the current design system?",
+      "evidence": [
+        "the design system is tailwind"
+      ]
+    },
+    {
+      "kind": "exact quote",
+      "text": "What exactly did Chloe say about the data retention GDPR numbers on 2026-03-17?",
+      "evidence": [
+        "90 days could work"
+      ]
+    },
+    {
+      "kind": "when decided",
+      "text": "When did we last decide that the security audit is an outside firm?",
+      "evidence": [
+        "the security audit is an outside firm",
+        "2027-10-05"
+      ]
+    },
+    {
+      "kind": "current decision",
+      "text": "What is the current annual discount?",
+      "evidence": [
+        "the annual discount is 10 percent"
+      ]
+    },
+    {
+      "kind": "exact quote",
+      "text": "What exactly did Dev say about the partner program agencies numbers on 2026-10-02?",
+      "evidence": [
+        "no program could work"
+      ]
+    },
+    {
+      "kind": "when decided",
+      "text": "When did we last decide that the data retention is forever?",
+      "evidence": [
+        "the data retention is forever",
+        "2027-11-11"
+      ]
+    },
+    {
+      "kind": "current decision",
+      "text": "What is the current data retention?",
+      "evidence": [
+        "the data retention is 30 days"
+      ]
+    },
+    {
+      "kind": "exact quote",
+      "text": "What exactly did Jade say about the annual discount renewal numbers on 2026-05-22?",
+      "evidence": [
+        "15 percent could work"
+      ]
+    },
+    {
+      "kind": "when decided",
+      "text": "When did we last decide that the hiring plan is one designer?",
+      "evidence": [
+        "the hiring plan is one designer",
+        "2027-11-03"
+      ]
+    },
+    {
+      "kind": "current decision",
+      "text": "What is the current hiring plan?",
+      "evidence": [
+        "the hiring plan is no new hires"
+      ]
+    },
+    {
+      "kind": "exact quote",
+      "text": "What exactly did Ben say about the partner program agencies numbers on 2026-06-08?",
+      "evidence": [
+        "no program could work"
+      ]
+    },
+    {
+      "kind": "when decided",
+      "text": "When did we last decide that the launch date is april 7?",
+      "evidence": [
+        "the launch date is april 7",
+        "2027-09-02"
+      ]
+    },
+    {
+      "kind": "exact quote",
+      "text": "What exactly did Ben say about the launch date beta numbers on 2027-08-25?",
+      "evidence": [
+        "march 17 could work"
+      ]
+    },
+    {
+      "kind": "when decided",
+      "text": "When did we last decide that the mobile app is native swift?",
+      "evidence": [
+        "the mobile app is native swift",
+        "2027-11-15"
+      ]
+    },
+    {
+      "kind": "exact quote",
+      "text": "What exactly did Hana say about the incident review outage numbers on 2026-12-16?",
+      "evidence": [
+        "a monthly review could work"
+      ]
+    },
+    {
+      "kind": "when decided",
+      "text": "When did we last decide that the partner program is 20 percent revenue share?",
+      "evidence": [
+        "the partner program is 20 percent revenue share",
+        "2027-11-26"
+      ]
+    },
+    {
+      "kind": "exact quote",
+      "text": "What exactly did Jade say about the hiring plan recruiter numbers on 2026-01-30?",
+      "evidence": [
+        "no new hires could work"
+      ]
+    },
+    {
+      "kind": "when decided",
+      "text": "When did we last decide that the partner program is 30 percent revenue share?",
+      "evidence": [
+        "the partner program is 30 percent revenue share",
+        "2027-11-23"
+      ]
+    },
+    {
+      "kind": "exact quote",
+      "text": "What exactly did Dev say about the security audit controls numbers on 2026-02-19?",
+      "evidence": [
+        "vanta could work"
+      ]
+    },
+    {
+      "kind": "when decided",
+      "text": "When did we last decide that the billing migration is stripe billing?",
+      "evidence": [
+        "the billing migration is stripe billing",
+        "2027-11-24"
+      ]
+    },
+    {
+      "kind": "exact quote",
+      "text": "What exactly did Eva say about the localization i18n numbers on 2027-10-15?",
+      "evidence": [
+        "spanish first could work"
+      ]
+    },
+    {
+      "kind": "when decided",
+      "text": "When did we last decide that the data retention is 90 days?",
+      "evidence": [
+        "the data retention is 90 days",
+        "2027-11-03"
+      ]
+    },
+    {
+      "kind": "exact quote",
+      "text": "What exactly did Kofi say about the design system spacing numbers on 2027-02-15?",
+      "evidence": [
+        "tailwind could work"
+      ]
+    },
+    {
+      "kind": "when decided",
+      "text": "When did we last decide that the mobile app is flutter?",
+      "evidence": [
+        "the mobile app is flutter",
+        "2027-09-10"
+      ]
+    },
+    {
+      "kind": "exact quote",
+      "text": "What exactly did Ivan say about the onboarding flow tutorial numbers on 2026-03-05?",
+      "evidence": [
+        "a guided tour could work"
+      ]
+    },
+    {
+      "kind": "when decided",
+      "text": "When did we last decide that the analytics dashboard is posthog?",
+      "evidence": [
+        "the analytics dashboard is posthog",
+        "2027-10-28"
+      ]
+    },
+    {
+      "kind": "exact quote",
+      "text": "What exactly did Ivan say about the billing migration dunning numbers on 2027-09-21?",
+      "evidence": [
+        "staying on invoices could work"
+      ]
+    },
+    {
+      "kind": "when decided",
+      "text": "When did we last decide that the security audit is vanta?",
+      "evidence": [
+        "the security audit is vanta",
+        "2027-11-10"
+      ]
+    },
+    {
+      "kind": "exact quote",
+      "text": "What exactly did Ivan say about the billing migration dunning numbers on 2026-11-26?",
+      "evidence": [
+        "staying on invoices could work"
+      ]
+    },
+    {
+      "kind": "when decided",
+      "text": "When did we last decide that the api rate limit is 600 requests per minute?",
+      "evidence": [
+        "the api rate limit is 600 requests per minute",
+        "2027-12-03"
+      ]
+    },
+    {
+      "kind": "exact quote",
+      "text": "What exactly did Ivan say about the design system buttons numbers on 2026-12-28?",
+      "evidence": [
+        "our own tokens could work"
+      ]
+    },
+    {
+      "kind": "when decided",
+      "text": "When did we last decide that the incident review is a review after every outage?",
+      "evidence": [
+        "the incident review is a review after every outage",
+        "2027-12-01"
+      ]
+    },
+    {
+      "kind": "exact quote",
+      "text": "What exactly did Ivan say about the localization i18n numbers on 2027-03-29?",
+      "evidence": [
+        "no localization could work"
+      ]
+    },
+    {
+      "kind": "when decided",
+      "text": "When did we last decide that the security audit is drata?",
+      "evidence": [
+        "the security audit is drata",
+        "2027-11-30"
+      ]
+    },
+    {
+      "kind": "exact quote",
+      "text": "What exactly did Ben say about the hiring plan offer numbers on 2026-10-27?",
+      "evidence": [
+        "no new hires could work"
+      ]
+    },
+    {
+      "kind": "when decided",
+      "text": "When did we last decide that the billing migration is chargebee?",
+      "evidence": [
+        "the billing migration is chargebee",
+        "2027-11-11"
+      ]
+    },
+    {
+      "kind": "exact quote",
+      "text": "What exactly did Jade say about the partner program resellers numbers on 2027-07-29?",
+      "evidence": [
+        "30 percent revenue share could work"
+      ]
+    },
+    {
+      "kind": "when decided",
+      "text": "When did we last decide that the design system is radix?",
+      "evidence": [
+        "the design system is radix",
+        "2027-09-23"
+      ]
+    },
+    {
+      "kind": "exact quote",
+      "text": "What exactly did Chloe say about the hiring plan recruiter numbers on 2026-01-09?",
+      "evidence": [
+        "one designer could work"
+      ]
+    },
+    {
+      "kind": "when decided",
+      "text": "When did we last decide that the support sla is one business day?",
+      "evidence": [
+        "the support sla is one business day",
+        "2027-11-18"
+      ]
+    },
+    {
+      "kind": "exact quote",
+      "text": "What exactly did Femi say about the support SLA tickets numbers on 2027-09-01?",
+      "evidence": [
+        "4 hours could work"
+      ]
+    },
+    {
+      "kind": "when decided",
+      "text": "When did we last decide that the launch date is april 21?",
+      "evidence": [
+        "the launch date is april 21",
+        "2027-10-06"
+      ]
+    },
+    {
+      "kind": "exact quote",
+      "text": "What exactly did Jade say about the billing migration subscriptions numbers on 2026-12-10?",
+      "evidence": [
+        "chargebee could work"
+      ]
+    },
+    {
+      "kind": "when decided",
+      "text": "When did we last decide that the annual discount is 25 percent?",
+      "evidence": [
+        "the annual discount is 25 percent",
+        "2027-11-04"
+      ]
+    },
+    {
+      "kind": "exact quote",
+      "text": "What exactly did Hana say about the annual discount billing numbers on 2027-10-11?",
+      "evidence": [
+        "25 percent could work"
+      ]
+    },
+    {
+      "kind": "when decided",
+      "text": "When did we last decide that the launch date is march 17?",
+      "evidence": [
+        "the launch date is march 17",
+        "2027-10-01"
+      ]
+    },
+    {
+      "kind": "exact quote",
+      "text": "What exactly did Kofi say about the mobile app push numbers on 2027-02-19?",
+      "evidence": [
+        "react native could work"
+      ]
+    },
+    {
+      "kind": "when decided",
+      "text": "When did we last decide that the analytics dashboard is looker?",
+      "evidence": [
+        "the analytics dashboard is looker",
+        "2027-11-18"
+      ]
+    },
+    {
+      "kind": "exact quote",
+      "text": "What exactly did Ana say about the launch date beta numbers on 2026-09-17?",
+      "evidence": [
+        "march 17 could work"
+      ]
+    },
+    {
+      "kind": "when decided",
+      "text": "When did we last decide that the incident review is a weekly review?",
+      "evidence": [
+        "the incident review is a weekly review",
+        "2027-12-02"
+      ]
+    },
+    {
+      "kind": "exact quote",
+      "text": "What exactly did Femi say about the localization locales numbers on 2026-03-18?",
+      "evidence": [
+        "no localization could work"
+      ]
+    },
+    {
+      "kind": "when decided",
+      "text": "When did we last decide that the design system is our own tokens?",
+      "evidence": [
+        "the design system is our own tokens",
+        "2027-11-10"
+      ]
+    },
+    {
+      "kind": "exact quote",
+      "text": "What exactly did Lena say about the partner program agencies numbers on 2027-03-09?",
+      "evidence": [
+        "30 percent revenue share could work"
+      ]
+    },
+    {
+      "kind": "when decided",
+      "text": "When did we last decide that the annual discount is 10 percent?",
+      "evidence": [
+        "the annual discount is 10 percent",
+        "2027-11-16"
+      ]
+    },
+    {
+      "kind": "exact quote",
+      "text": "What exactly did Dev say about the security audit controls numbers on 2026-03-12?",
+      "evidence": [
+        "an internal review could work"
+      ]
+    },
+    {
+      "kind": "when decided",
+      "text": "When did we last decide that the onboarding flow is five steps?",
+      "evidence": [
+        "the onboarding flow is five steps",
+        "2027-10-27"
+      ]
+    },
+    {
+      "kind": "exact quote",
+      "text": "What exactly did Gus say about the hiring plan recruiter numbers on 2026-11-17?",
+      "evidence": [
+        "two engineers could work"
+      ]
+    },
+    {
+      "kind": "when decided",
+      "text": "When did we last decide that the design system is material?",
+      "evidence": [
+        "the design system is material",
+        "2027-07-16"
+      ]
+    },
+    {
+      "kind": "exact quote",
+      "text": "What exactly did Femi say about the localization translators numbers on 2027-02-02?",
+      "evidence": [
+        "german first could work"
+      ]
+    },
+    {
+      "kind": "when decided",
+      "text": "When did we last decide that the hiring plan is no new hires?",
+      "evidence": [
+        "the hiring plan is no new hires",
+        "2027-11-24"
+      ]
+    },
+    {
+      "kind": "exact quote",
+      "text": "What exactly did Ana say about the API rate limit throttling numbers on 2026-01-29?",
+      "evidence": [
+        "1000 requests per minute could work"
+      ]
+    },
+    {
+      "kind": "when decided",
+      "text": "When did we last decide that the partner program is no program?",
+      "evidence": [
+        "the partner program is no program",
+        "2027-10-25"
+      ]
+    },
+    {
+      "kind": "exact quote",
+      "text": "What exactly did Kofi say about the hiring plan recruiter numbers on 2026-05-12?",
+      "evidence": [
+        "no new hires could work"
+      ]
+    },
+    {
+      "kind": "when decided",
+      "text": "When did we last decide that the api rate limit is no limit?",
+      "evidence": [
+        "the api rate limit is no limit",
+        "2027-12-01"
+      ]
+    },
+    {
+      "kind": "exact quote",
+      "text": "What exactly did Dev say about the data retention GDPR numbers on 2026-04-03?",
+      "evidence": [
+        "one year could work"
+      ]
+    },
+    {
+      "kind": "when decided",
+      "text": "When did we last decide that the billing migration is staying on invoices?",
+      "evidence": [
+        "the billing migration is staying on invoices",
+        "2027-11-15"
+      ]
+    },
+    {
+      "kind": "exact quote",
+      "text": "What exactly did Ana say about the hiring plan offer numbers on 2026-03-27?",
+      "evidence": [
+        "three engineers could work"
+      ]
+    },
+    {
+      "kind": "when decided",
+      "text": "When did we last decide that the incident review is no reviews?",
+      "evidence": [
+        "the incident review is no reviews",
+        "2027-11-08"
+      ]
+    },
+    {
+      "kind": "exact quote",
+      "text": "What exactly did Lena say about the design system typography numbers on 2027-02-25?",
+      "evidence": [
+        "material could work"
+      ]
+    },
+    {
+      "kind": "when decided",
+      "text": "When did we last decide that the incident review is a monthly review?",
+      "evidence": [
+        "the incident review is a monthly review",
+        "2027-11-22"
+      ]
+    },
+    {
+      "kind": "exact quote",
+      "text": "What exactly did Hana say about the support SLA on-call numbers on 2026-05-08?",
+      "evidence": [
+        "8 hours could work"
+      ]
+    },
+    {
+      "kind": "when decided",
+      "text": "When did we last decide that the localization is japanese first?",
+      "evidence": [
+        "the localization is japanese first",
+        "2027-11-26"
+      ]
+    },
+    {
+      "kind": "exact quote",
+      "text": "What exactly did Eva say about the billing migration dunning numbers on 2026-08-27?",
+      "evidence": [
+        "chargebee could work"
+      ]
+    },
+    {
+      "kind": "when decided",
+      "text": "When did we last decide that the localization is german first?",
+      "evidence": [
+        "the localization is german first",
+        "2027-12-01"
+      ]
+    },
+    {
+      "kind": "exact quote",
+      "text": "What exactly did Hana say about the launch date waitlist numbers on 2027-05-25?",
+      "evidence": [
+        "april 7 could work"
+      ]
+    },
+    {
+      "kind": "when decided",
+      "text": "When did we last decide that the security audit is an internal review?",
+      "evidence": [
+        "the security audit is an internal review",
+        "2027-11-25"
+      ]
+    },
+    {
+      "kind": "exact quote",
+      "text": "What exactly did Hana say about the analytics dashboard cohorts numbers on 2027-09-09?",
+      "evidence": [
+        "looker could work"
+      ]
+    },
+    {
+      "kind": "when decided",
+      "text": "When did we last decide that the analytics dashboard is metabase?",
+      "evidence": [
+        "the analytics dashboard is metabase",
+        "2027-11-29"
+      ]
+    },
+    {
+      "kind": "exact quote",
+      "text": "What exactly did Dev say about the incident review pager numbers on 2026-09-30?",
+      "evidence": [
+        "a monthly review could work"
+      ]
+    },
+    {
+      "kind": "when decided",
+      "text": "When did we last decide that the localization is spanish first?",
+      "evidence": [
+        "the localization is spanish first",
+        "2027-11-29"
+      ]
+    },
+    {
+      "kind": "exact quote",
+      "text": "What exactly did Ana say about the hiring plan recruiter numbers on 2026-03-02?",
+      "evidence": [
+        "three engineers could work"
+      ]
+    },
+    {
+      "kind": "when decided",
+      "text": "When did we last decide that the support sla is 24 hours?",
+      "evidence": [
+        "the support sla is 24 hours",
+        "2027-11-22"
+      ]
+    },
+    {
+      "kind": "exact quote",
+      "text": "What exactly did Ben say about the security audit SOC 2 numbers on 2027-10-27?",
+      "evidence": [
+        "an internal review could work"
+      ]
+    },
+    {
+      "kind": "when decided",
+      "text": "When did we last decide that the support sla is 4 hours?",
+      "evidence": [
+        "the support sla is 4 hours",
+        "2027-11-23"
+      ]
+    },
+    {
+      "kind": "exact quote",
+      "text": "What exactly did Ivan say about the incident review outage numbers on 2026-05-22?",
+      "evidence": [
+        "a review after every outage could work"
+      ]
+    },
+    {
+      "kind": "when decided",
+      "text": "When did we last decide that the onboarding flow is a guided tour?",
+      "evidence": [
+        "the onboarding flow is a guided tour",
+        "2027-10-19"
+      ]
+    },
+    {
+      "kind": "exact quote",
+      "text": "What exactly did Hana say about the support SLA on-call numbers on 2026-12-03?",
+      "evidence": [
+        "24 hours could work"
+      ]
+    },
+    {
+      "kind": "when decided",
+      "text": "When did we last decide that the annual discount is 20 percent?",
+      "evidence": [
+        "the annual discount is 20 percent",
+        "2027-10-08"
+      ]
+    },
+    {
+      "kind": "exact quote",
+      "text": "What exactly did Jade say about the analytics dashboard retention numbers on 2027-10-26?",
+      "evidence": [
+        "metabase could work"
+      ]
+    },
+    {
+      "kind": "when decided",
+      "text": "When did we last decide that the localization is no localization?",
+      "evidence": [
+        "the localization is no localization",
+        "2027-11-05"
+      ]
+    },
+    {
+      "kind": "exact quote",
+      "text": "What exactly did Ivan say about the support SLA on-call numbers on 2026-12-01?",
+      "evidence": [
+        "one business day could work"
+      ]
+    },
+    {
+      "kind": "when decided",
+      "text": "When did we last decide that the onboarding flow is a single page?",
+      "evidence": [
+        "the onboarding flow is a single page",
+        "2027-11-19"
+      ]
+    },
+    {
+      "kind": "exact quote",
+      "text": "What exactly did Dev say about the analytics dashboard cohorts numbers on 2026-12-03?",
+      "evidence": [
+        "a custom react page could work"
+      ]
+    },
+    {
+      "kind": "when decided",
+      "text": "When did we last decide that the data retention is 30 days?",
+      "evidence": [
+        "the data retention is 30 days",
+        "2027-11-25"
+      ]
+    },
+    {
+      "kind": "exact quote",
+      "text": "What exactly did Dev say about the data retention GDPR numbers on 2026-03-23?",
+      "evidence": [
+        "forever could work"
+      ]
+    },
+    {
+      "kind": "when decided",
+      "text": "When did we last decide that the support sla is 8 hours?",
+      "evidence": [
+        "the support sla is 8 hours",
+        "2027-12-02"
+      ]
+    },
+    {
+      "kind": "exact quote",
+      "text": "What exactly did Eva say about the incident review root cause numbers on 2027-11-10?",
+      "evidence": [
+        "no reviews could work"
+      ]
+    },
+    {
+      "kind": "when decided",
+      "text": "When did we last decide that the mobile app is react native?",
+      "evidence": [
+        "the mobile app is react native",
+        "2027-11-29"
+      ]
+    },
+    {
+      "kind": "exact quote",
+      "text": "What exactly did Eva say about the mobile app iOS numbers on 2026-06-22?",
+      "evidence": [
+        "native swift could work"
+      ]
+    },
+    {
+      "kind": "when decided",
+      "text": "When did we last decide that the annual discount is 15 percent?",
+      "evidence": [
+        "the annual discount is 15 percent",
+        "2027-10-12"
+      ]
+    },
+    {
+      "kind": "exact quote",
+      "text": "What exactly did Dev say about the mobile app iOS numbers on 2027-09-20?",
+      "evidence": [
+        "a web wrapper could work"
+      ]
+    },
+    {
+      "kind": "when decided",
+      "text": "When did we last decide that the api rate limit is 1000 requests per minute?",
+      "evidence": [
+        "the api rate limit is 1000 requests per minute",
+        "2027-11-12"
+      ]
+    },
+    {
+      "kind": "exact quote",
+      "text": "What exactly did Dev say about the support SLA customers numbers on 2026-08-13?",
+      "evidence": [
+        "24 hours could work"
+      ]
+    },
+    {
+      "kind": "exact quote",
+      "text": "What exactly did Jade say about the partner program agencies numbers on 2027-04-28?",
+      "evidence": [
+        "a flat referral fee could work"
+      ]
+    },
+    {
+      "kind": "exact quote",
+      "text": "What exactly did Hana say about the onboarding flow signup numbers on 2026-11-16?",
+      "evidence": [
+        "three steps could work"
+      ]
+    },
+    {
+      "kind": "exact quote",
+      "text": "What exactly did Kofi say about the localization i18n numbers on 2026-04-29?",
+      "evidence": [
+        "japanese first could work"
+      ]
+    },
+    {
+      "kind": "exact quote",
+      "text": "What exactly did Ivan say about the support SLA tickets numbers on 2027-07-19?",
+      "evidence": [
+        "4 hours could work"
+      ]
+    },
+    {
+      "kind": "exact quote",
+      "text": "What exactly did Ben say about the API rate limit throttling numbers on 2027-06-01?",
+      "evidence": [
+        "600 requests per minute could work"
+      ]
+    },
+    {
+      "kind": "exact quote",
+      "text": "What exactly did Kofi say about the annual discount renewal numbers on 2027-08-17?",
+      "evidence": [
+        "20 percent could work"
+      ]
+    },
+    {
+      "kind": "exact quote",
+      "text": "What exactly did Gus say about the launch date waitlist numbers on 2026-12-15?",
+      "evidence": [
+        "march 17 could work"
+      ]
+    },
+    {
+      "kind": "exact quote",
+      "text": "What exactly did Dev say about the mobile app push numbers on 2027-02-23?",
+      "evidence": [
+        "flutter could work"
+      ]
+    },
+    {
+      "kind": "exact quote",
+      "text": "What exactly did Ivan say about the hiring plan offer numbers on 2027-06-03?",
+      "evidence": [
+        "no new hires could work"
+      ]
+    },
+    {
+      "kind": "exact quote",
+      "text": "What exactly did Hana say about the localization i18n numbers on 2026-06-26?",
+      "evidence": [
+        "no localization could work"
+      ]
+    },
+    {
+      "kind": "exact quote",
+      "text": "What exactly did Ana say about the hiring plan offer numbers on 2027-11-16?",
+      "evidence": [
+        "three engineers could work"
+      ]
+    },
+    {
+      "kind": "exact quote",
+      "text": "What exactly did Dev say about the data retention storage numbers on 2026-03-05?",
+      "evidence": [
+        "forever could work"
+      ]
+    },
+    {
+      "kind": "exact quote",
+      "text": "What exactly did Lena say about the onboarding flow tutorial numbers on 2026-05-13?",
+      "evidence": [
+        "a guided tour could work"
+      ]
+    },
+    {
+      "kind": "exact quote",
+      "text": "What exactly did Ben say about the security audit SOC 2 numbers on 2026-02-11?",
+      "evidence": [
+        "an outside firm could work"
+      ]
+    },
+    {
+      "kind": "exact quote",
+      "text": "What exactly did Jade say about the launch date beta numbers on 2026-07-08?",
+      "evidence": [
+        "march 17 could work"
+      ]
+    },
+    {
+      "kind": "exact quote",
+      "text": "What exactly did Gus say about the security audit pentest numbers on 2027-02-22?",
+      "evidence": [
+        "an outside firm could work"
+      ]
+    },
+    {
+      "kind": "exact quote",
+      "text": "What exactly did Chloe say about the mobile app iOS numbers on 2026-02-04?",
+      "evidence": [
+        "flutter could work"
+      ]
+    },
+    {
+      "kind": "exact quote",
+      "text": "What exactly did Lena say about the mobile app Android numbers on 2026-03-11?",
+      "evidence": [
+        "native swift could work"
+      ]
+    },
+    {
+      "kind": "exact quote",
+      "text": "What exactly did Ivan say about the annual discount renewal numbers on 2026-05-28?",
+      "evidence": [
+        "10 percent could work"
+      ]
+    },
+    {
+      "kind": "exact quote",
+      "text": "What exactly did Chloe say about the localization locales numbers on 2027-05-24?",
+      "evidence": [
+        "no localization could work"
+      ]
+    },
+    {
+      "kind": "exact quote",
+      "text": "What exactly did Chloe say about the hiring plan offer numbers on 2026-03-18?",
+      "evidence": [
+        "no new hires could work"
+      ]
+    },
+    {
+      "kind": "exact quote",
+      "text": "What exactly did Femi say about the data retention storage numbers on 2026-12-08?",
+      "evidence": [
+        "forever could work"
+      ]
+    },
+    {
+      "kind": "exact quote",
+      "text": "What exactly did Dev say about the support SLA customers numbers on 2026-07-13?",
+      "evidence": [
+        "24 hours could work"
+      ]
+    },
+    {
+      "kind": "exact quote",
+      "text": "What exactly did Femi say about the analytics dashboard funnel numbers on 2027-04-07?",
+      "evidence": [
+        "posthog could work"
+      ]
+    },
+    {
+      "kind": "exact quote",
+      "text": "What exactly did Lena say about the hiring plan recruiter numbers on 2027-08-11?",
+      "evidence": [
+        "no new hires could work"
+      ]
+    },
+    {
+      "kind": "exact quote",
+      "text": "What exactly did Dev say about the hiring plan candidates numbers on 2026-03-31?",
+      "evidence": [
+        "one designer could work"
+      ]
+    }
+  ],
+  "report": {
+    "meetings": 500,
+    "hours": 251.0428322222222,
+    "questions": 176,
+    "budget": 1500,
+    "keyframe_tokens": 298,
+    "questions_per_session": 5,
+    "questions_per_meeting": 2,
+    "no_digest": true,
+    "answered_from_keyframe": 0,
+    "digest_tokens_per_meeting": 0,
+    "bytes_per_hour": 149399,
+    "ways": [
+      {
+        "way": "paste",
+        "retrieved_n": 176,
+        "median_tokens": 4810954,
+        "p90_tokens": 4810954,
+        "mean_tokens": 4810954,
+        "retrieved": 1,
+        "retrieved_ci95_low": 0.9786389800802484,
+        "retrieved_ci95_high": 1,
+        "fits_200k": 0,
+        "per_kind": {
+          "current decision": 1,
+          "exact quote": 1,
+          "not found": 1,
+          "when decided": 1,
+          "who owns": 1
+        }
+      },
+      {
+        "way": "grep",
+        "retrieved_n": 176,
+        "median_tokens": 1000096,
+        "p90_tokens": 1524848,
+        "mean_tokens": 1001203.3863636364,
+        "retrieved": 1,
+        "retrieved_ci95_low": 0.9786389800802484,
+        "retrieved_ci95_high": 1,
+        "fits_200k": 0.028409090909090908,
+        "per_kind": {
+          "current decision": 1,
+          "exact quote": 1,
+          "not found": 1,
+          "when decided": 1,
+          "who owns": 1
+        }
+      },
+      {
+        "way": "seek",
+        "retrieved_n": 108,
+        "median_tokens": 1490,
+        "p90_tokens": 1499,
+        "mean_tokens": 1461.4602272727273,
+        "retrieved": 0.6136363636363636,
+        "retrieved_ci95_low": 0.5400028827223404,
+        "retrieved_ci95_high": 0.6824150672958977,
+        "fits_200k": 1,
+        "per_kind": {
+          "exact quote": 0.9770114942528736,
+          "not found": 1,
+          "when decided": 0.18333333333333332,
+          "who owns": 0.75
+        },
+        "p99_ms": 49.393
+      },
+      {
+        "way": "codec",
+        "retrieved_n": 113,
+        "median_tokens": 1788,
+        "p90_tokens": 1796,
+        "mean_tokens": 1758.8522727272727,
+        "retrieved": 0.6420454545454546,
+        "retrieved_ci95_low": 0.5688794701336422,
+        "retrieved_ci95_high": 0.7091429673891558,
+        "fits_200k": 1,
+        "per_kind": {
+          "exact quote": 0.9770114942528736,
+          "not found": 1,
+          "when decided": 0.25,
+          "who owns": 0.875
+        }
+      },
+      {
+        "way": "codec-no-oracle",
+        "retrieved_n": 113,
+        "median_tokens": 1788,
+        "p90_tokens": 1796,
+        "mean_tokens": 1758.8522727272727,
+        "retrieved": 0.6420454545454546,
+        "retrieved_ci95_low": 0.5688794701336422,
+        "retrieved_ci95_high": 0.7091429673891558,
+        "fits_200k": 1,
+        "per_kind": {
+          "exact quote": 0.9770114942528736,
+          "not found": 1,
+          "when decided": 0.25,
+          "who owns": 0.875
+        }
+      },
+      {
+        "way": "codec-per-session",
+        "retrieved_n": 113,
+        "median_tokens": 1549,
+        "p90_tokens": 1558,
+        "mean_tokens": 1520.4602272727273,
+        "retrieved": 0.6420454545454546,
+        "retrieved_ci95_low": 0.5688794701336422,
+        "retrieved_ci95_high": 0.7091429673891558,
+        "fits_200k": 1,
+        "per_kind": {
+          "exact quote": 0.9770114942528736,
+          "not found": 1,
+          "when decided": 0.25,
+          "who owns": 0.875
+        }
+      },
+      {
+        "way": "codec-all-in",
+        "retrieved_n": 113,
+        "median_tokens": 1549,
+        "p90_tokens": 1558,
+        "mean_tokens": 1520.4602272727273,
+        "retrieved": 0.6420454545454546,
+        "retrieved_ci95_low": 0.5688794701336422,
+        "retrieved_ci95_high": 0.7091429673891558,
+        "fits_200k": 1,
+        "per_kind": {
+          "exact quote": 0.9770114942528736,
+          "not found": 1,
+          "when decided": 0.25,
+          "who owns": 0.875
+        }
+      }
+    ],
+    "questions_by_kind": {
+      "current decision": 15,
+      "exact quote": 87,
+      "not found": 6,
+      "when decided": 60,
+      "who owns": 8
+    }
+  }
+}

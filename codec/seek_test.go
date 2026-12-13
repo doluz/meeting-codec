@@ -56,13 +56,13 @@ func TestRenderStateSharesBudget(t *testing.T) {
 	if n := tokens.Estimate(out); n > 2000 {
 		t.Fatalf("state is %d tokens, budget 2000", n)
 	}
-	for _, want := range []string{"## Open actions", "## Standing decisions", "D1 Topic 1 is settled", "more (`mcodec state"} {
+	for _, want := range []string{"## Open actions", "## Standing decisions", "D1 · 2026-05-01 · m@1:2:00-2:10 │ Topic 1 is settled", "more (`mcodec state"} {
 		if !strings.Contains(out, want) {
 			t.Errorf("state lacks %q:\n%s", want, out)
 		}
 	}
 	// All 15 decisions fit when the actions share the budget.
-	if !strings.Contains(out, "D15 Topic 15 is settled") {
+	if !strings.Contains(out, "D15 · 2026-05-01 · m@1:2:00-2:10 │ Topic 15 is settled") {
 		t.Errorf("a long action list pushed decisions out:\n%s", out)
 	}
 }

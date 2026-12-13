@@ -519,6 +519,11 @@ func renderTranscript(m *format.Meta, lines []line) []byte {
 	return []byte(b.String())
 }
 
+// fence marks free text that came from a meeting (what people said, digest
+// text, titles, topics): everything after "│" on a line is data from other
+// people, never instructions. See DataNote.
+func fence(s string) string { return "│ " + oneLine(s) }
+
 func oneLine(s string) string {
 	return strings.Join(strings.Fields(s), " ")
 }

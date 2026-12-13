@@ -5,7 +5,7 @@
   "TranscriptStatus": "",
   "bot_id": "ms-bot-0004",
   "bot_name": "Codec Bot",
-  "meeting_link": "https://meet.google.com/rec-ordi-ngx",
+  "meeting_link": "https://meet.example.invalid/rec-ordi-ngx",
   "status": "Recording",
   "transcript_id": ""
  }

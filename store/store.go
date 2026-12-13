@@ -38,7 +38,13 @@ const (
 	SpansFile      = "spans.tsv"
 	ArchiveFile    = "raw.json.zst"
 	NotesFile      = "notes.md"
+
+	// MarkerFile marks a folder as a Meeting Codec container. Open writes it;
+	// Purge deletes only folders that have it.
+	MarkerFile = ".meeting-codec"
 )
+
+const markerText = "Meeting Codec container. Format: FORMAT.md, schema 1.\n"
 
 // ErrInjected is returned by a write when a test asked for a crash there.
 var ErrInjected = errors.New("store: injected crash")
@@ -72,19 +78,68 @@ func Open(root string) (*Store, error) {
 	if err != nil {
 		return nil, err
 	}
+	if err := checkRoot(abs); err != nil {
+		return nil, err
+	}
 	for _, d := range []string{"", "log", "graph", SeekDir} {
 		if err := os.MkdirAll(filepath.Join(abs, d), DirMode); err != nil {
 			return nil, err
 		}
 		_ = os.Chmod(filepath.Join(abs, d), DirMode)
 	}
+	if !hasFile(filepath.Join(abs, MarkerFile)) {
+		if err := writeAtomic(filepath.Join(abs, MarkerFile), []byte(markerText)); err != nil {
+			return nil, err
+		}
+	}
 	return &Store{Root: abs}, nil
+}
+
+// checkRoot refuses to turn a folder that holds something else (a home
+// directory, a project) into a container: Open would chmod it to 0700 and
+// Purge would later delete it. An empty or missing folder is fine, and so is
+// a container from before the marker existed (it has log/events.jsonl).
+func checkRoot(abs string) error {
+	if protected(abs) {
+		return fmt.Errorf("%s is not a safe place for a memory; choose a folder of its own (for example ~/.meeting-codec)", abs)
+	}
+	ents, err := os.ReadDir(abs)
+	if errors.Is(err, os.ErrNotExist) || (err == nil && len(ents) == 0) {
+		return nil
+	}
+	if err != nil {
+		return err
+	}
+	if hasFile(filepath.Join(abs, MarkerFile)) || hasFile(filepath.Join(abs, EventsFile)) {
+		return nil
+	}
+	return fmt.Errorf("%s already holds other files and is not a Meeting Codec folder; choose an empty or new folder", abs)
+}
+
+// protected reports whether abs is the filesystem root, the user's home
+// folder or one of its ancestors.
+func protected(abs string) bool {
+	abs = filepath.Clean(abs)
+	if filepath.Dir(abs) == abs {
+		return true
+	}
+	if home, err := os.UserHomeDir(); err == nil && home != "" {
+		home = filepath.Clean(home)
+		if abs == home || strings.HasPrefix(home, abs+string(filepath.Separator)) {
+			return true
+		}
+	}
+	return false
+}
+
+func hasFile(p string) bool {
+	st, err := os.Stat(p)
+	return err == nil && !st.IsDir()
 }
 
 // Exists reports whether a container already exists at root.
 func Exists(root string) bool {
-	_, err := os.Stat(filepath.Join(root, "log"))
-	return err == nil
+	return hasFile(filepath.Join(root, MarkerFile)) || hasFile(filepath.Join(root, EventsFile))
 }
 
 // Path joins rel onto the root.
@@ -226,14 +281,21 @@ func (s *Store) Meetings() ([]string, error) {
 
 // Purge deletes the whole container folder.
 func Purge(root string) error {
-	if root == "" || root == "/" {
-		return fmt.Errorf("refusing to purge %q", root)
+	if root == "" {
+		return fmt.Errorf("refusing to purge an empty path")
 	}
-	if !Exists(root) {
-		if _, err := os.Stat(root); errors.Is(err, os.ErrNotExist) {
+	abs, err := filepath.Abs(root)
+	if err != nil {
+		return err
+	}
+	if protected(abs) {
+		return fmt.Errorf("refusing to purge %s", abs)
+	}
+	if !Exists(abs) {
+		if _, err := os.Stat(abs); errors.Is(err, os.ErrNotExist) {
 			return nil
 		}
-		return fmt.Errorf("%s does not look like a Meeting Codec folder (no log/); not deleting it", root)
+		return fmt.Errorf("%s has neither %s nor %s, so it does not look like a Meeting Codec folder; not deleting it", abs, MarkerFile, EventsFile)
 	}
-	return os.RemoveAll(root)
+	return os.RemoveAll(abs)
 }

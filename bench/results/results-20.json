@@ -305,18 +305,23 @@
     "hours": 10.048642777777777,
     "questions": 42,
     "budget": 1500,
-    "keyframe_tokens": 1905,
+    "keyframe_tokens": 1884,
+    "questions_per_session": 5,
+    "questions_per_meeting": 2,
+    "no_digest": false,
     "answered_from_keyframe": 23,
     "digest_tokens_per_meeting": 8511,
-    "bytes_per_hour": 169064,
+    "bytes_per_hour": 169069,
     "ways": [
       {
         "way": "paste",
-        "retrieved": 42,
+        "retrieved_n": 42,
         "median_tokens": 193200,
         "p90_tokens": 193200,
         "mean_tokens": 193200,
-        "recall": 1,
+        "retrieved": 1,
+        "retrieved_ci95_low": 0.9161983874908382,
+        "retrieved_ci95_high": 1,
         "fits_200k": 1,
         "per_kind": {
           "current decision": 1,
@@ -328,11 +333,13 @@
       },
       {
         "way": "grep",
-        "retrieved": 42,
+        "retrieved_n": 42,
         "median_tokens": 23567,
         "p90_tokens": 55123,
         "mean_tokens": 28509.285714285714,
-        "recall": 1,
+        "retrieved": 1,
+        "retrieved_ci95_low": 0.9161983874908382,
+        "retrieved_ci95_high": 1,
         "fits_200k": 1,
         "per_kind": {
           "current decision": 1,
@@ -344,11 +351,13 @@
       },
       {
         "way": "seek",
-        "retrieved": 42,
-        "median_tokens": 1489,
-        "p90_tokens": 1498,
-        "mean_tokens": 1383.7619047619048,
-        "recall": 1,
+        "retrieved_n": 42,
+        "median_tokens": 1486,
+        "p90_tokens": 1495,
+        "mean_tokens": 1383.3095238095239,
+        "retrieved": 1,
+        "retrieved_ci95_low": 0.9161983874908382,
+        "retrieved_ci95_high": 1,
         "fits_200k": 1,
         "per_kind": {
           "current decision": 1,
@@ -357,15 +366,71 @@
           "when decided": 1,
           "who owns": 1
         },
-        "p99_ms": 8.629
+        "p99_ms": 12.702
       },
       {
         "way": "codec",
-        "retrieved": 42,
-        "median_tokens": 1905,
-        "p90_tokens": 3401,
-        "mean_tokens": 2474.095238095238,
-        "recall": 1,
+        "retrieved_n": 42,
+        "median_tokens": 1884,
+        "p90_tokens": 3376,
+        "mean_tokens": 2453.5238095238096,
+        "retrieved": 1,
+        "retrieved_ci95_low": 0.9161983874908382,
+        "retrieved_ci95_high": 1,
+        "fits_200k": 1,
+        "per_kind": {
+          "current decision": 1,
+          "exact quote": 1,
+          "not found": 1,
+          "when decided": 1,
+          "who owns": 1
+        }
+      },
+      {
+        "way": "codec-no-oracle",
+        "retrieved_n": 42,
+        "median_tokens": 3370,
+        "p90_tokens": 3379,
+        "mean_tokens": 3267.285714285714,
+        "retrieved": 1,
+        "retrieved_ci95_low": 0.9161983874908382,
+        "retrieved_ci95_high": 1,
+        "fits_200k": 1,
+        "per_kind": {
+          "current decision": 1,
+          "exact quote": 1,
+          "not found": 1,
+          "when decided": 1,
+          "who owns": 1
+        }
+      },
+      {
+        "way": "codec-per-session",
+        "retrieved_n": 42,
+        "median_tokens": 1862,
+        "p90_tokens": 1871,
+        "mean_tokens": 1759.3095238095239,
+        "retrieved": 1,
+        "retrieved_ci95_low": 0.9161983874908382,
+        "retrieved_ci95_high": 1,
+        "fits_200k": 1,
+        "per_kind": {
+          "current decision": 1,
+          "exact quote": 1,
+          "not found": 1,
+          "when decided": 1,
+          "who owns": 1
+        }
+      },
+      {
+        "way": "codec-all-in",
+        "retrieved_n": 42,
+        "median_tokens": 6117,
+        "p90_tokens": 6126,
+        "mean_tokens": 6014.309523809524,
+        "retrieved": 1,
+        "retrieved_ci95_low": 0.9161983874908382,
+        "retrieved_ci95_high": 1,
         "fits_200k": 1,
         "per_kind": {
           "current decision": 1,

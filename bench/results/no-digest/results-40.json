@@ -1,0 +1,599 @@
+{
+  "questions": [
+    {
+      "kind": "current decision",
+      "text": "What is the current billing migration?",
+      "evidence": [
+        "the billing migration is paddle"
+      ]
+    },
+    {
+      "kind": "exact quote",
+      "text": "What exactly did Chloe say about the mobile app iOS numbers on 2026-02-04?",
+      "evidence": [
+        "flutter could work"
+      ]
+    },
+    {
+      "kind": "not found",
+      "text": "What did we decide about the company offsite?",
+      "evidence": null
+    },
+    {
+      "kind": "when decided",
+      "text": "When did we last decide that the analytics dashboard is a custom react page?",
+      "evidence": [
+        "the analytics dashboard is a custom react page",
+        "2026-02-06"
+      ]
+    },
+    {
+      "kind": "who owns",
+      "text": "Who has to update the rate limit docs for the API rate limit, and by when?",
+      "evidence": [
+        "ivan",
+        "2026-02-23"
+      ]
+    },
+    {
+      "kind": "current decision",
+      "text": "What is the current launch date?",
+      "evidence": [
+        "the launch date is march 3"
+      ]
+    },
+    {
+      "kind": "exact quote",
+      "text": "What exactly did Eva say about the API rate limit quota numbers on 2026-02-02?",
+      "evidence": [
+        "600 requests per minute could work"
+      ]
+    },
+    {
+      "kind": "not found",
+      "text": "What did we decide about the coffee machine?",
+      "evidence": null
+    },
+    {
+      "kind": "when decided",
+      "text": "When did we last decide that the partner program is 30 percent revenue share?",
+      "evidence": [
+        "the partner program is 30 percent revenue share",
+        "2026-02-20"
+      ]
+    },
+    {
+      "kind": "who owns",
+      "text": "Who has to update the status page for the incident review, and by when?",
+      "evidence": [
+        "ana",
+        "2026-03-08"
+      ]
+    },
+    {
+      "kind": "current decision",
+      "text": "What is the current analytics dashboard?",
+      "evidence": [
+        "the analytics dashboard is looker"
+      ]
+    },
+    {
+      "kind": "exact quote",
+      "text": "What exactly did Ben say about the security audit SOC 2 numbers on 2026-02-11?",
+      "evidence": [
+        "an outside firm could work"
+      ]
+    },
+    {
+      "kind": "not found",
+      "text": "What did we decide about the office move?",
+      "evidence": null
+    },
+    {
+      "kind": "when decided",
+      "text": "When did we last decide that the analytics dashboard is looker?",
+      "evidence": [
+        "the analytics dashboard is looker",
+        "2026-02-17"
+      ]
+    },
+    {
+      "kind": "who owns",
+      "text": "Who has to update the translation brief for the localization, and by when?",
+      "evidence": [
+        "lena",
+        "2026-03-09"
+      ]
+    },
+    {
+      "kind": "current decision",
+      "text": "What is the current API rate limit?",
+      "evidence": [
+        "the api rate limit is 100 requests per minute"
+      ]
+    },
+    {
+      "kind": "exact quote",
+      "text": "What exactly did Dev say about the security audit controls numbers on 2026-02-19?",
+      "evidence": [
+        "vanta could work"
+      ]
+    },
+    {
+      "kind": "not found",
+      "text": "What did we decide about the kubernetes migration?",
+      "evidence": null
+    },
+    {
+      "kind": "when decided",
+      "text": "When did we last decide that the annual discount is 20 percent?",
+      "evidence": [
+        "the annual discount is 20 percent",
+        "2026-02-09"
+      ]
+    },
+    {
+      "kind": "who owns",
+      "text": "Who has to update the app store listing for the mobile app, and by when?",
+      "evidence": [
+        "dev",
+        "2026-03-08"
+      ]
+    },
+    {
+      "kind": "current decision",
+      "text": "What is the current onboarding flow?",
+      "evidence": [
+        "the onboarding flow is a guided tour"
+      ]
+    },
+    {
+      "kind": "exact quote",
+      "text": "What exactly did Chloe say about the hiring plan recruiter numbers on 2026-01-09?",
+      "evidence": [
+        "one designer could work"
+      ]
+    },
+    {
+      "kind": "not found",
+      "text": "What did we decide about the parental leave policy?",
+      "evidence": null
+    },
+    {
+      "kind": "when decided",
+      "text": "When did we last decide that the data retention is forever?",
+      "evidence": [
+        "the data retention is forever",
+        "2026-02-25"
+      ]
+    },
+    {
+      "kind": "current decision",
+      "text": "What is the current support SLA?",
+      "evidence": [
+        "the support sla is 4 hours"
+      ]
+    },
+    {
+      "kind": "exact quote",
+      "text": "What exactly did Ana say about the API rate limit throttling numbers on 2026-01-29?",
+      "evidence": [
+        "1000 requests per minute could work"
+      ]
+    },
+    {
+      "kind": "not found",
+      "text": "What did we decide about the logo redesign?",
+      "evidence": null
+    },
+    {
+      "kind": "when decided",
+      "text": "When did we last decide that the billing migration is staying on invoices?",
+      "evidence": [
+        "the billing migration is staying on invoices",
+        "2026-02-12"
+      ]
+    },
+    {
+      "kind": "current decision",
+      "text": "What is the current annual discount?",
+      "evidence": [
+        "the annual discount is 10 percent"
+      ]
+    },
+    {
+      "kind": "exact quote",
+      "text": "What exactly did Jade say about the localization i18n numbers on 2026-01-15?",
+      "evidence": [
+        "spanish first could work"
+      ]
+    },
+    {
+      "kind": "when decided",
+      "text": "When did we last decide that the security audit is vanta?",
+      "evidence": [
+        "the security audit is vanta",
+        "2026-02-11"
+      ]
+    },
+    {
+      "kind": "current decision",
+      "text": "What is the current data retention?",
+      "evidence": [
+        "the data retention is one year"
+      ]
+    },
+    {
+      "kind": "exact quote",
+      "text": "What exactly did Jade say about the hiring plan recruiter numbers on 2026-01-30?",
+      "evidence": [
+        "no new hires could work"
+      ]
+    },
+    {
+      "kind": "when decided",
+      "text": "When did we last decide that the partner program is no program?",
+      "evidence": [
+        "the partner program is no program",
+        "2026-01-27"
+      ]
+    },
+    {
+      "kind": "current decision",
+      "text": "What is the current security audit?",
+      "evidence": [
+        "the security audit is an internal review"
+      ]
+    },
+    {
+      "kind": "exact quote",
+      "text": "What exactly did Ivan say about the API rate limit abuse numbers on 2026-02-16?",
+      "evidence": [
+        "600 requests per minute could work"
+      ]
+    },
+    {
+      "kind": "when decided",
+      "text": "When did we last decide that the launch date is april 7?",
+      "evidence": [
+        "the launch date is april 7",
+        "2026-01-06"
+      ]
+    },
+    {
+      "kind": "current decision",
+      "text": "What is the current hiring plan?",
+      "evidence": [
+        "the hiring plan is no new hires"
+      ]
+    },
+    {
+      "kind": "when decided",
+      "text": "When did we last decide that the support sla is 4 hours?",
+      "evidence": [
+        "the support sla is 4 hours",
+        "2026-02-10"
+      ]
+    },
+    {
+      "kind": "current decision",
+      "text": "What is the current localization?",
+      "evidence": [
+        "the localization is japanese first"
+      ]
+    },
+    {
+      "kind": "when decided",
+      "text": "When did we last decide that the api rate limit is 1000 requests per minute?",
+      "evidence": [
+        "the api rate limit is 1000 requests per minute",
+        "2026-02-13"
+      ]
+    },
+    {
+      "kind": "current decision",
+      "text": "What is the current partner program?",
+      "evidence": [
+        "the partner program is 30 percent revenue share"
+      ]
+    },
+    {
+      "kind": "when decided",
+      "text": "When did we last decide that the api rate limit is 100 requests per minute?",
+      "evidence": [
+        "the api rate limit is 100 requests per minute",
+        "2026-02-23"
+      ]
+    },
+    {
+      "kind": "current decision",
+      "text": "What is the current incident review?",
+      "evidence": [
+        "the incident review is no reviews"
+      ]
+    },
+    {
+      "kind": "when decided",
+      "text": "When did we last decide that the launch date is april 21?",
+      "evidence": [
+        "the launch date is april 21",
+        "2026-02-03"
+      ]
+    },
+    {
+      "kind": "current decision",
+      "text": "What is the current design system?",
+      "evidence": [
+        "the design system is radix"
+      ]
+    },
+    {
+      "kind": "when decided",
+      "text": "When did we last decide that the partner program is 20 percent revenue share?",
+      "evidence": [
+        "the partner program is 20 percent revenue share",
+        "2026-02-18"
+      ]
+    },
+    {
+      "kind": "current decision",
+      "text": "What is the current mobile app?",
+      "evidence": [
+        "the mobile app is native swift"
+      ]
+    },
+    {
+      "kind": "when decided",
+      "text": "When did we last decide that the security audit is an internal review?",
+      "evidence": [
+        "the security audit is an internal review",
+        "2026-02-19"
+      ]
+    },
+    {
+      "kind": "when decided",
+      "text": "When did we last decide that the launch date is march 17?",
+      "evidence": [
+        "the launch date is march 17",
+        "2026-02-09"
+      ]
+    },
+    {
+      "kind": "when decided",
+      "text": "When did we last decide that the localization is japanese first?",
+      "evidence": [
+        "the localization is japanese first",
+        "2026-02-26"
+      ]
+    },
+    {
+      "kind": "when decided",
+      "text": "When did we last decide that the incident review is no reviews?",
+      "evidence": [
+        "the incident review is no reviews",
+        "2026-02-27"
+      ]
+    },
+    {
+      "kind": "when decided",
+      "text": "When did we last decide that the billing migration is chargebee?",
+      "evidence": [
+        "the billing migration is chargebee",
+        "2026-02-11"
+      ]
+    },
+    {
+      "kind": "when decided",
+      "text": "When did we last decide that the annual discount is 10 percent?",
+      "evidence": [
+        "the annual discount is 10 percent",
+        "2026-02-16"
+      ]
+    },
+    {
+      "kind": "when decided",
+      "text": "When did we last decide that the design system is our own tokens?",
+      "evidence": [
+        "the design system is our own tokens",
+        "2026-01-26"
+      ]
+    },
+    {
+      "kind": "when decided",
+      "text": "When did we last decide that the hiring plan is one designer?",
+      "evidence": [
+        "the hiring plan is one designer",
+        "2026-02-23"
+      ]
+    },
+    {
+      "kind": "when decided",
+      "text": "When did we last decide that the analytics dashboard is metabase?",
+      "evidence": [
+        "the analytics dashboard is metabase",
+        "2026-02-12"
+      ]
+    },
+    {
+      "kind": "when decided",
+      "text": "When did we last decide that the api rate limit is 600 requests per minute?",
+      "evidence": [
+        "the api rate limit is 600 requests per minute",
+        "2026-02-20"
+      ]
+    },
+    {
+      "kind": "when decided",
+      "text": "When did we last decide that the launch date is march 3?",
+      "evidence": [
+        "the launch date is march 3",
+        "2026-02-20"
+      ]
+    },
+    {
+      "kind": "when decided",
+      "text": "When did we last decide that the mobile app is react native?",
+      "evidence": [
+        "the mobile app is react native",
+        "2026-01-05"
+      ]
+    },
+    {
+      "kind": "when decided",
+      "text": "When did we last decide that the hiring plan is no new hires?",
+      "evidence": [
+        "the hiring plan is no new hires",
+        "2026-02-27"
+      ]
+    }
+  ],
+  "report": {
+    "meetings": 40,
+    "hours": 20.085954999999995,
+    "questions": 61,
+    "budget": 1500,
+    "keyframe_tokens": 302,
+    "questions_per_session": 5,
+    "questions_per_meeting": 2,
+    "no_digest": true,
+    "answered_from_keyframe": 0,
+    "digest_tokens_per_meeting": 0,
+    "bytes_per_hour": 149232,
+    "ways": [
+      {
+        "way": "paste",
+        "retrieved_n": 61,
+        "median_tokens": 382422,
+        "p90_tokens": 382422,
+        "mean_tokens": 382422,
+        "retrieved": 1,
+        "retrieved_ci95_low": 0.9407540837980555,
+        "retrieved_ci95_high": 1,
+        "fits_200k": 0,
+        "per_kind": {
+          "current decision": 1,
+          "exact quote": 1,
+          "not found": 1,
+          "when decided": 1,
+          "who owns": 1
+        }
+      },
+      {
+        "way": "grep",
+        "retrieved_n": 61,
+        "median_tokens": 52880,
+        "p90_tokens": 101988,
+        "mean_tokens": 57366.475409836065,
+        "retrieved": 1,
+        "retrieved_ci95_low": 0.9407540837980555,
+        "retrieved_ci95_high": 1,
+        "fits_200k": 1,
+        "per_kind": {
+          "current decision": 1,
+          "exact quote": 1,
+          "not found": 1,
+          "when decided": 1,
+          "who owns": 1
+        }
+      },
+      {
+        "way": "seek",
+        "retrieved_n": 35,
+        "median_tokens": 1489,
+        "p90_tokens": 1498,
+        "mean_tokens": 1418.7868852459017,
+        "retrieved": 0.5737704918032787,
+        "retrieved_ci95_low": 0.44895006843512514,
+        "retrieved_ci95_high": 0.6898497144203256,
+        "fits_200k": 1,
+        "per_kind": {
+          "current decision": 0.06666666666666667,
+          "exact quote": 1,
+          "not found": 1,
+          "when decided": 0.5555555555555556,
+          "who owns": 1
+        },
+        "p99_ms": 14.463
+      },
+      {
+        "way": "codec",
+        "retrieved_n": 35,
+        "median_tokens": 1791,
+        "p90_tokens": 1799,
+        "mean_tokens": 1720.5737704918033,
+        "retrieved": 0.5737704918032787,
+        "retrieved_ci95_low": 0.44895006843512514,
+        "retrieved_ci95_high": 0.6898497144203256,
+        "fits_200k": 1,
+        "per_kind": {
+          "current decision": 0.06666666666666667,
+          "exact quote": 1,
+          "not found": 1,
+          "when decided": 0.5555555555555556,
+          "who owns": 1
+        }
+      },
+      {
+        "way": "codec-no-oracle",
+        "retrieved_n": 35,
+        "median_tokens": 1791,
+        "p90_tokens": 1799,
+        "mean_tokens": 1720.5737704918033,
+        "retrieved": 0.5737704918032787,
+        "retrieved_ci95_low": 0.44895006843512514,
+        "retrieved_ci95_high": 0.6898497144203256,
+        "fits_200k": 1,
+        "per_kind": {
+          "current decision": 0.06666666666666667,
+          "exact quote": 1,
+          "not found": 1,
+          "when decided": 0.5555555555555556,
+          "who owns": 1
+        }
+      },
+      {
+        "way": "codec-per-session",
+        "retrieved_n": 35,
+        "median_tokens": 1549,
+        "p90_tokens": 1558,
+        "mean_tokens": 1478.7868852459017,
+        "retrieved": 0.5737704918032787,
+        "retrieved_ci95_low": 0.44895006843512514,
+        "retrieved_ci95_high": 0.6898497144203256,
+        "fits_200k": 1,
+        "per_kind": {
+          "current decision": 0.06666666666666667,
+          "exact quote": 1,
+          "not found": 1,
+          "when decided": 0.5555555555555556,
+          "who owns": 1
+        }
+      },
+      {
+        "way": "codec-all-in",
+        "retrieved_n": 35,
+        "median_tokens": 1549,
+        "p90_tokens": 1558,
+        "mean_tokens": 1478.7868852459017,
+        "retrieved": 0.5737704918032787,
+        "retrieved_ci95_low": 0.44895006843512514,
+        "retrieved_ci95_high": 0.6898497144203256,
+        "fits_200k": 1,
+        "per_kind": {
+          "current decision": 0.06666666666666667,
+          "exact quote": 1,
+          "not found": 1,
+          "when decided": 0.5555555555555556,
+          "who owns": 1
+        }
+      }
+    ],
+    "questions_by_kind": {
+      "current decision": 15,
+      "exact quote": 9,
+      "not found": 6,
+      "when decided": 27,
+      "who owns": 4
+    }
+  }
+}

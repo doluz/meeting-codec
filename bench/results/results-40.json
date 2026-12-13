@@ -357,25 +357,118 @@
         "the launch date is march 17",
         "2026-02-09"
       ]
+    },
+    {
+      "kind": "when decided",
+      "text": "When did we last decide that the localization is japanese first?",
+      "evidence": [
+        "the localization is japanese first",
+        "2026-02-26"
+      ]
+    },
+    {
+      "kind": "when decided",
+      "text": "When did we last decide that the incident review is no reviews?",
+      "evidence": [
+        "the incident review is no reviews",
+        "2026-02-27"
+      ]
+    },
+    {
+      "kind": "when decided",
+      "text": "When did we last decide that the billing migration is chargebee?",
+      "evidence": [
+        "the billing migration is chargebee",
+        "2026-02-11"
+      ]
+    },
+    {
+      "kind": "when decided",
+      "text": "When did we last decide that the annual discount is 10 percent?",
+      "evidence": [
+        "the annual discount is 10 percent",
+        "2026-02-16"
+      ]
+    },
+    {
+      "kind": "when decided",
+      "text": "When did we last decide that the design system is our own tokens?",
+      "evidence": [
+        "the design system is our own tokens",
+        "2026-01-26"
+      ]
+    },
+    {
+      "kind": "when decided",
+      "text": "When did we last decide that the hiring plan is one designer?",
+      "evidence": [
+        "the hiring plan is one designer",
+        "2026-02-23"
+      ]
+    },
+    {
+      "kind": "when decided",
+      "text": "When did we last decide that the analytics dashboard is metabase?",
+      "evidence": [
+        "the analytics dashboard is metabase",
+        "2026-02-12"
+      ]
+    },
+    {
+      "kind": "when decided",
+      "text": "When did we last decide that the api rate limit is 600 requests per minute?",
+      "evidence": [
+        "the api rate limit is 600 requests per minute",
+        "2026-02-20"
+      ]
+    },
+    {
+      "kind": "when decided",
+      "text": "When did we last decide that the launch date is march 3?",
+      "evidence": [
+        "the launch date is march 3",
+        "2026-02-20"
+      ]
+    },
+    {
+      "kind": "when decided",
+      "text": "When did we last decide that the mobile app is react native?",
+      "evidence": [
+        "the mobile app is react native",
+        "2026-01-05"
+      ]
+    },
+    {
+      "kind": "when decided",
+      "text": "When did we last decide that the hiring plan is no new hires?",
+      "evidence": [
+        "the hiring plan is no new hires",
+        "2026-02-27"
+      ]
     }
   ],
   "report": {
     "meetings": 40,
     "hours": 20.085954999999995,
-    "questions": 50,
+    "questions": 61,
     "budget": 1500,
-    "keyframe_tokens": 1907,
-    "answered_from_keyframe": 24,
+    "keyframe_tokens": 1883,
+    "questions_per_session": 5,
+    "questions_per_meeting": 2,
+    "no_digest": false,
+    "answered_from_keyframe": 30,
     "digest_tokens_per_meeting": 8454,
-    "bytes_per_hour": 171382,
+    "bytes_per_hour": 171384,
     "ways": [
       {
         "way": "paste",
-        "retrieved": 50,
+        "retrieved_n": 61,
         "median_tokens": 382422,
         "p90_tokens": 382422,
         "mean_tokens": 382422,
-        "recall": 1,
+        "retrieved": 1,
+        "retrieved_ci95_low": 0.9407540837980555,
+        "retrieved_ci95_high": 1,
         "fits_200k": 0,
         "per_kind": {
           "current decision": 1,
@@ -387,11 +480,13 @@
       },
       {
         "way": "grep",
-        "retrieved": 50,
-        "median_tokens": 53860,
-        "p90_tokens": 108282,
-        "mean_tokens": 57991.8,
-        "recall": 1,
+        "retrieved_n": 61,
+        "median_tokens": 52880,
+        "p90_tokens": 101988,
+        "mean_tokens": 57366.475409836065,
+        "retrieved": 1,
+        "retrieved_ci95_low": 0.9407540837980555,
+        "retrieved_ci95_high": 1,
         "fits_200k": 1,
         "per_kind": {
           "current decision": 1,
@@ -403,11 +498,13 @@
       },
       {
         "way": "seek",
-        "retrieved": 50,
-        "median_tokens": 1490,
-        "p90_tokens": 1499,
-        "mean_tokens": 1404.36,
-        "recall": 1,
+        "retrieved_n": 61,
+        "median_tokens": 1489,
+        "p90_tokens": 1497,
+        "mean_tokens": 1417.327868852459,
+        "retrieved": 1,
+        "retrieved_ci95_low": 0.9407540837980555,
+        "retrieved_ci95_high": 1,
         "fits_200k": 1,
         "per_kind": {
           "current decision": 1,
@@ -416,15 +513,71 @@
           "when decided": 1,
           "who owns": 1
         },
-        "p99_ms": 8.411
+        "p99_ms": 15.005
       },
       {
         "way": "codec",
-        "retrieved": 50,
-        "median_tokens": 1990,
-        "p90_tokens": 3405,
-        "mean_tokens": 2597.38,
-        "recall": 1,
+        "retrieved_n": 61,
+        "median_tokens": 1964,
+        "p90_tokens": 3378,
+        "mean_tokens": 2569.8524590163934,
+        "retrieved": 1,
+        "retrieved_ci95_low": 0.9407540837980555,
+        "retrieved_ci95_high": 1,
+        "fits_200k": 1,
+        "per_kind": {
+          "current decision": 1,
+          "exact quote": 1,
+          "not found": 1,
+          "when decided": 1,
+          "who owns": 1
+        }
+      },
+      {
+        "way": "codec-no-oracle",
+        "retrieved_n": 61,
+        "median_tokens": 3373,
+        "p90_tokens": 3379,
+        "mean_tokens": 3300.4918032786886,
+        "retrieved": 1,
+        "retrieved_ci95_low": 0.9407540837980555,
+        "retrieved_ci95_high": 1,
+        "fits_200k": 1,
+        "per_kind": {
+          "current decision": 1,
+          "exact quote": 1,
+          "not found": 1,
+          "when decided": 1,
+          "who owns": 1
+        }
+      },
+      {
+        "way": "codec-per-session",
+        "retrieved_n": 61,
+        "median_tokens": 1865,
+        "p90_tokens": 1873,
+        "mean_tokens": 1793.327868852459,
+        "retrieved": 1,
+        "retrieved_ci95_low": 0.9407540837980555,
+        "retrieved_ci95_high": 1,
+        "fits_200k": 1,
+        "per_kind": {
+          "current decision": 1,
+          "exact quote": 1,
+          "not found": 1,
+          "when decided": 1,
+          "who owns": 1
+        }
+      },
+      {
+        "way": "codec-all-in",
+        "retrieved_n": 61,
+        "median_tokens": 6092,
+        "p90_tokens": 6100,
+        "mean_tokens": 6020.327868852459,
+        "retrieved": 1,
+        "retrieved_ci95_low": 0.9407540837980555,
+        "retrieved_ci95_high": 1,
         "fits_200k": 1,
         "per_kind": {
           "current decision": 1,
@@ -439,7 +592,7 @@
       "current decision": 15,
       "exact quote": 9,
       "not found": 6,
-      "when decided": 16,
+      "when decided": 27,
       "who owns": 4
     }
   }

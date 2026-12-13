@@ -124,7 +124,7 @@ func (c *Codec) renderShow(res *ShowResult, opt ShowOptions) string {
 		return string(b)
 	}
 	var b strings.Builder
-	fmt.Fprintf(&b, "%s · %s · %s\n", res.Span, oneLine(res.Title), res.Date)
+	fmt.Fprintf(&b, "%s · %s %s\n", res.Span, res.Date, fence(res.Title))
 	fmt.Fprintf(&b, "hash #%s (recomputed from the verbatim archive)", res.Hash)
 	if res.Verified != nil {
 		fmt.Fprintf(&b, " · given hash %s", okWord(*res.Verified))
@@ -154,7 +154,7 @@ func (c *Codec) showMeeting(id string, opt ShowOptions) (*ShowResult, string, er
 	}
 	res := &ShowResult{Meeting: id, Title: m.Title, Date: m.Date, Note: DataNote}
 	var b strings.Builder
-	fmt.Fprintf(&b, "# %s\n%s · rev %d · %s · ", oneLine(m.Title), m.Date, m.Rev, format.FormatClock(m.DurationMS/1000*1000))
+	fmt.Fprintf(&b, "# Meeting %s · %s\n%s\n%s · rev %d · %s · ", id, DataNote, fence(m.Title), m.Date, m.Rev, format.FormatClock(m.DurationMS/1000*1000))
 	var who []string
 	for _, p := range m.Participants {
 		if p.Short != "" {
@@ -180,7 +180,7 @@ func (c *Codec) showMeeting(id string, opt ShowOptions) (*ShowResult, string, er
 			if r.Due != "" {
 				extra += " · due " + r.Due
 			}
-			fmt.Fprintf(&b, "- %s %s: %s%s · %s\n", r.Kind, r.ID, oneLine(r.Text), extra, r.Span.Range())
+			fmt.Fprintf(&b, "- %s %s%s · %s %s\n", r.Kind, r.ID, extra, r.Span.Range(), fence(r.Text))
 			res.Lines = append(res.Lines, fmt.Sprintf("%s %s: %s", r.Kind, r.ID, r.Text))
 		}
 	}
@@ -190,7 +190,7 @@ func (c *Codec) showMeeting(id string, opt ShowOptions) (*ShowResult, string, er
 			b.WriteString("\n## Outline\n")
 		}
 		for _, r := range rows {
-			fmt.Fprintf(&b, "- %s %s · %s\n", r.Span.Range(), oneLine(r.Topic), strings.Join(r.Speakers, ","))
+			fmt.Fprintf(&b, "- %s · %s %s\n", r.Span.Range(), strings.Join(r.Speakers, ","), fence(r.Topic))
 		}
 	}
 	fmt.Fprintf(&b, "\ntranscript: %s\n", c.Store.MeetingPath(id, store.TranscriptFile))

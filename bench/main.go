@@ -15,6 +15,7 @@ import (
 	"encoding/json"
 	"flag"
 	"fmt"
+	"math"
 	"math/rand"
 	"os"
 	"path/filepath"
@@ -42,11 +43,13 @@ type Question struct {
 type Result struct {
 	Way      string             `json:"way"`
 	Tokens   []int              `json:"-"`
-	Hits     int                `json:"retrieved"`
+	Hits     int                `json:"retrieved_n"`
 	Median   int                `json:"median_tokens"`
 	P90      int                `json:"p90_tokens"`
 	Mean     float64            `json:"mean_tokens"`
-	Recall   float64            `json:"recall"`
+	Share    float64            `json:"retrieved"`
+	CILow    float64            `json:"retrieved_ci95_low"`
+	CIHigh   float64            `json:"retrieved_ci95_high"`
 	FitsCtx  float64            `json:"fits_200k"`
 	PerKind  map[string]float64 `json:"per_kind"`
 	LatencyM float64            `json:"p99_ms,omitempty"`
@@ -61,6 +64,9 @@ func main() {
 	out := flag.String("out", "", "folder for results.json and results.md (empty = stdout only)")
 	show := flag.String("show", "", "print the seek output for questions of this kind (debugging)")
 	keep := flag.String("keep", "", "build the memory in this folder and keep it (debugging)")
+	session := flag.Int("session", 5, "questions per agent session: the keyframe is loaded once per session")
+	perMeeting := flag.Float64("questions-per-meeting", 2, "questions asked per encoded meeting, to spread the one-time digest cost")
+	noDigest := flag.Bool("no-digest", false, "do not apply digests: seek reads transcripts and outlines only (the spec's seek-alone baseline)")
 	flag.Parse()
 
 	ctx := context.Background()
@@ -74,14 +80,15 @@ func main() {
 	c, err := codec.Open(filepath.Join(dir, "mem"))
 	must(err)
 	ms := synth.Generate(*seed, *nMeetings, time.Date(2026, 1, 5, 0, 0, 0, 0, time.UTC), *minutes)
-	digestTokens := load(ctx, c, ms)
+	digestTokens := load(ctx, c, ms, !*noDigest)
 
+	digestPerMeeting := digestTokens / max(1, len(ms))
 	qs := questions(ms, *nQuestions, *seed)
 	paste, pasteTexts := pasteAll(ms)
 	keyframe, _ := c.Store.ReadFile(store.KeyframeFile)
 	kfTokens := tokens.Estimate(string(keyframe))
 
-	ways := []*Result{{Way: "paste"}, {Way: "grep"}, {Way: "seek"}, {Way: "codec"}}
+	ways := []*Result{{Way: "paste"}, {Way: "grep"}, {Way: "seek"}, {Way: "codec"}, {Way: "codec-no-oracle"}, {Way: "codec-per-session"}, {Way: "codec-all-in"}}
 	for _, w := range ways {
 		w.PerKind = map[string]float64{}
 	}
@@ -112,6 +119,17 @@ func main() {
 			fromKeyframe++
 		}
 		record(ways[3], q, read, tokens.Estimate(read))
+		// codec without the oracle: an agent cannot know the keyframe holds the
+		// evidence, so it reads the keyframe and always seeks.
+		both := string(keyframe) + "\n" + s
+		record(ways[4], q, both, tokens.Estimate(both))
+		// The keyframe is loaded once per session, so each question carries
+		// 1/session of it, plus its own seek (no oracle).
+		perSession := tokens.Estimate(s) + kfTokens/max(1, *session)
+		record(ways[5], q, both, perSession)
+		// All in: per-session reads plus the one-time digest cost spread over
+		// the questions asked per meeting.
+		record(ways[6], q, both, perSession+int(float64(digestPerMeeting)/max(*perMeeting, 0.01)))
 	}
 	for _, w := range ways {
 		finish(w, len(qs), kindN)
@@ -125,7 +143,7 @@ func main() {
 	}
 	size := folderSize(c.Store.Root)
 	rep := report{
-		Meetings: len(ms), Hours: hours, Questions: len(qs), Budget: *budget, KeyframeTokens: kfTokens,
+		Meetings: len(ms), Hours: hours, Questions: len(qs), Budget: *budget, KeyframeTokens: kfTokens, Session: *session, PerMeeting: *perMeeting, NoDigest: *noDigest,
 		FromKeyframe: fromKeyframe, DigestTokensPerMeeting: digestTokens / max(1, len(ms)),
 		BytesPerHour: int64(float64(size) / hours), Ways: ways, KindN: kindN,
 	}
@@ -143,7 +161,7 @@ func main() {
 // load encodes the meetings and applies their ground-truth digests, the way
 // an agent would through the skill. It returns the tokens an agent spends to
 // write the digests: reading each transcript.md plus writing the digest.
-func load(ctx context.Context, c *codec.Codec, ms []*synth.Meeting) int {
+func load(ctx context.Context, c *codec.Codec, ms []*synth.Meeting, digests bool) int {
 	var ts []*format.Transcript
 	for _, m := range ms {
 		ts = append(ts, m.T)
@@ -159,6 +177,9 @@ func load(ctx context.Context, c *codec.Codec, ms []*synth.Meeting) int {
 		ids[m.Sources[0].SourceID] = id
 	}
 	total := 0
+	if !digests {
+		return 0
+	}
 	for _, m := range ms {
 		in := &codec.DigestInput{Meeting: ids[m.T.SourceID], By: "bench"}
 		for _, r := range m.Digest() {
@@ -359,7 +380,8 @@ func finish(w *Result, n int, kindN map[string]int) {
 		}
 	}
 	w.Mean = float64(sum) / float64(len(s))
-	w.Recall = float64(w.Hits) / float64(n)
+	w.Share = float64(w.Hits) / float64(n)
+	w.CILow, w.CIHigh = wilson(w.Hits, n)
 	w.FitsCtx = float64(fits) / float64(n)
 	for k, v := range w.PerKind {
 		w.PerKind[k] = v / float64(kindN[k])
@@ -426,6 +448,9 @@ type report struct {
 	Questions              int            `json:"questions"`
 	Budget                 int            `json:"budget"`
 	KeyframeTokens         int            `json:"keyframe_tokens"`
+	Session                int            `json:"questions_per_session"`
+	PerMeeting             float64        `json:"questions_per_meeting"`
+	NoDigest               bool           `json:"no_digest"`
 	FromKeyframe           int            `json:"answered_from_keyframe"`
 	DigestTokensPerMeeting int            `json:"digest_tokens_per_meeting"`
 	BytesPerHour           int64          `json:"bytes_per_hour"`
@@ -435,12 +460,16 @@ type report struct {
 
 func (r report) markdown() string {
 	var b strings.Builder
-	fmt.Fprintf(&b, "## %s (%s), %d questions, seek budget %d\n\n", plural(r.Meetings, "meeting"), hours(r.Hours), r.Questions, r.Budget)
+	fmt.Fprintf(&b, "## %s (%s), %d questions, seek budget %d", plural(r.Meetings, "meeting"), hours(r.Hours), r.Questions, r.Budget)
+	if r.NoDigest {
+		b.WriteString(", no digests (seek reads transcripts and outlines only)")
+	}
+	b.WriteString("\n\n")
 	b.WriteString("Tokens are what the agent reads per question (estimated, see tokens/). Retrieved means that text holds the evidence for the right answer (for \"not found\" questions: claims no answer). It is an upper bound on accuracy, not accuracy.\n\n")
-	b.WriteString("| Way | Median tokens | p90 tokens | vs paste | Retrieved | Fits 200k context |\n|---|---:|---:|---:|---:|---:|\n")
+	b.WriteString("| Way | Median tokens | p90 tokens | vs paste | Retrieved | 95% CI | Fits 200k context |\n|---|---:|---:|---:|---:|---:|---:|\n")
 	paste := r.Ways[0].Median
 	for _, w := range r.Ways {
-		fmt.Fprintf(&b, "| %s | %s | %s | %s | %.0f%% | %.0f%% |\n", w.Way, num(w.Median), num(w.P90), ratio(paste, w.Median), w.Recall*100, w.FitsCtx*100)
+		fmt.Fprintf(&b, "| %s | %s | %s | %s | %.0f%% | %.0f–%.0f%% | %.0f%% |\n", w.Way, num(w.Median), num(w.P90), ratio(paste, w.Median), w.Share*100, w.CILow*100, w.CIHigh*100, w.FitsCtx*100)
 	}
 	var kinds []string
 	for k := range r.KindN {
@@ -459,8 +488,8 @@ func (r report) markdown() string {
 		}
 		b.WriteString("\n")
 	}
-	fmt.Fprintf(&b, "\nKeyframe: %s tokens; %d of %d questions answered from it with no seek. Seek p99 %.1f ms (warm, in process). Writing digests costs about %s tokens per meeting, once (the agent reads transcript.md and writes the digest). Folder: %s KiB per hour of meetings.\n\n",
-		num(r.KeyframeTokens), r.FromKeyframe, r.Questions, r.Ways[2].LatencyM, num(r.DigestTokensPerMeeting), num(int(r.BytesPerHour/1024)))
+	fmt.Fprintf(&b, "\nKeyframe: %s tokens; %d of %d questions answered from it with no seek. Seek p99 %.1f ms (warm, in process). Writing digests costs about %s tokens per meeting, once (the agent reads transcript.md and writes the digest). Folder: %s KiB per hour of meetings.\n\nRows: codec = keyframe, plus seek only when the keyframe lacks the evidence (an oracle routing an agent cannot do; an upper bound). codec-no-oracle = keyframe + seek for every question. codec-per-session = seek + the keyframe spread over %d questions per session. codec-all-in = codec-per-session + the digest cost spread over %g questions per meeting. Retries and agent reasoning tokens are not counted.\n\n",
+		num(r.KeyframeTokens), r.FromKeyframe, r.Questions, r.Ways[2].LatencyM, num(r.DigestTokensPerMeeting), num(int(r.BytesPerHour/1024)), r.Session, r.PerMeeting)
 	return b.String()
 }
 
@@ -470,6 +499,19 @@ func num(n int) string {
 		s = s[:i] + "," + s[i:]
 	}
 	return s
+}
+
+// wilson returns the 95% Wilson score interval for k successes in n trials.
+func wilson(k, n int) (float64, float64) {
+	if n == 0 {
+		return 0, 0
+	}
+	const z = 1.96
+	p, nf := float64(k)/float64(n), float64(n)
+	d := 1 + z*z/nf
+	c := (p + z*z/(2*nf)) / d
+	h := z * math.Sqrt(p*(1-p)/nf+z*z/(4*nf*nf)) / d
+	return math.Max(0, c-h), math.Min(1, c+h)
 }
 
 func ratio(paste, n int) string {

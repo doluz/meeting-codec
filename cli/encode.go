@@ -35,6 +35,10 @@ type SourceConfig struct {
 	Since string   `json:"since,omitempty"`
 	Paths []string `json:"paths,omitempty"` // for file
 	URL   string   `json:"url,omitempty"`   // for json
+	// Options are connector settings (Config.Extra), e.g. for mcp: label,
+	// url or command, list_tool, fetch_tool, id_arg. token_env names the
+	// environment variable that holds this source's token. Never a key.
+	Options map[string]string `json:"options,omitempty"`
 }
 
 const configFile = "config.json"
@@ -63,6 +67,7 @@ func encodeCmd(g *globals) *cobra.Command {
 	var (
 		from, since, every, apply, deltaFile, outlineFile, digestFile, merge, split string
 		pending, rebuild, prune, noWait                                             bool
+		opts                                                                        []string
 	)
 	cmd := &cobra.Command{
 		Use:   "encode [paths...]",
@@ -71,10 +76,13 @@ func encodeCmd(g *globals) *cobra.Command {
 unchanged meeting is skipped without a download; a meeting deleted at the
 source is removed here on the next run.
 
-Sources: file (paths to .vtt .srt .txt .json .md files or folders), meetstream,
-fireflies, fathom, readai, granola, otter, json. Keys come from the environment
-(MEETSTREAM_API_KEY, FIREFLIES_API_KEY, FATHOM_API_KEY, READAI_ACCESS_TOKEN,
-GRANOLA_API_KEY). With no --from, every source in config.json is encoded.
+Sources: file (paths to .vtt .srt .txt .json .md files or folders), fathom,
+fireflies, granola, meetstream, otter, readai, json, and mcp (any meeting tool's
+own MCP server, read-only; settings with --opt). Keys come from the environment
+(FATHOM_API_KEY, FIREFLIES_API_KEY, GRANOLA_API_KEY, MEETSTREAM_API_KEY,
+READAI_ACCESS_TOKEN, MEETING_CODEC_MCP_TOKEN). With no --from, every source in
+config.json is encoded; a source there can carry the same settings as
+"options".
 
 Digests (written by your agent through the skill):
   mcodec encode --pending                 meetings that need a digest
@@ -85,6 +93,8 @@ Kinds: action done drop decision reverse question answer note.`,
 		Example: `  mcodec encode --from file ~/Downloads/standup.vtt
   mcodec encode --from fireflies --since 90d
   mcodec encode --from meetstream --every 15m
+  mcodec encode --from mcp --opt label=notes --opt url=https://mcp.example.com/mcp \
+      --opt list_tool=list_meetings --opt fetch_tool=get_transcript --opt id_arg=meeting_id
   mcodec encode --pending --json
   mcodec encode --apply 2026-11-04-pricing-review --digest digest.json`,
 		RunE: func(cmd *cobra.Command, args []string) error {
@@ -127,7 +137,11 @@ Kinds: action done drop decision reverse question answer note.`,
 				return nil
 			}
 			run := func() error {
-				reps, err := encodeOnce(ctx, g, c, from, since, args, prune, !noWait)
+				options, err := parseOpts(opts)
+				if err != nil {
+					return err
+				}
+				reps, err := encodeOnce(ctx, g, c, from, since, args, options, prune, !noWait)
 				if err != nil {
 					return err
 				}
@@ -153,7 +167,8 @@ Kinds: action done drop decision reverse question answer note.`,
 		},
 	}
 	f := cmd.Flags()
-	f.StringVar(&from, "from", "", "source: file, meetstream, fireflies, fathom, readai, granola, otter, json")
+	f.StringVar(&from, "from", "", "source: file, fathom, fireflies, granola, meetstream, otter, readai, json, mcp")
+	f.StringArrayVar(&opts, "opt", nil, "connector setting key=value, repeatable (see the mcp source)")
 	f.StringVar(&since, "since", "", "only meetings since: 30d, 8w, 6m, 1y or YYYY-MM-DD (connectors)")
 	f.StringVar(&every, "every", "", "repeat on a schedule, e.g. 15m (runs until stopped)")
 	f.BoolVar(&pending, "pending", false, "list meetings that need an agent digest")
@@ -241,10 +256,10 @@ func runMerge(ctx context.Context, g *globals, c *codec.Codec, merge, split stri
 }
 
 // encodeOnce encodes one source, or every configured source when from is empty.
-func encodeOnce(ctx context.Context, g *globals, c *codec.Codec, from, since string, paths []string, prune, wait bool) ([]*codec.EncodeReport, error) {
+func encodeOnce(ctx context.Context, g *globals, c *codec.Codec, from, since string, paths []string, options map[string]string, prune, wait bool) ([]*codec.EncodeReport, error) {
 	var srcs []SourceConfig
 	if from != "" {
-		srcs = []SourceConfig{{Name: from, Since: since, Paths: paths}}
+		srcs = []SourceConfig{{Name: from, Since: since, Paths: paths, Options: options}}
 	} else if len(paths) > 0 {
 		srcs = []SourceConfig{{Name: "file", Paths: paths}}
 	} else {
@@ -313,6 +328,12 @@ func encodeSource(ctx context.Context, c *codec.Codec, sc SourceConfig, prune, w
 		return rep, nil
 	}
 	cfg := connectors.Config{APIKey: connectors.KeyFromEnv(sc.Name), Extra: map[string]string{}}
+	for k, v := range sc.Options {
+		cfg.Extra[k] = v
+	}
+	if env := sc.Options["token_env"]; env != "" {
+		cfg.APIKey = strings.TrimSpace(os.Getenv(env))
+	}
 	if sc.URL != "" {
 		cfg.Extra["url"] = sc.URL
 	}
@@ -323,8 +344,27 @@ func encodeSource(ctx context.Context, c *codec.Codec, sc SourceConfig, prune, w
 	if err != nil {
 		return nil, exitWith(ExitUsage, err)
 	}
+	if cl, ok := conn.(io.Closer); ok { // stops a local MCP server
+		defer cl.Close()
+	}
 	r, err := c.Encode(ctx, codec.EncodeOptions{Source: conn, Since: since, Prune: prune, Wait: wait})
 	return r, err
+}
+
+// parseOpts reads repeated --opt key=value flags.
+func parseOpts(opts []string) (map[string]string, error) {
+	if len(opts) == 0 {
+		return nil, nil
+	}
+	out := map[string]string{}
+	for _, o := range opts {
+		k, v, ok := strings.Cut(o, "=")
+		if k = strings.TrimSpace(k); !ok || k == "" {
+			return nil, exitWith(ExitUsage, fmt.Errorf("--opt %q: use key=value", o))
+		}
+		out[k] = strings.TrimSpace(v)
+	}
+	return out, nil
 }
 
 func merge(into, r *codec.EncodeReport) {

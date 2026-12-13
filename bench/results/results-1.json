@@ -58,18 +58,23 @@
     "hours": 0.5033838888888889,
     "questions": 9,
     "budget": 1500,
-    "keyframe_tokens": 218,
+    "keyframe_tokens": 239,
+    "questions_per_session": 5,
+    "questions_per_meeting": 2,
+    "no_digest": false,
     "answered_from_keyframe": 3,
     "digest_tokens_per_meeting": 7891,
-    "bytes_per_hour": 153721,
+    "bytes_per_hour": 153952,
     "ways": [
       {
         "way": "paste",
-        "retrieved": 9,
+        "retrieved_n": 9,
         "median_tokens": 9386,
         "p90_tokens": 9386,
         "mean_tokens": 9386,
-        "recall": 1,
+        "retrieved": 1,
+        "retrieved_ci95_low": 0.7008472464490406,
+        "retrieved_ci95_high": 1,
         "fits_200k": 1,
         "per_kind": {
           "current decision": 1,
@@ -79,11 +84,13 @@
       },
       {
         "way": "grep",
-        "retrieved": 9,
+        "retrieved_n": 9,
         "median_tokens": 0,
         "p90_tokens": 6070,
         "mean_tokens": 1908.7777777777778,
-        "recall": 1,
+        "retrieved": 1,
+        "retrieved_ci95_low": 0.7008472464490406,
+        "retrieved_ci95_high": 1,
         "fits_200k": 1,
         "per_kind": {
           "current decision": 1,
@@ -93,26 +100,78 @@
       },
       {
         "way": "seek",
-        "retrieved": 9,
+        "retrieved_n": 9,
         "median_tokens": 84,
-        "p90_tokens": 1500,
-        "mean_tokens": 698.5555555555555,
-        "recall": 1,
+        "p90_tokens": 1482,
+        "mean_tokens": 690.3333333333334,
+        "retrieved": 1,
+        "retrieved_ci95_low": 0.7008472464490406,
+        "retrieved_ci95_high": 1,
         "fits_200k": 1,
         "per_kind": {
           "current decision": 1,
           "not found": 1,
           "when decided": 1
         },
-        "p99_ms": 8.757
+        "p99_ms": 5.553
       },
       {
         "way": "codec",
-        "retrieved": 9,
-        "median_tokens": 301,
-        "p90_tokens": 1597,
-        "mean_tokens": 417.55555555555554,
-        "recall": 1,
+        "retrieved_n": 9,
+        "median_tokens": 321,
+        "p90_tokens": 1618,
+        "mean_tokens": 438.1111111111111,
+        "retrieved": 1,
+        "retrieved_ci95_low": 0.7008472464490406,
+        "retrieved_ci95_high": 1,
+        "fits_200k": 1,
+        "per_kind": {
+          "current decision": 1,
+          "not found": 1,
+          "when decided": 1
+        }
+      },
+      {
+        "way": "codec-no-oracle",
+        "retrieved_n": 9,
+        "median_tokens": 324,
+        "p90_tokens": 1721,
+        "mean_tokens": 929.4444444444445,
+        "retrieved": 1,
+        "retrieved_ci95_low": 0.7008472464490406,
+        "retrieved_ci95_high": 1,
+        "fits_200k": 1,
+        "per_kind": {
+          "current decision": 1,
+          "not found": 1,
+          "when decided": 1
+        }
+      },
+      {
+        "way": "codec-per-session",
+        "retrieved_n": 9,
+        "median_tokens": 131,
+        "p90_tokens": 1529,
+        "mean_tokens": 737.3333333333334,
+        "retrieved": 1,
+        "retrieved_ci95_low": 0.7008472464490406,
+        "retrieved_ci95_high": 1,
+        "fits_200k": 1,
+        "per_kind": {
+          "current decision": 1,
+          "not found": 1,
+          "when decided": 1
+        }
+      },
+      {
+        "way": "codec-all-in",
+        "retrieved_n": 9,
+        "median_tokens": 4076,
+        "p90_tokens": 5474,
+        "mean_tokens": 4682.333333333333,
+        "retrieved": 1,
+        "retrieved_ci95_low": 0.7008472464490406,
+        "retrieved_ci95_high": 1,
         "fits_200k": 1,
         "per_kind": {
           "current decision": 1,

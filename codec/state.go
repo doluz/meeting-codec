@@ -393,7 +393,7 @@ func RenderState(st *State, o RenderOptions) string {
 	}
 	fmt.Fprintf(&b, "# %s · state at %s\n", title, firstNonEmpty(st.AsOf, "(no meetings yet)"))
 	if st.After != "" {
-		fmt.Fprintf(&b, "After %s · %d meetings · %d people. Spans cite meeting@rev:start-end; `mcodec show <span>` prints the words.\n", st.After, st.Meetings, len(o.People))
+		fmt.Fprintf(&b, "After %s · %d meetings · %d people. Spans cite meeting@rev:start-end; `mcodec show <span>` prints the words. %s.\n", st.After, st.Meetings, len(o.People), strings.ToUpper(DataNote[:1])+DataNote[1:])
 	} else {
 		b.WriteString("No meetings encoded yet. Run `mcodec encode`.\n")
 	}
@@ -454,7 +454,7 @@ func RenderState(st *State, o RenderOptions) string {
 				due += " (overdue)"
 			}
 		}
-		al = append(al, fmt.Sprintf("- %s %s%s · %s", it.ID, oneLine(it.Text), due, it.Opened))
+		al = append(al, fmt.Sprintf("- %s%s · %s %s", it.ID, due, it.Opened, fence(it.Text)))
 	}
 	secs = append(secs, section{"## Open actions", al, true})
 
@@ -478,7 +478,7 @@ func RenderState(st *State, o RenderOptions) string {
 		if w := who(it); w != "" {
 			owner = " (" + w + ")"
 		}
-		ql = append(ql, fmt.Sprintf("- %s %s%s · %s", it.ID, oneLine(it.Text), owner, it.Opened))
+		ql = append(ql, fmt.Sprintf("- %s%s · %s %s", it.ID, owner, it.Opened, fence(it.Text)))
 	}
 	secs = append(secs, section{"## Open questions", ql, false})
 
@@ -497,7 +497,7 @@ func RenderState(st *State, o RenderOptions) string {
 	})
 	var dl []string
 	for _, it := range decs {
-		dl = append(dl, fmt.Sprintf("- %s %s · %s", it.ID, oneLine(it.Text), datedSpan(it.OpenedDate, it.Opened)))
+		dl = append(dl, fmt.Sprintf("- %s · %s %s", it.ID, datedSpan(it.OpenedDate, it.Opened), fence(it.Text)))
 	}
 	secs = append(secs, section{"## Standing decisions", dl, true})
 
@@ -523,9 +523,9 @@ func RenderState(st *State, o RenderOptions) string {
 	for _, it := range closed {
 		note := ""
 		if it.Note != "" {
-			note = ": " + oneLine(it.Note)
+			note = " · " + oneLine(it.Note)
 		}
-		cl = append(cl, fmt.Sprintf("- %s %s %s%s · %s", it.Status, it.ID, oneLine(it.Text), note, datedSpan(it.ClosedDate, it.Closed)))
+		cl = append(cl, fmt.Sprintf("- %s %s · %s %s", it.Status, it.ID, datedSpan(it.ClosedDate, it.Closed), fence(it.Text+note)))
 	}
 	head := "## Changed in the last 7 days"
 	if o.All {
@@ -543,7 +543,7 @@ func RenderState(st *State, o RenderOptions) string {
 			if r.Date < weekAgo {
 				break
 			}
-			ml = append(ml, fmt.Sprintf("- %s %s · %s", r.Date, oneLine(r.Title), r.ID))
+			ml = append(ml, fmt.Sprintf("- %s · %s %s", r.Date, r.ID, fence(r.Title)))
 		}
 		secs = append(secs, section{"## Meetings in the last 7 days", ml, false})
 	}

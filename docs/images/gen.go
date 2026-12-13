@@ -123,7 +123,7 @@ func load() {
 			switch w.Way {
 			case "paste":
 				measured.paste[n] = w.Median
-			case "codec":
+			case "codec-per-session":
 				measured.codec[n] = w.Median
 			case "seek":
 				measured.seek[n] = w.Median
@@ -150,9 +150,9 @@ func main() {
 func fig1(t theme) {
 	s := newSVG(t, 960, 500, "Meeting Codec: sources in, one encoded memory, readers out")
 	up := [][2]string{
-		{"MeetStream", "API sync, live stream"},
-		{"Fireflies · Fathom", "API connectors"},
-		{"Read AI · Granola", "API connectors"},
+		{"Fathom · Fireflies", "API connectors"},
+		{"Granola · MeetStream", "API connectors, live stream"},
+		{"Read AI", "API connector"},
 		{"Otter", "export files"},
 		{"Any JSON API", "one JSON adapter"},
 		{"Any file", ".vtt .srt .txt .json .md"},
@@ -223,7 +223,7 @@ func fig2(t theme) {
 	}
 	s := newSVG(t, 880, 420, "Tokens an agent reads per question: paste the transcripts versus Meeting Codec, log scale")
 	s.text(32, 40, 16, t.fg, "700", "start", sans, "Tokens an agent reads to answer one question")
-	s.text(32, 60, 12, t.muted, "400", "start", sans, "median, log scale · 30-minute synthetic meetings · codec includes the keyframe")
+	s.text(32, 60, 12, t.muted, "400", "start", sans, "median, log scale · 30-minute synthetic meetings · codec = seek + keyframe once per 5-question session")
 	// Legend.
 	s.rect(560, 30, 12, 12, 3, t.s1, "none", false)
 	s.text(578, 41, 12, t.fg, "400", "start", sans, "paste every transcript")

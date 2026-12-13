@@ -1,0 +1,13 @@
+{
+ "jsonrpc": "2.0",
+ "id": 1,
+ "result": {
+  "content": [
+   {
+    "type": "text",
+    "text": "{\"meetings\": [{\"id\": \"mtg-003\", \"title\": \"Pricing follow-up\", \"started_at\": \"2026-12-03T15:00:00Z\", \"updated_at\": \"2026-12-04T08:00:00Z\"}, {\"id\": \"mtg-002\", \"title\": \"Customer call\", \"started_at\": \"2026-12-02T11:00:00Z\", \"updated_at\": \"2026-12-02T12:00:00Z\"}], \"next_cursor\": \"p2\"}"
+   }
+  ],
+  "isError": false
+ }
+}

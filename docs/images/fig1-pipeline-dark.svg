@@ -4,16 +4,16 @@
 <rect width="960" height="500" rx="12" fill="#0d1117"/>
 <text x="24.0" y="36.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.0" font-weight="600" fill="#9198a1" text-anchor="start">UPSTREAM</text>
 <rect x="24.0" y="50.0" width="200.0" height="52.0" rx="8.0" fill="#151b23" stroke="#3d444d" stroke-width="1"/>
-<text x="124.0" y="73.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.0" font-weight="600" fill="#e6edf3" text-anchor="middle">MeetStream</text>
-<text x="124.0" y="91.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.0" font-weight="400" fill="#9198a1" text-anchor="middle">API sync, live stream</text>
+<text x="124.0" y="73.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.0" font-weight="600" fill="#e6edf3" text-anchor="middle">Fathom · Fireflies</text>
+<text x="124.0" y="91.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.0" font-weight="400" fill="#9198a1" text-anchor="middle">API connectors</text>
 <line x1="226.0" y1="76.0" x2="262.0" y2="76.0" stroke="#9198a1" stroke-width="1.5" marker-end="url(#arr)"/>
 <rect x="24.0" y="114.0" width="200.0" height="52.0" rx="8.0" fill="#151b23" stroke="#3d444d" stroke-width="1"/>
-<text x="124.0" y="137.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.0" font-weight="600" fill="#e6edf3" text-anchor="middle">Fireflies · Fathom</text>
-<text x="124.0" y="155.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.0" font-weight="400" fill="#9198a1" text-anchor="middle">API connectors</text>
+<text x="124.0" y="137.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.0" font-weight="600" fill="#e6edf3" text-anchor="middle">Granola · MeetStream</text>
+<text x="124.0" y="155.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.0" font-weight="400" fill="#9198a1" text-anchor="middle">API connectors, live stream</text>
 <line x1="226.0" y1="140.0" x2="262.0" y2="140.0" stroke="#9198a1" stroke-width="1.5" marker-end="url(#arr)"/>
 <rect x="24.0" y="178.0" width="200.0" height="52.0" rx="8.0" fill="#151b23" stroke="#3d444d" stroke-width="1"/>
-<text x="124.0" y="201.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.0" font-weight="600" fill="#e6edf3" text-anchor="middle">Read AI · Granola</text>
-<text x="124.0" y="219.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.0" font-weight="400" fill="#9198a1" text-anchor="middle">API connectors</text>
+<text x="124.0" y="201.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.0" font-weight="600" fill="#e6edf3" text-anchor="middle">Read AI</text>
+<text x="124.0" y="219.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.0" font-weight="400" fill="#9198a1" text-anchor="middle">API connector</text>
 <line x1="226.0" y1="204.0" x2="262.0" y2="204.0" stroke="#9198a1" stroke-width="1.5" marker-end="url(#arr)"/>
 <rect x="24.0" y="242.0" width="200.0" height="52.0" rx="8.0" fill="#151b23" stroke="#3d444d" stroke-width="1"/>
 <text x="124.0" y="265.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.0" font-weight="600" fill="#e6edf3" text-anchor="middle">Otter</text>
@@ -54,7 +54,7 @@
 <text x="610.0" y="297.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.0" font-weight="400" fill="#9198a1" text-anchor="middle">who, what, when</text>
 <rect x="284.0" y="330.0" width="124.0" height="64.0" rx="8.0" fill="#0d1117" stroke="#3d444d" stroke-width="1"/>
 <text x="346.0" y="359.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.0" font-weight="600" fill="#e6edf3" text-anchor="middle">Seek index</text>
-<text x="346.0" y="377.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.0" font-weight="400" fill="#9198a1" text-anchor="middle">ranked, p99 17 ms</text>
+<text x="346.0" y="377.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.0" font-weight="400" fill="#9198a1" text-anchor="middle">ranked, p99 39 ms</text>
 <rect x="416.0" y="330.0" width="124.0" height="64.0" rx="8.0" fill="#0d1117" stroke="#3d444d" stroke-width="1"/>
 <text x="478.0" y="359.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.0" font-weight="600" fill="#e6edf3" text-anchor="middle">Source</text>
 <text x="478.0" y="377.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.0" font-weight="400" fill="#9198a1" text-anchor="middle">compact transcript</text>

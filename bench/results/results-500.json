@@ -1294,18 +1294,23 @@
     "hours": 251.0428322222222,
     "questions": 176,
     "budget": 1500,
-    "keyframe_tokens": 1890,
-    "answered_from_keyframe": 39,
+    "keyframe_tokens": 1899,
+    "questions_per_session": 5,
+    "questions_per_meeting": 2,
+    "no_digest": false,
+    "answered_from_keyframe": 38,
     "digest_tokens_per_meeting": 8526,
-    "bytes_per_hour": 323473,
+    "bytes_per_hour": 323474,
     "ways": [
       {
         "way": "paste",
-        "retrieved": 176,
+        "retrieved_n": 176,
         "median_tokens": 4810954,
         "p90_tokens": 4810954,
         "mean_tokens": 4810954,
-        "recall": 1,
+        "retrieved": 1,
+        "retrieved_ci95_low": 0.9786389800802484,
+        "retrieved_ci95_high": 1,
         "fits_200k": 0,
         "per_kind": {
           "current decision": 1,
@@ -1317,11 +1322,13 @@
       },
       {
         "way": "grep",
-        "retrieved": 176,
+        "retrieved_n": 176,
         "median_tokens": 1000096,
         "p90_tokens": 1524848,
         "mean_tokens": 1001203.3863636364,
-        "recall": 1,
+        "retrieved": 1,
+        "retrieved_ci95_low": 0.9786389800802484,
+        "retrieved_ci95_high": 1,
         "fits_200k": 0.028409090909090908,
         "per_kind": {
           "current decision": 1,
@@ -1333,11 +1340,13 @@
       },
       {
         "way": "seek",
-        "retrieved": 170,
-        "median_tokens": 1486,
-        "p90_tokens": 1498,
-        "mean_tokens": 1459.7443181818182,
-        "recall": 0.9659090909090909,
+        "retrieved_n": 170,
+        "median_tokens": 1485,
+        "p90_tokens": 1499,
+        "mean_tokens": 1459.7045454545455,
+        "retrieved": 0.9659090909090909,
+        "retrieved_ci95_low": 0.9276294403358444,
+        "retrieved_ci95_high": 0.9842841547389326,
         "fits_200k": 1,
         "per_kind": {
           "current decision": 0.9333333333333333,
@@ -1346,15 +1355,71 @@
           "when decided": 1,
           "who owns": 1
         },
-        "p99_ms": 17.356
+        "p99_ms": 38.726
       },
       {
         "way": "codec",
-        "retrieved": 171,
-        "median_tokens": 3369,
-        "p90_tokens": 3387,
-        "mean_tokens": 3020.8238636363635,
-        "recall": 0.9715909090909091,
+        "retrieved_n": 171,
+        "median_tokens": 3380,
+        "p90_tokens": 3397,
+        "mean_tokens": 3039.6477272727275,
+        "retrieved": 0.9715909090909091,
+        "retrieved_ci95_low": 0.9352287342904869,
+        "retrieved_ci95_high": 0.9878057582852017,
+        "fits_200k": 1,
+        "per_kind": {
+          "current decision": 1,
+          "exact quote": 0.9425287356321839,
+          "not found": 1,
+          "when decided": 1,
+          "who owns": 1
+        }
+      },
+      {
+        "way": "codec-no-oracle",
+        "retrieved_n": 171,
+        "median_tokens": 3385,
+        "p90_tokens": 3397,
+        "mean_tokens": 3359.096590909091,
+        "retrieved": 0.9715909090909091,
+        "retrieved_ci95_low": 0.9352287342904869,
+        "retrieved_ci95_high": 0.9878057582852017,
+        "fits_200k": 1,
+        "per_kind": {
+          "current decision": 1,
+          "exact quote": 0.9425287356321839,
+          "not found": 1,
+          "when decided": 1,
+          "who owns": 1
+        }
+      },
+      {
+        "way": "codec-per-session",
+        "retrieved_n": 171,
+        "median_tokens": 1864,
+        "p90_tokens": 1878,
+        "mean_tokens": 1838.7045454545455,
+        "retrieved": 0.9715909090909091,
+        "retrieved_ci95_low": 0.9352287342904869,
+        "retrieved_ci95_high": 0.9878057582852017,
+        "fits_200k": 1,
+        "per_kind": {
+          "current decision": 1,
+          "exact quote": 0.9425287356321839,
+          "not found": 1,
+          "when decided": 1,
+          "who owns": 1
+        }
+      },
+      {
+        "way": "codec-all-in",
+        "retrieved_n": 171,
+        "median_tokens": 6127,
+        "p90_tokens": 6141,
+        "mean_tokens": 6101.704545454545,
+        "retrieved": 0.9715909090909091,
+        "retrieved_ci95_low": 0.9352287342904869,
+        "retrieved_ci95_high": 0.9878057582852017,
         "fits_200k": 1,
         "per_kind": {
           "current decision": 1,

@@ -47,8 +47,42 @@ type Client struct {
 	Source  string // connector name, used in errors
 	BaseURL string // joined with relative request paths
 	HTTP    *http.Client
-	Header  http.Header // sent on every request (auth goes here)
+	Header  http.Header // sent only to the auth origin (auth goes here)
 	Secret  string      // removed from error excerpts
+
+	// AuthOrigin is the only scheme://host[:port] that receives Header.
+	// Empty means the origin of BaseURL, or, when BaseURL is empty, the
+	// origin of the first request. A request to any other origin (a "next"
+	// link from a response, say) is sent without Header, so a source can
+	// never redirect the user's key to another host.
+	AuthOrigin string
+
+	// Auth, when set, returns the bearer token for each request to the
+	// auth origin (it may refresh an OAuth token). Like Header, it is never
+	// sent to any other origin.
+	Auth func(ctx context.Context) (string, error)
+}
+
+// Origin returns scheme://host[:port] of raw in lower case, or "" if raw
+// does not parse as an absolute URL.
+func Origin(raw string) string {
+	u, err := url.Parse(raw)
+	if err != nil || u.Scheme == "" || u.Host == "" {
+		return ""
+	}
+	return strings.ToLower(u.Scheme + "://" + u.Host)
+}
+
+// authOrigin pins and returns the origin allowed to receive Header.
+func (c *Client) authOrigin(u string) string {
+	if c.AuthOrigin == "" {
+		if c.BaseURL != "" {
+			c.AuthOrigin = Origin(c.BaseURL)
+		} else {
+			c.AuthOrigin = Origin(u)
+		}
+	}
+	return c.AuthOrigin
 }
 
 // NewClient builds a client for source from cfg. base is used when
@@ -70,6 +104,10 @@ type Request struct {
 	Path   string     // relative to BaseURL, or an absolute http(s) URL
 	Query  url.Values // merged into the URL query
 	Body   any        // JSON-encoded when not nil
+	// Header is added to this request only, after the defaults (so it can
+	// replace Accept). Unlike Client.Header it goes to any origin, so it
+	// must never carry a credential.
+	Header http.Header
 }
 
 // Response is a finished API call.
@@ -152,12 +190,14 @@ func (c *Client) Do(ctx context.Context, r Request) (*Response, error) {
 	}
 	var waited time.Duration
 	for try := 1; ; try++ {
-		resp, err := c.once(ctx, method, u, body)
+		resp, err := c.once(ctx, method, u, body, r.Header)
 		if ctxErr := ctx.Err(); ctxErr != nil {
 			return nil, fmt.Errorf("%s: %w", c.Source, ctxErr)
 		}
 		var wait time.Duration
 		switch {
+		case err != nil && errors.Is(err, ErrAuth): // the Auth hook failed
+			return nil, err
 		case err != nil:
 			var ne net.Error
 			if try >= maxTries || (errors.As(err, &ne) && ne.Timeout()) {
@@ -205,7 +245,7 @@ func (c *Client) GetJSON(ctx context.Context, path string, q url.Values, out any
 	return resp, nil
 }
 
-func (c *Client) once(ctx context.Context, method, u string, body []byte) (*Response, error) {
+func (c *Client) once(ctx context.Context, method, u string, body []byte, extra http.Header) (*Response, error) {
 	var rd io.Reader
 	if body != nil {
 		rd = bytes.NewReader(body)
@@ -214,15 +254,30 @@ func (c *Client) once(ctx context.Context, method, u string, body []byte) (*Resp
 	if err != nil {
 		return nil, err
 	}
-	for k, vs := range c.Header {
-		for _, v := range vs {
-			req.Header.Add(k, v)
+	if o := Origin(u); o != "" && o == c.authOrigin(u) {
+		for k, vs := range c.Header {
+			for _, v := range vs {
+				req.Header.Add(k, v)
+			}
+		}
+		if c.Auth != nil {
+			tok, err := c.Auth(ctx)
+			if err != nil {
+				return nil, err
+			}
+			req.Header.Set("Authorization", "Bearer "+tok)
 		}
 	}
 	req.Header.Set("User-Agent", UserAgent())
 	req.Header.Set("Accept", "application/json")
 	if body != nil {
 		req.Header.Set("Content-Type", "application/json")
+	}
+	for k, vs := range extra {
+		req.Header.Del(k)
+		for _, v := range vs {
+			req.Header.Add(k, v)
+		}
 	}
 	res, err := c.HTTP.Do(req)
 	if err != nil {
