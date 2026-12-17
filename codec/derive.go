@@ -707,10 +707,6 @@ func (c *Codec) writeGlobal(s *session, meetings []string, metas map[string]*for
 	}
 
 	// Seek index.
-	ix, err := index.Open(c.Store.Path(store.SeekDir, "index"))
-	if err != nil {
-		return err
-	}
 	if s.global {
 		var docs []index.Doc
 		for _, m := range ordered {
@@ -730,6 +726,13 @@ func (c *Codec) writeGlobal(s *session, meetings []string, metas map[string]*for
 	if len(upd) == 0 {
 		return nil
 	}
+	// Close the index when done: an open segment file cannot be deleted on
+	// Windows, so a leaked handle breaks purge and temp-folder cleanup.
+	ix, err := index.Open(c.Store.Path(store.SeekDir, "index"))
+	if err != nil {
+		return err
+	}
+	defer ix.Close()
 	return ix.Update(upd)
 }
 

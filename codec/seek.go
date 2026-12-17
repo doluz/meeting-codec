@@ -210,6 +210,7 @@ func (c *Codec) Seek(opt SeekOptions) (*SeekResult, string, error) {
 		return nil, "", err
 	}
 	hits, err := ix.Search(q)
+	ix.Close() // hits hold no file handles; see derive.go on Windows
 	if err != nil {
 		return nil, "", err
 	}
