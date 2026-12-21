@@ -151,7 +151,7 @@ Items that are true now (open actions, open questions, standing decisions) that 
 
 ## Install
 
-The repository is private for now, so build from a clone (Go 1.25 or newer):
+The repository is private for now, so build from a clone (Go 1.26.12 or newer):
 
 ```bash
 git clone https://github.com/doluz/meeting-codec && cd meeting-codec
