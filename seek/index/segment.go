@@ -505,7 +505,7 @@ func writeAtomic(path, pattern string, fill func(io.Writer) error) (err error) {
 	if err = f.Close(); err != nil {
 		return err
 	}
-	return os.Rename(tmp, path)
+	return replaceFile(tmp, path)
 }
 
 // ---- reader ----
@@ -536,7 +536,7 @@ type segment struct {
 func (s *segment) name() string { return filepath.Base(s.path) }
 
 func openSegment(path string, id uint64) (*segment, error) {
-	f, err := os.Open(path)
+	f, err := openShared(path)
 	if err != nil {
 		return nil, err
 	}

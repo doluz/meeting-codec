@@ -143,7 +143,7 @@ func parseManifest(data []byte) (*manifest, error) {
 // readManifest reads dir/MANIFEST. A missing manifest is an empty index (info
 // is then nil).
 func readManifest(dir string) (*manifest, os.FileInfo, error) {
-	f, err := os.Open(filepath.Join(dir, manifestName))
+	f, err := openShared(filepath.Join(dir, manifestName))
 	if errors.Is(err, fs.ErrNotExist) {
 		return emptyManifest(), nil, nil
 	}

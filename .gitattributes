@@ -1,0 +1,5 @@
+# Check out text files with LF on every platform: golden files and
+# testdata compare byte for byte, and Windows would otherwise get CRLF.
+* text=auto eol=lf
+# Fixtures that test CRLF input keep their bytes.
+ingest/testdata/multilingual.vtt -text

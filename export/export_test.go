@@ -11,6 +11,7 @@ import (
 	"net/http/httptest"
 	"os"
 	"path/filepath"
+	"runtime"
 	"strings"
 	"sync"
 	"testing"
@@ -277,14 +278,15 @@ func checkLedgerFile(t *testing.T, root, target string) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if st.Mode().Perm() != 0o600 {
+	posix := runtime.GOOS != "windows" // Windows has no POSIX modes
+	if posix && st.Mode().Perm() != 0o600 {
 		t.Errorf("ledger mode %v, want 0600", st.Mode().Perm())
 	}
 	dst, err := os.Stat(filepath.Dir(path))
 	if err != nil {
 		t.Fatal(err)
 	}
-	if dst.Mode().Perm() != 0o700 {
+	if posix && dst.Mode().Perm() != 0o700 {
 		t.Errorf("exports folder mode %v, want 0700", dst.Mode().Perm())
 	}
 	data, _ := os.ReadFile(path)

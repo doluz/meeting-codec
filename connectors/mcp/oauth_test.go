@@ -12,6 +12,7 @@ import (
 	"net/url"
 	"os"
 	"path/filepath"
+	"runtime"
 	"strings"
 	"sync"
 	"testing"
@@ -207,10 +208,13 @@ func TestLoginThenReadThenRefresh(t *testing.T) {
 		t.Errorf("scope = %q: write scopes must be dropped and offline_access added", v.scope)
 	}
 	st, err := os.Stat(path)
-	if err != nil || st.Mode().Perm() != 0o600 {
-		t.Fatalf("token file %s: %v %v", path, st.Mode(), err)
+	if err != nil {
+		t.Fatalf("token file %s: %v", path, err)
 	}
-	if st, _ := os.Stat(dir); st.Mode().Perm() != 0o700 && dir != filepath.Dir(path) {
+	if runtime.GOOS != "windows" && st.Mode().Perm() != 0o600 { // Windows has no POSIX modes
+		t.Fatalf("token file %s: mode %v", path, st.Mode())
+	}
+	if st, _ := os.Stat(dir); runtime.GOOS != "windows" && st.Mode().Perm() != 0o700 && dir != filepath.Dir(path) {
 		t.Errorf("token folder mode %v", st.Mode())
 	}
 

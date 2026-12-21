@@ -6,6 +6,7 @@ import (
 	"io/fs"
 	"os"
 	"path/filepath"
+	"runtime"
 	"sort"
 	"strings"
 	"testing"
@@ -90,7 +91,7 @@ func TestObsidianGolden(t *testing.T) {
 	}
 	for rel := range got {
 		st, err := os.Stat(filepath.Join(vault, filepath.FromSlash(rel)))
-		if err != nil || st.Mode().Perm() != 0o600 {
+		if err != nil || runtime.GOOS != "windows" && st.Mode().Perm() != 0o600 { // Windows has no POSIX modes
 			t.Errorf("%s mode %v %v", rel, st.Mode().Perm(), err)
 		}
 	}
