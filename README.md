@@ -12,7 +12,7 @@ Your meeting memory is a folder you own: any agent reads it through MCP, a skill
 
 One Go binary · runs on your machine · works with any agent · Apache-2.0
 
-> **Status:** private preview. Everything below is built and tested; the benchmark numbers are measured on synthetic meetings (see [Benchmark](#benchmark)). Packages are not published yet, so install from source.
+> **Status:** public preview. Everything below is built and tested; the benchmark numbers are measured on synthetic meetings (see [Benchmark](#benchmark)). Packages are not published yet, so install from source.
 
 ## See it
 
@@ -151,7 +151,7 @@ Items that are true now (open actions, open questions, standing decisions) that 
 
 ## Install
 
-The repository is private for now, so build from a clone (Go 1.26.12 or newer):
+Packages are not published yet, so build from a clone (Go 1.26.12 or newer):
 
 ```bash
 git clone https://github.com/doluz/meeting-codec && cd meeting-codec
